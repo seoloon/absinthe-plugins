@@ -5,7 +5,7 @@ extensions = ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "h", "inl", "ipp", "ixx", 
 name = "C++"
 highlight = "cpp"
 comment = "//"
-icon_file = "icon.svg"
+icon_file = "file.svg"
 tab_size = 4
 
 [[language]]
@@ -14,7 +14,7 @@ extensions = ["c"]
 name = "C"
 highlight = "c"
 comment = "//"
-icon_file = "icon.svg"
+icon_file = "file.svg"
 tab_size = 4
 
 # No debugger here: the IDE's own `lldb` (codelldb) already takes C and C++ files.

@@ -4,7 +4,7 @@ extensions = ["astro"]
 name = "Astro"
 grammar = "astro.sublime-syntax"
 comment = "//"
-icon_file = "icon.svg"
+icon_file = "file.svg"
 
 # The server is the project's own dev dependency, run from the server's root.
 # shortcut: a project without it has no completion until the install command is run.

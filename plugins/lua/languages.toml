@@ -4,7 +4,7 @@ extensions = ["lua"]
 name = "Lua"
 highlight = "lua"
 comment = "--"
-icon_file = "icon.svg"
+icon_file = "file.svg"
 
 # shortcut: one server at the project root, so loose scripts work too.
 [[server]]

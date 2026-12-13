@@ -4,7 +4,7 @@ extensions = ["zig", "zon"]
 name = "Zig"
 highlight = "zig"
 comment = "//"
-icon_file = "icon.svg"
+icon_file = "file.svg"
 tab_size = 4
 
 # shortcut: one server at the project root, so loose files work too.

@@ -1,6 +1,6 @@
 id = "seoloon.csharp"
 name = "C#"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "C#: completion, diagnostics and formatting (csharp-ls), debugging (netcoredbg), run, build and test commands, snippets. Needs the .NET SDK, then csharp-ls (install commands included) and netcoredbg."
 api = "^1.1"

@@ -1,6 +1,6 @@
 id = "seoloon.cpp"
 name = "C / C++"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "C and C++: completion, diagnostics, clang-tidy and formatting (clangd), CMake build and test commands, snippets. Debugging uses the IDE's codelldb. Needs LLVM, CMake and Ninja on the PATH."
 api = "^1.1"
