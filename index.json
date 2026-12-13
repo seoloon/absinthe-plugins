@@ -169,6 +169,30 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.tokyo-night",
+      "name": "Tokyo Night",
+      "description": "Tokyo Night: the Night, Storm and Day themes.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFhMWIyNiIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjN2FhMmY3Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNiYjlhZjciLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzllY2U2YSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjZmY5ZTY0Ii8+Cjwvc3ZnPgo="
+      },
+      "readme": "# Tokyo Night\n\nTokyo Night: the Night, Storm and Day themes.\n\n- **Tokyo Night** (dark)\n- **Tokyo Night Storm** (dark)\n- **Tokyo Night Day** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Tokyo Night](https://github.com/folke/tokyonight.nvim), under its MIT licence.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.tokyo-night-1.0.0/seoloon.tokyo-night-1.0.0.absplugin",
+          "sha256": "3ccedc1947cf5e9b20522b616ae969fdf1cd2968c768495bcb6bf750ee35ee41",
+          "size": 2833,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
