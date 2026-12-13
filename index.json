@@ -351,6 +351,33 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.lua",
+      "name": "Lua",
+      "description": "Lua: completion and diagnostics (lua-language-server), run the current file, snippets. Needs lua-language-server on the PATH.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxjaXJjbGUgY3g9IjU2IiBjeT0iNzIiIHI9IjM2IiBmaWxsPSIjM2I0ZmQ4Ii8+CiAgPGNpcmNsZSBjeD0iNjgiIGN5PSI2MCIgcj0iMTEiIGZpbGw9IiMxZTI5M2IiLz4KICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSIyOCIgcj0iMTEiIGZpbGw9IiMzYjRmZDgiLz4KPC9zdmc+Cg=="
+      },
+      "readme": "# Lua\n\nLua support for Absinthe.\n\n## Requirements\n\n1. [lua-language-server](https://luals.github.io/) on the `PATH` (`winget install --id LuaLS.lua-language-server -e`,\n   `brew install lua-language-server`).\n2. To run files, `lua` on the `PATH`.\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, rename, diagnostics and formatting (lua-language-server).\n- `.lua`; `--` comments; snippets (`lfn`, `fori`, `forp`, `mod`, `req`…).\n- Command: run the current file.\n\n## Limits\n\n- Globals of a host program (Neovim, Love2D, game engines) are declared in the project's `.luarc.json`.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.lua-1.0.0/seoloon.lua-1.0.0.absplugin",
+          "sha256": "be1c22bf1420a7880af1ed251b31b4590cb3a4849a13bb8e9e323909a46cfd42",
+          "size": 2180,
+          "permissions": [
+            "process:lua",
+            "process:lua-language-server"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
