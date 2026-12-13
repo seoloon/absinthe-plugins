@@ -524,6 +524,32 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.powershell",
+      "name": "PowerShell",
+      "description": "PowerShell: completion, diagnostics and formatting (PowerShell Editor Services, PSScriptAnalyzer), run, analyze and test the current file, snippets. Needs PowerShell 7 (pwsh).",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+DQogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwMTI0NTYiLz4NCiAgPHBhdGggZD0iTTM2IDM2bDM2IDI4LTQ0IDMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNNjggOTZoMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQo8L3N2Zz4NCg=="
+      },
+      "readme": "# PowerShell\r\n\r\nPowerShell support for Absinthe.\r\n\r\n## Requirements\r\n\r\n1. [PowerShell 7](https://github.com/PowerShell/PowerShell) (`pwsh`) on the `PATH`\r\n   (`winget install -e --id Microsoft.PowerShell`, `brew install powershell`).\r\n2. [PowerShell Editor Services](https://github.com/PowerShell/PowerShellEditorServices/releases/latest), its\r\n   `PowerShellEditorServices.zip` unzipped into `~/.absinthe/powershell-editor-services` (or any folder named by the\r\n   `PSES_BUNDLE_PATH` environment variable). In `pwsh`:\r\n\r\n   ```powershell\r\n   $zip = Join-Path ([IO.Path]::GetTempPath()) 'pses.zip'\r\n   Invoke-WebRequest https://github.com/PowerShell/PowerShellEditorServices/releases/latest/download/PowerShellEditorServices.zip -OutFile $zip\r\n   Expand-Archive $zip (Join-Path $HOME '.absinthe/powershell-editor-services')\r\n   ```\r\n\r\n3. To run tests, Pester 5 or later: `Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck`.\r\n\r\nThe project must be trusted. Restart Absinthe after installing.\r\n\r\n## What it does\r\n\r\n- Completion, hover, go to definition, references and rename (PowerShell Editor Services).\r\n- Diagnostics, quick fixes and formatting (PSScriptAnalyzer, shipped in the same zip).\r\n- `.ps1`, `.psm1`, `.psd1`; `#` comments; snippets (`pwsh`, `advfn`, `help`, `try`, `splat`, `describe`…).\r\n- Commands: run the script, analyze the file, run its Pester tests.\r\n\r\n## Limits\r\n\r\n- No debugger.\r\n- Windows PowerShell 5.1 is not used; `#Requires -Version 5.1` scripts are still analyzed by PowerShell 7.\r\n- A `PSScriptAnalyzerSettings.psd1` is not read by the server unless named in its settings.\r\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.powershell-1.0.0/seoloon.powershell-1.0.0.absplugin",
+          "sha256": "51fa22fca339ef004ae1225b63e28e37fb98e099b76d5b64d8528ad660986ae2",
+          "size": 4513,
+          "permissions": [
+            "process:pwsh"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
