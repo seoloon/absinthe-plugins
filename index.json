@@ -499,6 +499,31 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.high-contrast",
+      "name": "High Contrast",
+      "description": "High Contrast: black and white themes with contrasts of 7:1 or more.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwMDAwMCIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik02NCAyNmEzOCAzOCAwIDAgMSAwIDc2eiIgZmlsbD0iI2ZmZDQwMCIvPgo8L3N2Zz4K"
+      },
+      "readme": "# High Contrast\n\nPure black or white backgrounds, visible borders, and contrast of at least 7:1 (WCAG AAA) for text, syntax and\nterminal colours, for low vision or bright light.\n\n- **High Contrast Dark** (dark)\n- **High Contrast Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
+      "theme": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.high-contrast-1.0.0/seoloon.high-contrast-1.0.0.absplugin",
+          "sha256": "70e15bf2c7142fd2badbfe8f8141f72f5207746d22509c806be80a3924ed6c96",
+          "size": 2272,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
