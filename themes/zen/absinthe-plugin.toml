@@ -1,0 +1,13 @@
+id = "seoloon.zen"
+name = "Zen"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Zen: soft sage, mist and sand, for calm long sessions. A dark and a light theme."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "dark", label = "Zen Dark", kind = "dark", tokens = "themes/dark.json" },
+  { id = "light", label = "Zen Light", kind = "light", tokens = "themes/light.json" },
+]

@@ -1,0 +1,13 @@
+id = "seoloon.high-contrast"
+name = "High Contrast"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "High Contrast: black and white themes with contrasts of 7:1 or more."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "dark", label = "High Contrast Dark", kind = "dark", tokens = "themes/dark.json" },
+  { id = "light", label = "High Contrast Light", kind = "light", tokens = "themes/light.json" },
+]
