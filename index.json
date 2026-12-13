@@ -88,6 +88,34 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.csharp",
+      "name": "C#",
+      "description": "C#: completion, diagnostics and formatting (csharp-ls), debugging (netcoredbg), run, build and test commands, snippets. Needs the .NET SDK, then csharp-ls (install commands included) and netcoredbg.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik01OCA0MmEyNCAyNCAwIDEgMCAwIDQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04NCA0NmwtNiAzNk0xMDIgNDZsLTYgMzZNNzQgNTZoMzZNNzIgNzJoMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="
+      },
+      "readme": "# C#\n\nC# support for Absinthe.\n\n## Requirements\n\n1. The [.NET SDK](https://dotnet.microsoft.com/download) on the `PATH` (`winget install --id Microsoft.DotNet.SDK.10 -e`).\n2. The language server [csharp-ls](https://github.com/razzmatazz/csharp-language-server), once. Its version must\n   match your SDK: run **C#: install csharp-ls (.NET 8 SDK)** or **(.NET 10 SDK)** from the command palette. With\n   another SDK: `dotnet tool update -g csharp-ls --version 0.20.0` (.NET 9), or without `--version` (the latest\n   needs .NET 11). `dotnet --list-sdks` shows yours.\n3. For debugging only: [netcoredbg](https://github.com/Samsung/netcoredbg/releases), unzipped, its folder on the\n   `PATH`.\n\nRestart Absinthe after installing. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename, errors and formatting (csharp-ls). `Shift+Alt+F` formats; format on\n  save is chosen in *Settings*.\n- `.cs`, `.csx`; `//` comments; 4-space indentation; snippets (`ns`, `class`, `ctor`, `prop`, `cw`, `fact`…).\n- Commands: run (`Shift+F8`), build, test, `dotnet format` (whole project), restore. In a solution, right-click a\n  `.csproj` › **C#: run this project**.\n\n## Debugging\n\nBuild first (**C#: build**), add a configuration to `.absinthe/launch.toml`, set breakpoints and press `F5`:\n\n```toml\n[[configuration]]\nname = \"C#: app\"\ntype = \"coreclr\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/bin/Debug/net8.0/app.dll\"\ncwd = \"${workspaceFolder}\"\n```\n\n## Limits\n\n- csharp-ls is not the server of Microsoft's VS Code extension, and Microsoft's debugger (`vsdbg`) is only licensed\n  for Microsoft products.\n- **Run the project** needs a single `.csproj` in the root folder. Build and test also take a solution.\n- Errors of a file opened while the project is still loading show at the first edit.\n- Debugging does not build: build again after a change.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.csharp-1.0.0/seoloon.csharp-1.0.0.absplugin",
+          "sha256": "4a97416fef6de880e728fa6665bd0d6a14516a979b9609ad81654431bf6e9460",
+          "size": 3196,
+          "permissions": [
+            "process:dotnet",
+            "process:csharp-ls",
+            "process:netcoredbg"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
