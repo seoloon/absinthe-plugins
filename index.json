@@ -157,6 +157,7 @@
         "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMWUyZSIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjY2JhNmY3Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNmMzhiYTgiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iI2E2ZTNhMSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjODliNGZhIi8+Cjwvc3ZnPgo="
       },
       "readme": "# Catppuccin\n\nCatppuccin: the Latte, Frappé, Macchiato and Mocha themes.\n\n- **Catppuccin Latte** (light)\n- **Catppuccin Frappé** (dark)\n- **Catppuccin Macchiato** (dark)\n- **Catppuccin Mocha** (dark)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Catppuccin](https://github.com/catppuccin/catppuccin), under its MIT licence.\n",
+      "theme": true,
       "versions": [
         {
           "version": "1.0.0",
@@ -168,8 +169,7 @@
           "dependencies": {},
           "revoked": null
         }
-      ],
-      "theme": true
+      ]
     },
     {
       "id": "seoloon.tokyo-night",
@@ -182,6 +182,7 @@
         "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFhMWIyNiIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjN2FhMmY3Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNiYjlhZjciLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzllY2U2YSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjZmY5ZTY0Ii8+Cjwvc3ZnPgo="
       },
       "readme": "# Tokyo Night\n\nTokyo Night: the Night, Storm and Day themes.\n\n- **Tokyo Night** (dark)\n- **Tokyo Night Storm** (dark)\n- **Tokyo Night Day** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Tokyo Night](https://github.com/folke/tokyonight.nvim), under its MIT licence.\n",
+      "theme": true,
       "versions": [
         {
           "version": "1.0.0",
@@ -193,8 +194,7 @@
           "dependencies": {},
           "revoked": null
         }
-      ],
-      "theme": true
+      ]
     },
     {
       "id": "seoloon.gruvbox",
@@ -207,6 +207,7 @@
         "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzI4MjgyOCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjZmI0OTM0Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNmYWJkMmYiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iI2I4YmIyNiIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjODNhNTk4Ii8+Cjwvc3ZnPgo="
       },
       "readme": "# Gruvbox\n\nGruvbox: the dark and light themes.\n\n- **Gruvbox Dark** (dark)\n- **Gruvbox Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Gruvbox](https://github.com/morhetz/gruvbox), under its MIT licence.\n",
+      "theme": true,
       "versions": [
         {
           "version": "1.0.0",
@@ -218,8 +219,7 @@
           "dependencies": {},
           "revoked": null
         }
-      ],
-      "theme": true
+      ]
     },
     {
       "id": "seoloon.nord",
@@ -232,6 +232,7 @@
         "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzJlMzQ0MCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjOGZiY2JiIi8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiM4OGMwZDAiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzgxYTFjMSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjNWU4MWFjIi8+Cjwvc3ZnPgo="
       },
       "readme": "# Nord\n\nNord: an arctic, bluish dark theme.\n\n- **Nord** (dark)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Nord](https://www.nordtheme.com), under its MIT licence.\n",
+      "theme": true,
       "versions": [
         {
           "version": "1.0.0",
@@ -243,8 +244,32 @@
           "dependencies": {},
           "revoked": null
         }
-      ],
-      "theme": true
+      ]
+    },
+    {
+      "id": "seoloon.coffee-bean",
+      "name": "Coffee Bean",
+      "description": "Coffee Bean: the Espresso, Mocha, Cappuccino and Latte themes.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iI2YxZTZkNiIvPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDM1IDY0IDY0KSI+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI2NCIgcng9IjMyIiByeT0iNDYiIGZpbGw9IiM2YjNmMjUiLz4KICAgIDxwYXRoIGQ9Ik02NCAyMEM0NiA0MiA4MiA4NCA2NCAxMDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YxZTZkNiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo="
+      },
+      "readme": "# Coffee Bean\n\nWarm coffee tones, from a short black to a milky latte.\n\n- **Coffee Bean Espresso** (dark): the deepest roast.\n- **Coffee Bean Mocha** (dark): a softer brown, less contrast.\n- **Coffee Bean Cappuccino** (light): caramel and foam.\n- **Coffee Bean Latte** (light): the milkiest.\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
+      "theme": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.coffee-bean-1.0.0/seoloon.coffee-bean-1.0.0.absplugin",
+          "sha256": "3feb0fc66cc23141733f0f12bd5c1f22731bd10754e02b3a1501e8aaa8267260",
+          "size": 3714,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
