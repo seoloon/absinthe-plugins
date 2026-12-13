@@ -577,6 +577,32 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.classic-web",
+      "name": "Classic Web",
+      "description": "HTML, CSS and JavaScript: Emmet abbreviations, snippets, open the page in the browser. Completes the IDE's built-in support.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik00NiA0MEwyMiA2NGwyNCAyNE04MiA0MGwyNCAyNC0yNCAyNE03MiAzMEw1NiA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
+      },
+      "readme": "# Classic Web\n\nMore for HTML, CSS and JavaScript, on top of what Absinthe already does (colouring, completion, diagnostics, ESLint).\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. For Emmet: `npm install -g @olrtg/emmet-language-server`.\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Emmet in HTML, CSS, SCSS, JSX and TSX: `ul>li*3`, `.card`, `m10`, `df`…\n- Snippets: HTML (`doc`, `form`, `picture`, `dialog`…), CSS (`reset`, `flex`, `grid`, `mq`…), JavaScript (`qs`, `ael`, `fetchj`, `debounce`…).\n- Command: open the HTML page in the default browser.\n\n## Limits\n\n- Tab does not move between the fields of an Emmet expansion: Absinthe does not expand a server's snippets.\n- No live reload.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.classic-web-1.0.0/seoloon.classic-web-1.0.0.absplugin",
+          "sha256": "604700b56afb4551a7223a47d189e1912495804dd698fa8ad368353b9c02a2f2",
+          "size": 6934,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
