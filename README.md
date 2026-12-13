@@ -25,6 +25,11 @@ The public index URL used by the Absinthe integration is:
 
 `https://raw.githubusercontent.com/seoloon/absinthe-plugins/main/index.json`
 
+## Building against the IDE
+
+A plugin with a panel writes its views with the `absinthe-plugin-ui` crate of the IDE's repository, taken from a
+checkout beside this one (`../AbsintheIDE`). The panel elements are described in the IDE's plugin guide.
+
 ## Publishing a plugin
 
 Keep the private key and password in `D:\DEV\_release-keys`:
