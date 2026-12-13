@@ -1,0 +1,15 @@
+[[language]]
+id = "zig"
+extensions = ["zig", "zon"]
+name = "Zig"
+highlight = "zig"
+comment = "//"
+icon_file = "icon.svg"
+tab_size = 4
+
+# shortcut: one server at the project root, so loose files work too.
+[[server]]
+id = "zls"
+command = "zls"
+languages = ["zig"]
+root_markers = []

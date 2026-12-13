@@ -1,0 +1,67 @@
+{
+  "Resource": {
+    "prefix": "res",
+    "body": [
+      "resource \"${1:type}\" \"${2:name}\" {",
+      "  $0",
+      "}"
+    ],
+    "description": "Resource"
+  },
+  "Data source": {
+    "prefix": "data",
+    "body": [
+      "data \"${1:type}\" \"${2:name}\" {",
+      "  $0",
+      "}"
+    ],
+    "description": "Data source"
+  },
+  "Variable": {
+    "prefix": "var",
+    "body": [
+      "variable \"${1:name}\" {",
+      "  type        = ${2:string}",
+      "  description = \"${3:description}\"",
+      "}"
+    ],
+    "description": "Variable"
+  },
+  "Output": {
+    "prefix": "out",
+    "body": [
+      "output \"${1:name}\" {",
+      "  value = ${2:value}",
+      "}"
+    ],
+    "description": "Output"
+  },
+  "Module": {
+    "prefix": "mod",
+    "body": [
+      "module \"${1:name}\" {",
+      "  source = \"${2:source}\"",
+      "  $0",
+      "}"
+    ],
+    "description": "Module"
+  },
+  "Provider": {
+    "prefix": "prov",
+    "body": [
+      "provider \"${1:name}\" {",
+      "  $0",
+      "}"
+    ],
+    "description": "Provider"
+  },
+  "Locals": {
+    "prefix": "loc",
+    "body": [
+      "locals {",
+      "  $0",
+      "}"
+    ],
+    "description": "Locals"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "Local function": {
+    "prefix": "lfn",
+    "body": [
+      "local function ${1:name}(${2})",
+      "\t$0",
+      "end"
+    ],
+    "description": "Local function"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "function ${1:name}(${2})",
+      "\t$0",
+      "end"
+    ],
+    "description": "Function"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "if ${1:condition} then",
+      "\t$0",
+      "end"
+    ],
+    "description": "If"
+  },
+  "Numeric for": {
+    "prefix": "fori",
+    "body": [
+      "for ${1:i} = ${2:1}, ${3:10} do",
+      "\t$0",
+      "end"
+    ],
+    "description": "Numeric for"
+  },
+  "For pairs": {
+    "prefix": "forp",
+    "body": [
+      "for ${1:key}, ${2:value} in pairs(${3:t}) do",
+      "\t$0",
+      "end"
+    ],
+    "description": "For pairs"
+  },
+  "For ipairs": {
+    "prefix": "forip",
+    "body": [
+      "for ${1:i}, ${2:value} in ipairs(${3:t}) do",
+      "\t$0",
+      "end"
+    ],
+    "description": "For ipairs"
+  },
+  "Module": {
+    "prefix": "mod",
+    "body": [
+      "local M = {}",
+      "",
+      "$0",
+      "",
+      "return M"
+    ],
+    "description": "Module"
+  },
+  "Require": {
+    "prefix": "req",
+    "body": [
+      "local ${1:name} = require(\"${2:module}\")"
+    ],
+    "description": "Require"
+  }
+}

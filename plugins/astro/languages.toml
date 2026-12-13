@@ -1,0 +1,18 @@
+[[language]]
+id = "astro"
+extensions = ["astro"]
+name = "Astro"
+grammar = "astro.sublime-syntax"
+comment = "//"
+icon_file = "icon.svg"
+
+# The server is the project's own dev dependency, run from the server's root.
+# shortcut: a project without it has no completion until the install command is run.
+[[server]]
+id = "astro-language-server"
+command = "node"
+args = ["node_modules/@astrojs/language-server/bin/nodeServer.js", "--stdio"]
+languages = ["astro"]
+root_markers = ["package.json"]
+workspace_markers = ["pnpm-workspace.yaml", { file = "package.json", contains = "\"workspaces\"" }]
+init_options = { typescript = { tsdk = "{root}/node_modules/typescript/lib" } }

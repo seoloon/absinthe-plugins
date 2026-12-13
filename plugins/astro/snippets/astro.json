@@ -1,0 +1,65 @@
+{
+  "Page": {
+    "prefix": "apage",
+    "body": [
+      "---",
+      "const title = '${1:Title}'",
+      "---",
+      "",
+      "<html lang=\"en\">",
+      "  <head>",
+      "    <meta charset=\"utf-8\" />",
+      "    <title>{title}</title>",
+      "  </head>",
+      "  <body>",
+      "    $0",
+      "  </body>",
+      "</html>"
+    ],
+    "description": "Page"
+  },
+  "Component with props": {
+    "prefix": "acomp",
+    "body": [
+      "---",
+      "interface Props {",
+      "  ${1:title}: ${2:string}",
+      "}",
+      "",
+      "const { ${1:title} } = Astro.props",
+      "---",
+      "",
+      "<div>",
+      "  $0",
+      "</div>"
+    ],
+    "description": "Component with props"
+  },
+  "Slot": {
+    "prefix": "aslot",
+    "body": [
+      "<slot />"
+    ],
+    "description": "Slot"
+  },
+  "List": {
+    "prefix": "amap",
+    "body": [
+      "{${1:items}.map((${2:item}) => (",
+      "  <li>$0</li>",
+      "))}"
+    ],
+    "description": "List"
+  },
+  "Static paths": {
+    "prefix": "apaths",
+    "body": [
+      "export async function getStaticPaths() {",
+      "  return [",
+      "    { params: { ${1:slug}: '${2:value}' } },",
+      "  ]",
+      "}"
+    ],
+    "description": "Static paths"
+  }
+}

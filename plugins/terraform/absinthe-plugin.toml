@@ -1,0 +1,26 @@
+id = "seoloon.terraform"
+name = "Terraform"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Terraform: completion and validation (terraform-ls), init, validate, plan and format commands, snippets. Needs terraform and terraform-ls on the PATH."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["terraform", "terraform-ls"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "terraform", path = "snippets/terraform.json" }]
+commands = [
+  { id = "seoloon.terraform.init", title = "Terraform: init", terminal = ["terraform", "init"] },
+  { id = "seoloon.terraform.validate", title = "Terraform: validate", terminal = ["terraform", "validate"] },
+  { id = "seoloon.terraform.plan", title = "Terraform: plan", terminal = ["terraform", "plan"] },
+  { id = "seoloon.terraform.fmt", title = "Terraform: format the current file", terminal = ["terraform", "fmt", "${file}"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.terraform.init", when = "language:terraform" },
+  { where = "editor", command = "seoloon.terraform.validate", when = "language:terraform" },
+  { where = "editor", command = "seoloon.terraform.plan", when = "language:terraform" },
+  { where = "editor", command = "seoloon.terraform.fmt", when = "language:terraform" },
+]

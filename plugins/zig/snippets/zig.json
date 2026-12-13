@@ -1,0 +1,68 @@
+{
+  "Main": {
+    "prefix": "main",
+    "body": [
+      "const std = @import(\"std\");",
+      "",
+      "pub fn main() !void {",
+      "    $0",
+      "}"
+    ],
+    "description": "Main"
+  },
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2}) ${3:void} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Function"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "const ${1:Name} = struct {",
+      "    $0",
+      "};"
+    ],
+    "description": "Struct"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": [
+      "test \"${1:name}\" {",
+      "    $0",
+      "}"
+    ],
+    "description": "Test"
+  },
+  "If optional": {
+    "prefix": "ifo",
+    "body": [
+      "if (${1:optional}) |${2:value}| {",
+      "    $0",
+      "}"
+    ],
+    "description": "If optional"
+  },
+  "For": {
+    "prefix": "for",
+    "body": [
+      "for (${1:items}) |${2:item}| {",
+      "    $0",
+      "}"
+    ],
+    "description": "For"
+  },
+  "Switch": {
+    "prefix": "switch",
+    "body": [
+      "switch (${1:value}) {",
+      "    ${2:case} => $0,",
+      "    else => {},",
+      "}"
+    ],
+    "description": "Switch"
+  }
+}

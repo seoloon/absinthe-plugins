@@ -1,0 +1,23 @@
+id = "seoloon.astro"
+name = "Astro"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Astro: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["node", "npm"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "astro", path = "snippets/astro.json" }]
+commands = [
+  { id = "seoloon.astro.dev", title = "Astro: start the dev server", terminal = ["npm", "run", "dev"] },
+  { id = "seoloon.astro.build", title = "Astro: build the project", terminal = ["npm", "run", "build"] },
+  { id = "seoloon.astro.install-server", title = "Astro: add the language server to the project", terminal = ["npm", "install", "-D", "@astrojs/language-server", "typescript@5"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.astro.dev", when = "language:astro" },
+  { where = "editor", command = "seoloon.astro.build", when = "language:astro" },
+]

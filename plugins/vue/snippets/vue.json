@@ -1,0 +1,77 @@
+{
+  "Component with script setup": {
+    "prefix": "vbase",
+    "body": [
+      "<script setup lang=\"ts\">",
+      "$0",
+      "</script>",
+      "",
+      "<template>",
+      "  <div></div>",
+      "</template>",
+      "",
+      "<style scoped>",
+      "</style>"
+    ],
+    "description": "Component with script setup"
+  },
+  "Ref": {
+    "prefix": "vref",
+    "body": [
+      "const ${1:name} = ref(${2:value})"
+    ],
+    "description": "Ref"
+  },
+  "Computed": {
+    "prefix": "vcomputed",
+    "body": [
+      "const ${1:name} = computed(() => $0)"
+    ],
+    "description": "Computed"
+  },
+  "Watch": {
+    "prefix": "vwatch",
+    "body": [
+      "watch(${1:source}, (${2:value}) => {",
+      "  $0",
+      "})"
+    ],
+    "description": "Watch"
+  },
+  "On mounted": {
+    "prefix": "vmounted",
+    "body": [
+      "onMounted(() => {",
+      "  $0",
+      "})"
+    ],
+    "description": "On mounted"
+  },
+  "Props": {
+    "prefix": "vprops",
+    "body": [
+      "const props = defineProps<{",
+      "  ${1:name}: ${2:string}",
+      "}>()"
+    ],
+    "description": "Props"
+  },
+  "Emits": {
+    "prefix": "vemits",
+    "body": [
+      "const emit = defineEmits<{",
+      "  ${1:change}: [value: ${2:string}]",
+      "}>()"
+    ],
+    "description": "Emits"
+  },
+  "v-for": {
+    "prefix": "vfor",
+    "body": [
+      "<${1:li} v-for=\"${2:item} in ${3:items}\" :key=\"${4:item}.id\">",
+      "  $0",
+      "</li>"
+    ],
+    "description": "v-for"
+  }
+}

@@ -1,0 +1,23 @@
+id = "seoloon.svelte"
+name = "Svelte"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Svelte: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["node", "npm"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "svelte", path = "snippets/svelte.json" }]
+commands = [
+  { id = "seoloon.svelte.dev", title = "Svelte: start the dev server", terminal = ["npm", "run", "dev"] },
+  { id = "seoloon.svelte.build", title = "Svelte: build the project", terminal = ["npm", "run", "build"] },
+  { id = "seoloon.svelte.install-server", title = "Svelte: add the language server to the project", terminal = ["npm", "install", "-D", "svelte-language-server", "typescript@5"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.svelte.dev", when = "language:svelte" },
+  { where = "editor", command = "seoloon.svelte.build", when = "language:svelte" },
+]

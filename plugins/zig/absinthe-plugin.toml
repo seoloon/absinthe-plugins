@@ -1,0 +1,28 @@
+id = "seoloon.zig"
+name = "Zig"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Zig: completion and diagnostics (zls), build, run and test commands, snippets. Needs zig and zls on the PATH."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["zig", "zls"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "zig", path = "snippets/zig.json" }]
+commands = [
+  { id = "seoloon.zig.run", title = "Zig: run the current file", terminal = ["zig", "run", "${file}"] },
+  { id = "seoloon.zig.test-file", title = "Zig: test the current file", terminal = ["zig", "test", "${file}"] },
+  { id = "seoloon.zig.fmt", title = "Zig: format the current file", terminal = ["zig", "fmt", "${file}"] },
+  { id = "seoloon.zig.build", title = "Zig: build the project", terminal = ["zig", "build"] },
+  { id = "seoloon.zig.build-run", title = "Zig: build and run the project", terminal = ["zig", "build", "run"] },
+  { id = "seoloon.zig.build-test", title = "Zig: run the project's tests", terminal = ["zig", "build", "test"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.zig.run", when = "language:zig" },
+  { where = "editor", command = "seoloon.zig.test-file", when = "language:zig" },
+  { where = "editor", command = "seoloon.zig.fmt", when = "language:zig" },
+  { where = "editor", command = "seoloon.zig.build", when = "language:zig" },
+]

@@ -1,0 +1,14 @@
+[[language]]
+id = "lua"
+extensions = ["lua"]
+name = "Lua"
+highlight = "lua"
+comment = "--"
+icon_file = "icon.svg"
+
+# shortcut: one server at the project root, so loose scripts work too.
+[[server]]
+id = "lua-language-server"
+command = "lua-language-server"
+languages = ["lua"]
+root_markers = []

@@ -1,0 +1,23 @@
+[[language]]
+id = "terraform"
+extensions = ["tf"]
+name = "Terraform"
+highlight = "terraform"
+comment = "#"
+icon_file = "icon.svg"
+
+[[language]]
+id = "terraform-vars"
+extensions = ["tfvars"]
+name = "Terraform variables"
+highlight = "terraform"
+comment = "#"
+icon_file = "icon.svg"
+
+# shortcut: one server at the project root; it indexes the modules below it.
+[[server]]
+id = "terraform-ls"
+command = "terraform-ls"
+args = ["serve"]
+languages = ["terraform", "terraform-vars"]
+root_markers = []

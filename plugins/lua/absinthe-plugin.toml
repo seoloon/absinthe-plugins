@@ -1,0 +1,20 @@
+id = "seoloon.lua"
+name = "Lua"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Lua: completion and diagnostics (lua-language-server), run the current file, snippets. Needs lua-language-server on the PATH."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["lua", "lua-language-server"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "lua", path = "snippets/lua.json" }]
+commands = [
+  { id = "seoloon.lua.run", title = "Lua: run the current file", terminal = ["lua", "${file}"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.lua.run", when = "language:lua" },
+]

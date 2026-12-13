@@ -1,0 +1,23 @@
+id = "seoloon.vue"
+name = "Vue"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Vue: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["node", "npm"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "vue", path = "snippets/vue.json" }]
+commands = [
+  { id = "seoloon.vue.dev", title = "Vue: start the dev server", terminal = ["npm", "run", "dev"] },
+  { id = "seoloon.vue.build", title = "Vue: build the project", terminal = ["npm", "run", "build"] },
+  { id = "seoloon.vue.install-server", title = "Vue: add the language server to the project", terminal = ["npm", "install", "-D", "@vue/language-server@2", "typescript@5"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.vue.dev", when = "language:vue" },
+  { where = "editor", command = "seoloon.vue.build", when = "language:vue" },
+]
