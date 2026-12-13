@@ -116,6 +116,35 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.cpp",
+      "name": "C / C++",
+      "description": "C and C++: completion, diagnostics, clang-tidy and formatting (clangd), CMake build and test commands, snippets. Debugging uses the IDE's codelldb. Needs LLVM, CMake and Ninja on the PATH.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik01NiA0MmEyNCAyNCAwIDEgMCAwIDQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik03MCA1NHYyME02MCA2NGgyME0xMDAgNTR2MjBNOTAgNjRoMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwYTVmYSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="
+      },
+      "readme": "# C / C++\n\nC and C++ support for Absinthe.\n\n## Requirements\n\n[LLVM](https://llvm.org/) (`clangd`, `clang-format`), [CMake](https://cmake.org/) and\n[Ninja](https://ninja-build.org/) on the `PATH`, with a compiler:\n\n- Windows: `winget install LLVM.LLVM Kitware.CMake Ninja-build.Ninja`, plus the Visual Studio Build Tools (C++).\n  The LLVM installer does not add itself to the `PATH`: add `C:\\Program Files\\LLVM\\bin` yourself.\n- macOS: `brew install llvm cmake ninja`, then add `$(brew --prefix llvm)/bin` to the `PATH`.\n- Linux: `apt install clangd clang-format cmake ninja-build g++`.\n\nRestart Absinthe after installing. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename, errors, clang-tidy checks and formatting (clangd, configured by your\n  `.clangd`, `.clang-tidy` and `.clang-format`). `Shift+Alt+F` formats.\n- `.c` is C; `.h`, `.cpp`, `.cc`, `.cxx`, `.hpp` and the module files are C++. `//` comments, 4-space indentation,\n  snippets.\n- Commands: configure, build (`Ctrl+F8`), rebuild, CTest, clang-format.\n\n**Configure** first: it writes `build/compile_commands.json`, which clangd needs to find headers and compile\noptions. It assumes a `CMakeLists.txt` at the project root.\n\n## Debugging\n\nInstall the debugger once in *Settings › Modules › codelldb*. Build, then add a configuration to\n`.absinthe/launch.toml`, set breakpoints and press `F5` (`Ctrl+F5` runs without debugging):\n\n```toml\n[[configuration]]\nname = \"C++: app\"\ntype = \"lldb\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/build/app.exe\"\ncwd = \"${workspaceFolder}\"\nterminal = \"console\"\n```\n\nWithout `.exe` on macOS and Linux. On Windows, LLDB reads programs built with Microsoft's compiler less completely\nthan Clang or GCC ones (some standard library types show as raw fields).\n\n## Limits\n\n- Without CMake, give clangd the compile options in a `compile_flags.txt` at the project root.\n- The Visual Studio CMake generator writes no `compile_commands.json`: hence Ninja. On Windows, configure from a\n  shell where your compiler is found (a *Developer PowerShell* for MSVC).\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.cpp-1.0.0/seoloon.cpp-1.0.0.absplugin",
+          "sha256": "cc3525571e1bb8babc67e1103959835fd35413d72b4afff8a5bc7d292fbb33b0",
+          "size": 3732,
+          "permissions": [
+            "process:clangd",
+            "process:clang-format",
+            "process:cmake",
+            "process:ctest"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
