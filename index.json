@@ -114,6 +114,20 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.csharp-1.0.1/seoloon.csharp-1.0.1.absplugin",
+          "sha256": "7fb6e19ad4f279ed6089fc81cbb5fb4a59a00e608caa997a4b8a0c8660ac80a6",
+          "size": 3476,
+          "permissions": [
+            "process:dotnet",
+            "process:csharp-ls",
+            "process:netcoredbg"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
