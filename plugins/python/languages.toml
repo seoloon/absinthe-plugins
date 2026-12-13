@@ -1,0 +1,33 @@
+[[language]]
+id = "python"
+extensions = ["py", "pyi", "pyw"]
+name = "Python"
+highlight = "python"
+comment = "#"
+icon = "brand-python"
+tab_size = 4
+
+# The first server answers most requests; ruff adds lint, quick fixes and formatting.
+# shortcut: one server at the project root (empty markers), so loose scripts work too; a monorepo with a
+# `.venv` per sub-folder needs root markers.
+[[server]]
+id = "basedpyright"
+command = "uvx"
+args = ["--from", "basedpyright", "basedpyright-langserver", "--stdio"]
+languages = ["python"]
+root_markers = []
+settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } }
+
+[[server]]
+id = "ruff"
+command = "uvx"
+args = ["ruff", "server"]
+languages = ["python"]
+root_markers = []
+
+# The debugged program runs with the project's environment, debugpy laid over it.
+[[debugger]]
+type = "python"
+command = "uv"
+args = ["run", "--with", "debugpy", "python", "-m", "debugpy.adapter"]
+extensions = ["py", "pyw"]

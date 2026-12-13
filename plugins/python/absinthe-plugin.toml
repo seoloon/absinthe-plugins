@@ -1,0 +1,30 @@
+id = "seoloon.python"
+name = "Python"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Python: completion and type checking (basedpyright), lint and formatting (ruff), debugging (debugpy), run and test commands, snippets. Needs uv on the PATH."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["uv", "uvx"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "python", path = "snippets/python.json" }]
+commands = [
+  { id = "seoloon.python.run", title = "Python: run the current file", terminal = ["uv", "run", "${file}"] },
+  { id = "seoloon.python.test", title = "Python: run the tests (pytest)", terminal = ["uv", "run", "--with", "pytest", "python", "-m", "pytest"] },
+  { id = "seoloon.python.test-file", title = "Python: test the current file (pytest)", terminal = ["uv", "run", "--with", "pytest", "python", "-m", "pytest", "${file}"] },
+  { id = "seoloon.python.lint", title = "Python: lint the project (ruff)", terminal = ["uvx", "ruff", "check"] },
+  { id = "seoloon.python.fix", title = "Python: fix the current file (ruff)", terminal = ["uvx", "ruff", "check", "--fix", "${file}"] },
+]
+keybindings = [{ command = "seoloon.python.run", key = "F8" }]
+menus = [
+  { where = "editor", command = "seoloon.python.run", when = "language:python" },
+  { where = "editor", command = "seoloon.python.test-file", when = "language:python" },
+  { where = "editor", command = "seoloon.python.fix", when = "language:python" },
+  { where = "editor-tab", command = "seoloon.python.run", when = "language:python" },
+  { where = "explorer", command = "seoloon.python.run", when = "language:python" },
+  { where = "explorer", command = "seoloon.python.test-file", when = "language:python" },
+]
