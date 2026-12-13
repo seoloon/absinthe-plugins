@@ -1,0 +1,32 @@
+id = "seoloon.csharp"
+name = "C#"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "C#: completion, diagnostics and formatting (csharp-ls), debugging (netcoredbg), run, build and test commands, snippets. Needs the .NET SDK, then csharp-ls (install commands included) and netcoredbg."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["dotnet", "csharp-ls", "netcoredbg"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "csharp", path = "snippets/csharp.json" }]
+commands = [
+  { id = "seoloon.csharp.run", title = "C#: run the project", terminal = ["dotnet", "run"] },
+  { id = "seoloon.csharp.run-csproj", title = "C#: run this project (.csproj)", terminal = ["dotnet", "run", "--project", "${file}"] },
+  { id = "seoloon.csharp.build", title = "C#: build", terminal = ["dotnet", "build"] },
+  { id = "seoloon.csharp.test", title = "C#: run the tests", terminal = ["dotnet", "test"] },
+  { id = "seoloon.csharp.format", title = "C#: format the project (dotnet format)", terminal = ["dotnet", "format"] },
+  { id = "seoloon.csharp.restore", title = "C#: restore packages", terminal = ["dotnet", "restore"] },
+  { id = "seoloon.csharp.install-server-net8", title = "C#: install csharp-ls (.NET 8 SDK)", terminal = ["dotnet", "tool", "update", "-g", "csharp-ls", "--version", "0.16.0"] },
+  { id = "seoloon.csharp.install-server-net10", title = "C#: install csharp-ls (.NET 10 SDK)", terminal = ["dotnet", "tool", "update", "-g", "csharp-ls", "--version", "0.28.0"] },
+]
+keybindings = [{ command = "seoloon.csharp.run", key = "Shift+F8" }]
+menus = [
+  { where = "editor", command = "seoloon.csharp.run", when = "language:csharp" },
+  { where = "editor", command = "seoloon.csharp.test", when = "language:csharp" },
+  { where = "editor-tab", command = "seoloon.csharp.run", when = "language:csharp" },
+  { where = "explorer", command = "seoloon.csharp.run-csproj", when = "language:csproj" },
+  { where = "editor", command = "seoloon.csharp.run-csproj", when = "language:csproj" },
+]

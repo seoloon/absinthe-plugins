@@ -1,0 +1,16 @@
+{
+  "Namespace": { "prefix": "ns", "body": ["namespace ${1:Name};", "", "$0"], "description": "File-scoped namespace" },
+  "Class": { "prefix": "class", "body": ["public class ${1:Name}", "{", "    $0", "}"], "description": "Class" },
+  "Record": { "prefix": "record", "body": ["public record ${1:Name}(${2:string Value});"], "description": "Record" },
+  "Interface": { "prefix": "interface", "body": ["public interface I${1:Name}", "{", "    $0", "}"], "description": "Interface" },
+  "Constructor": { "prefix": "ctor", "body": ["public ${1:Name}(${2})", "{", "    $0", "}"], "description": "Constructor" },
+  "Property": { "prefix": "prop", "body": ["public ${1:string} ${2:Name} { get; set; }"], "description": "Auto property" },
+  "Main": { "prefix": "main", "body": ["static void Main(string[] args)", "{", "    $0", "}"], "description": "Main method" },
+  "Async method": { "prefix": "amethod", "body": ["public async Task ${1:Name}Async(${2})", "{", "    $0", "}"], "description": "Async method" },
+  "Write line": { "prefix": "cw", "body": ["Console.WriteLine($0);"], "description": "Console.WriteLine" },
+  "For": { "prefix": "for", "body": ["for (var ${1:i} = 0; i < ${2:count}; i++)", "{", "    $0", "}"], "description": "for" },
+  "Foreach": { "prefix": "foreach", "body": ["foreach (var ${1:item} in ${2:items})", "{", "    $0", "}"], "description": "foreach" },
+  "Try": { "prefix": "try", "body": ["try", "{", "    $1", "}", "catch (${2:Exception} ${3:ex})", "{", "    $0", "}"], "description": "try / catch" },
+  "Using": { "prefix": "using", "body": ["using var ${1:resource} = ${0};"], "description": "using declaration" },
+  "xUnit fact": { "prefix": "fact", "body": ["[Fact]", "public void ${1:Name}()", "{", "    $0", "}"], "description": "xUnit test" }
+}
