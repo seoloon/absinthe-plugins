@@ -1,0 +1,52 @@
+# Absinthe official plugin catalogue
+
+This public repository contains the official personal plugins developed by the
+author of [Absinthe](https://github.com/seoloon/absintheIDE). It is not a public
+community catalogue: only the author publishes here.
+
+The catalogue itself is a static, signed pair: Absinthe downloads `index.json`
+and `index.json.minisig` over HTTPS when the source is made reachable, verifies
+the signature with the pinned public key, and then verifies every package
+SHA-256 before installation.
+
+The catalogue is intentionally empty until the first plugin is published.
+
+## Repository layout
+
+- `index.json` — the catalogue, currently with no published plugins.
+- `index.json.minisig` — Minisign signature for `index.json`.
+- `minisign.pub` — public key for the catalogue; the private key is never stored here.
+- `plugins/` — working area for plugin source folders while developing them.
+- `publish.ps1` — local publishing workflow.
+
+The public index URL used by the Absinthe integration is:
+
+`https://raw.githubusercontent.com/seoloon/absinthe-plugins/main/index.json`
+
+## Publishing a plugin
+
+Keep the private key and password in `D:\DEV\_release-keys`:
+
+- `absinthe-plugins.key`
+- `absinthe-plugins.password`
+
+From this repository, run:
+
+```powershell
+.\publish.ps1 .\plugins\publisher.plugin-name
+```
+
+The script packs and validates the plugin with Absinthe's `absinthe-plugin`
+tool, creates a GitHub Release asset tagged `<id>-<version>`, adds the asset to
+`index.json`, signs the index, and commits the index changes. It never stores
+the private key in the repository and does not use CI secrets. GitHub access is
+required to publish releases and push the signed index.
+
+Publishing requires `gh auth login` and a clean, pushable checkout. Review the
+generated index and commit before pushing. The script does not push automatically.
+
+## Key rotation
+
+The public key is pinned in Absinthe releases. Rotating the key requires a
+coordinated Absinthe release that changes the pinned key, so do not replace the
+key files casually.

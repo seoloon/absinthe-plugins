@@ -1,0 +1,15 @@
+# Local build artifacts and release packages.
+*.absplugin
+target/
+
+# Local publishing secrets. The private key lives outside this repository,
+# but keep accidental copies out of Git as well.
+*.key
+*.password
+.env
+
+# Editor and OS noise.
+.idea/
+.vscode/
+*.swp
+Thumbs.db
