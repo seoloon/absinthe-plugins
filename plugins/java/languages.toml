@@ -1,0 +1,17 @@
+[[language]]
+id = "java"
+extensions = ["java"]
+name = "Java"
+highlight = "java"
+comment = "//"
+icon_file = "file.svg"
+tab_size = 4
+
+# Started by full path through `node`, which also turns snippet completions off: AbsintheIDE inserts them unexpanded.
+# shortcut: one server at the project root.
+[[server]]
+id = "jdtls"
+command = "node"
+args = ["-e", "const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process'); const win = process.platform === 'win32', q = String.fromCharCode(34), tools = path.join(os.homedir(), '.absinthe'); const onPath = n => (process.env.PATH || '').split(path.delimiter).filter(d => path.isAbsolute(d)).map(d => path.join(d, n)); const find = list => list.find(f => fs.existsSync(f)); const die = m => { console.error(m); process.exit(1); }; const java = find([...(process.env.JAVA_HOME ? [path.join(process.env.JAVA_HOME, 'bin', win ? 'java.exe' : 'java')] : []), ...onPath(win ? 'java.exe' : 'java')]); process.env.NoDefaultCurrentDirectoryInExePath = '1'; if (!java) die('Java 25 is not found (JAVA_HOME or PATH)'); const home = process.env.JDTLS_HOME || path.join(tools, 'jdtls'); const plugins = path.join(home, 'plugins'); const jar = fs.existsSync(plugins) && fs.readdirSync(plugins).find(f => f.startsWith('org.eclipse.equinox.launcher_') && f.endsWith('.jar')); if (!jar) die('Eclipse JDT LS is not found in ' + home); const program = java; const args = ['-Declipse.application=org.eclipse.jdt.ls.core.id1', '-Dosgi.bundles.defaultStartLevel=4', '-Declipse.product=org.eclipse.jdt.ls.core.product', '-Xmx1G', '--add-modules=ALL-SYSTEM', '--add-opens', 'java.base/java.util=ALL-UNNAMED', '--add-opens', 'java.base/java.lang=ALL-UNNAMED', '-jar', path.join(plugins, jar), '-configuration', path.join(home, win ? 'config_win' : process.platform === 'darwin' ? 'config_mac' : 'config_linux'), '-data', path.join(tools, 'jdtls-data', require('crypto').createHash('sha1').update(process.cwd()).digest('hex').slice(0, 16))]; const child = cp.spawn(program, args, { cwd: os.homedir(), stdio: ['pipe', 'pipe', 'inherit'] }); child.on('exit', c => process.exit(c ?? 1)); child.stdout.pipe(process.stdout); let buf = Buffer.alloc(0); const first = d => { buf = Buffer.concat([buf, d]); const at = buf.indexOf('\\r\\n\\r\\n'); if (at < 0) return; const end = at + 4 + Number(/Content-Length: (\\d+)/i.exec(buf.slice(0, at))[1]); if (buf.length < end) return; const msg = JSON.parse(buf.slice(at + 4, end)); const item = msg.params?.capabilities?.textDocument?.completion?.completionItem; if (item) item.snippetSupport = false; const body = Buffer.from(JSON.stringify(msg)); child.stdin.write('Content-Length: ' + body.length + '\\r\\n\\r\\n'); child.stdin.write(body); child.stdin.write(buf.slice(end)); process.stdin.off('data', first); process.stdin.pipe(child.stdin); }; process.stdin.on('data', first);"]
+languages = ["java"]
+root_markers = []
