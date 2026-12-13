@@ -655,6 +655,31 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.amoled",
+      "name": "AMOLED",
+      "description": "AMOLED: a pure black dark theme for OLED screens.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwMDAwMCIvPgogIDxwYXRoIGQ9Ik03NCAyOGEzOCAzOCAwIDEgMCAyOCA1NmEzMiAzMiAwIDAgMS0yOC01NnoiIGZpbGw9IiNiNGUwNjEiLz4KPC9zdmc+Cg=="
+      },
+      "readme": "# AMOLED\n\nA dark theme on pure black (`#000000`) for OLED screens: the editor, panels and terminal leave their pixels off.\nMenus and popups are barely lifted so they stay readable, and text is a soft white to limit glare.\n\n- **AMOLED** (dark)\n\nChoose it at the bottom of *Settings › Plugins*. It shows as dark, whatever *Settings › General* says. No code and no\npermission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
+      "theme": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.amoled-1.0.0/seoloon.amoled-1.0.0.absplugin",
+          "sha256": "e9c616a616dca8a9c008adf76082f65cbe62c85789705e32b6973282626a4691",
+          "size": 1635,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
