@@ -1,0 +1,21 @@
+[[language]]
+id = "powershell"
+extensions = ["ps1", "psm1", "psd1"]
+name = "PowerShell"
+highlight = "powershell"
+comment = "#"
+icon_file = "file.svg"
+tab_size = 4
+
+# PowerShell Editor Services, unzipped in ~/.absinthe/powershell-editor-services (or PSES_BUNDLE_PATH).
+# Nothing but the protocol may reach stdout.
+# shortcut: one server at the project root.
+[[server]]
+id = "powershell-editor-services"
+command = "pwsh"
+args = ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$h = $env:PSES_BUNDLE_PATH ? $env:PSES_BUNDLE_PATH : (Join-Path $HOME '.absinthe/powershell-editor-services'); $t = [IO.Path]::GetTempPath(); & (Join-Path $h 'PowerShellEditorServices/Start-EditorServices.ps1') -BundledModulesPath $h -LogPath (Join-Path $t 'absinthe-pses') -SessionDetailsPath (Join-Path $t ('absinthe-pses-' + $PID + '.json')) -HostName Absinthe -HostProfileId Absinthe -HostVersion 1.0.0 -Stdio -LogLevel Warning"]
+languages = ["powershell"]
+root_markers = []
+
+[server.settings.powershell.codeFormatting]
+openBraceOnSameLine = true

@@ -1,0 +1,28 @@
+[[language]]
+id = "shellscript"
+extensions = ["sh", "bash"]
+name = "Shell"
+highlight = "bash"
+comment = "#"
+icon_file = "file.svg"
+tab_size = 2
+
+# bash-language-server does not parse zsh: no server for it.
+[[language]]
+id = "zsh"
+extensions = ["zsh"]
+name = "Zsh"
+highlight = "bash"
+comment = "#"
+icon_file = "file.svg"
+tab_size = 2
+
+# Installed by npm, so a `.cmd` on Windows, which the IDE cannot start by name: started through `node` and a shell.
+# It finds `shellcheck` and `shfmt` on the PATH by itself.
+# shortcut: one server at the project root.
+[[server]]
+id = "bash-language-server"
+command = "node"
+args = ["-e", "require('child_process').spawn('bash-language-server start',{shell:true,stdio:'inherit'}).on('exit',c=>process.exit(c??1))"]
+languages = ["shellscript"]
+root_markers = []

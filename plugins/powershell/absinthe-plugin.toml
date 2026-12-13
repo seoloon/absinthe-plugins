@@ -1,0 +1,25 @@
+id = "seoloon.powershell"
+name = "PowerShell"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "PowerShell: completion, diagnostics and formatting (PowerShell Editor Services, PSScriptAnalyzer), run, analyze and test the current file, snippets. Needs PowerShell 7 (pwsh)."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["pwsh"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "powershell", path = "snippets/powershell.json" }]
+# No double quote in the arguments: the IDE refuses one on Windows.
+commands = [
+  { id = "seoloon.powershell.run", title = "PowerShell: run the current script", terminal = ["pwsh", "-NoLogo", "-NoProfile", "-File", "${file}"] },
+  { id = "seoloon.powershell.analyze", title = "PowerShell: analyze the current file (PSScriptAnalyzer)", terminal = ["pwsh", "-NoLogo", "-NoProfile", "-CommandWithArgs", "$env:PSModulePath += [IO.Path]::PathSeparator + (Join-Path $HOME '.absinthe/powershell-editor-services'); Invoke-ScriptAnalyzer -Path $args[0] | Format-Table Severity, Line, RuleName, Message -Wrap", "${file}"] },
+  { id = "seoloon.powershell.test", title = "PowerShell: run the Pester tests of the current file", terminal = ["pwsh", "-NoLogo", "-NoProfile", "-CommandWithArgs", "Invoke-Pester -Path $args[0] -Output Detailed", "${file}"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.powershell.run", when = "language:powershell" },
+  { where = "editor", command = "seoloon.powershell.analyze", when = "language:powershell" },
+  { where = "editor", command = "seoloon.powershell.test", when = "language:powershell" },
+]
