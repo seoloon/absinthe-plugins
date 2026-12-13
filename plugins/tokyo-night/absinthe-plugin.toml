@@ -1,0 +1,14 @@
+id = "seoloon.tokyo-night"
+name = "Tokyo Night"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Tokyo Night: the Night, Storm and Day themes."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "night", label = "Tokyo Night", kind = "dark", tokens = "themes/night.json" },
+  { id = "storm", label = "Tokyo Night Storm", kind = "dark", tokens = "themes/storm.json" },
+  { id = "day", label = "Tokyo Night Day", kind = "light", tokens = "themes/day.json" },
+]
