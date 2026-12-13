@@ -405,6 +405,33 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.terraform",
+      "name": "Terraform",
+      "description": "Terraform: completion and validation (terraform-ls), init, validate, plan and format commands, snippets. Needs terraform and terraform-ls on the PATH.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxnIGZpbGw9IiM4YjVjZjYiPjxwYXRoIGQ9Ik0yNiAyOGwyNiAxNXYzMEwyNiA1OHoiLz48cGF0aCBkPSJNNTggNDZsMjYgMTV2MzBMNTggNzZ6Ii8+PHBhdGggZD0iTTkwIDQzbDI2LTE1djMwTDkwIDczeiIvPjxwYXRoIGQ9Ik01OCA4NGwyNiAxNXYxOEw1OCAxMDJ6Ii8+PC9nPgo8L3N2Zz4K"
+      },
+      "readme": "# Terraform\n\nTerraform support for Absinthe.\n\n## Requirements\n\n1. [Terraform](https://developer.hashicorp.com/terraform/install) on the `PATH`\n   (`winget install --id Hashicorp.Terraform -e`).\n2. [terraform-ls](https://github.com/hashicorp/terraform-ls) (`winget install --id Hashicorp.TerraformLanguageServer -e`,\n   `brew install hashicorp/tap/terraform-ls`).\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, validation and formatting (terraform-ls). Run **init** first: provider\n  schemas come from it.\n- `.tf`, `.tfvars`; `#` comments; snippets (`res`, `data`, `var`, `out`, `mod`…).\n- Commands: `init`, `validate`, `plan`, `fmt`.\n\n## Limits\n\n- `apply` and `destroy` are not offered: type them yourself.\n- OpenTofu (`tofu`) is not handled.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.terraform-1.0.0/seoloon.terraform-1.0.0.absplugin",
+          "sha256": "331b30996494d09e712423848533ee27d5c3b4105f1699f778d7f13009c02ab2",
+          "size": 2375,
+          "permissions": [
+            "process:terraform",
+            "process:terraform-ls"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
