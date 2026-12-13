@@ -474,6 +474,31 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.zen",
+      "name": "Zen",
+      "description": "Zen: soft sage, mist and sand, for calm long sessions. A dark and a light theme.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzIwMjYyNSIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZGJmYTkiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMTk2IDQwIiB0cmFuc2Zvcm09InJvdGF0ZSgtNjAgNjQgNjQpIi8+Cjwvc3ZnPgo="
+      },
+      "readme": "# Zen\n\nSoft sage, mist and sand: muted colours and gentle contrast, for long calm sessions.\n\n- **Zen Dark** (dark)\n- **Zen Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
+      "theme": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.zen-1.0.0/seoloon.zen-1.0.0.absplugin",
+          "sha256": "e066bee53f1eaeb807da73db107c924387892831be1ebeee206dee4c2e613f43",
+          "size": 2328,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
