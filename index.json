@@ -270,6 +270,33 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.vue",
+      "name": "Vue",
+      "description": "Vue: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0yNCAzMmw0MCA2OCA0MC02OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDJiODgzIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDggMzJsMTYgMjggMTYtMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+      },
+      "readme": "# Vue\n\nVue support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. The language server **in each project**: run **Vue: add the language server to the project** from the command\n   palette, or type it yourself with your package manager:\n\n   ```sh\n   npm install -D @vue/language-server@2 typescript@5\n   ```\n\n   Then restart Absinthe. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors in `.vue` files (Vue language server).\n- Colouring and snippets (`vbase`, `vref`, `vcomputed`, `vprops`, `vfor`…).\n- Commands: `npm run dev`, `npm run build`, and the server's installation.\n\n## Limits\n\n- The language server stays on version 2: version 3 needs a TypeScript bridge that only the editor can provide.\n- TypeScript 5 is required (`typescript/lib`).\n- In a `.ts` file, an imported `.vue` component is only typed through the `*.vue` declaration of the project.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.vue-1.0.0/seoloon.vue-1.0.0.absplugin",
+          "sha256": "0352384dee426f12513a4adc7d7078e84f9003e154b63aa7d8f7c4bf83a31caf",
+          "size": 2508,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
