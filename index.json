@@ -351,6 +351,19 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.svelte-1.0.1/seoloon.svelte-1.0.1.absplugin",
+          "sha256": "4f64eb1270476753a0547c67a433121e4c97219e87efd3dbd324414e25919343",
+          "size": 2613,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
