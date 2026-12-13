@@ -324,6 +324,33 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.astro",
+      "name": "Astro",
+      "description": "Astro: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0zMCA5Nkw1NiAzMGgxNmwyNiA2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDggOTJjNCAyMCAyOCAyMCAzMiAwLTEwIDgtMjIgOC0zMiAweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1ZDAxIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K"
+      },
+      "readme": "# Astro\n\nAstro support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. The language server **in each project**: run **Astro: add the language server to the project** from the command\n   palette, or type it yourself with your package manager:\n\n   ```sh\n   npm install -D @astrojs/language-server typescript@5\n   ```\n\n   Then restart Absinthe. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition and type errors in `.astro` files (Astro language server).\n- Colouring and snippets (`apage`, `acomp`, `amap`, `apaths`…).\n- Commands: `npm run dev`, `npm run build`, and the server's installation.\n\n## Limits\n\n- Colouring is this plugin's own: TypeScript in the frontmatter and HTML below; `{…}` expressions stay plain.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.astro-1.0.0/seoloon.astro-1.0.0.absplugin",
+          "sha256": "c089dce8f6ff6f164fe1df74f547604262491c4f26b021f878d96072a6213fd0",
+          "size": 3046,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
