@@ -1,0 +1,21 @@
+{
+  "Modern reset": {"prefix":"reset","body":["*,","*::before,","*::after {","  box-sizing: border-box;","}","","* {","  margin: 0;","}","","body {","  min-height: 100vh;","  line-height: 1.5;","  -webkit-font-smoothing: antialiased;","}","","img,","picture,","video,","canvas,","svg {","  display: block;","  max-width: 100%;","}","","input,","button,","textarea,","select {","  font: inherit;","}"],"description":"Modern reset"},
+  "Flexbox": {"prefix":"flex","body":["display: flex;","flex-direction: ${1|row,column|};","justify-content: ${2|flex-start,center,space-between,space-around,flex-end|};","align-items: ${3|stretch,center,flex-start,flex-end|};","gap: ${4:1rem};"],"description":"Flexbox"},
+  "Center the children": {"prefix":"center","body":["display: grid;","place-items: center;"],"description":"Center the children"},
+  "Responsive grid": {"prefix":"grid","body":["display: grid;","grid-template-columns: repeat(auto-fit, minmax(${1:16rem}, 1fr));","gap: ${2:1rem};"],"description":"Responsive grid"},
+  "Grid areas": {"prefix":"areas","body":["display: grid;","grid-template-areas:","  \"header header\"","  \"${1:nav} main\"","  \"footer footer\";","grid-template-columns: ${2:16rem} 1fr;"],"description":"Grid areas"},
+  "Media query": {"prefix":"mq","body":["@media (min-width: ${1:48rem}) {","  $0","}"],"description":"Media query"},
+  "Dark color scheme": {"prefix":"dark","body":["@media (prefers-color-scheme: dark) {","  $0","}"],"description":"Dark color scheme"},
+  "Reduced motion": {"prefix":"motion","body":["@media (prefers-reduced-motion: reduce) {","  *,","  *::before,","  *::after {","    animation-duration: 0.01ms !important;","    transition-duration: 0.01ms !important;","  }","}"],"description":"Reduced motion"},
+  "Custom properties": {"prefix":"vars","body":[":root {","  --color-bg: ${1:#fff};","  --color-text: ${2:#111};","  --color-accent: ${3:#3b4fd8};","  --space: ${4:1rem};","}"],"description":"Custom properties"},
+  "Use a variable": {"prefix":"var","body":["var(--${1:name})"],"description":"Use a variable"},
+  "Animation": {"prefix":"keyframes","body":["@keyframes ${1:fade-in} {","  from {","    ${2:opacity: 0;}","  }","  to {","    ${3:opacity: 1;}","  }","}"],"description":"Animation"},
+  "Transition": {"prefix":"transition","body":["transition: ${1:all} ${2:200ms} ${3|ease,ease-in,ease-out,ease-in-out,linear|};"],"description":"Transition"},
+  "One line with ellipsis": {"prefix":"truncate","body":["overflow: hidden;","text-overflow: ellipsis;","white-space: nowrap;"],"description":"One line with ellipsis"},
+  "Limit to N lines": {"prefix":"clamplines","body":["display: -webkit-box;","-webkit-box-orient: vertical;","-webkit-line-clamp: ${1:3};","overflow: hidden;"],"description":"Limit to N lines"},
+  "Fluid font size": {"prefix":"fluid","body":["font-size: clamp(${1:1rem}, ${2:2.5vw}, ${3:2rem});"],"description":"Fluid font size"},
+  "Centered container": {"prefix":"container","body":["width: min(100% - ${1:2rem}, ${2:70rem});","margin-inline: auto;"],"description":"Centered container"},
+  "Visible to screen readers only": {"prefix":"sronly","body":[".sr-only {","  position: absolute;","  width: 1px;","  height: 1px;","  overflow: hidden;","  clip-path: inset(50%);","  white-space: nowrap;","}"],"description":"Visible to screen readers only"},
+  "Visible keyboard focus": {"prefix":"focus","body":[":focus-visible {","  outline: ${1:2px} solid ${2:currentColor};","  outline-offset: ${3:2px};","}"],"description":"Visible keyboard focus"},
+  "Web font": {"prefix":"fontface","body":["@font-face {","  font-family: \"${1:Name}\";","  src: url(\"${2:font.woff2}\") format(\"woff2\");","  font-display: swap;","}"],"description":"Web font"}
+}

@@ -1,0 +1,20 @@
+{
+  "HTML5 page": {"prefix":"doc","body":["<!doctype html>","<html lang=\"${1:en}\">","<head>","  <meta charset=\"utf-8\">","  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">","  <title>${2:Page}</title>","  <link rel=\"stylesheet\" href=\"${3:style.css}\">","</head>","<body>","  $0","  <script src=\"${4:script.js}\" type=\"module\"></script>","</body>","</html>"],"description":"HTML5 page"},
+  "Page layout": {"prefix":"layout","body":["<header>","  <nav aria-label=\"${1:Main}\">$2</nav>","</header>","<main>","  $0","</main>","<footer>$3</footer>"],"description":"Page layout"},
+  "Description and Open Graph": {"prefix":"metaog","body":["<meta name=\"description\" content=\"${1:Description}\">","<meta property=\"og:title\" content=\"${2:Title}\">","<meta property=\"og:description\" content=\"${3:Description}\">","<meta property=\"og:image\" content=\"${4:https://example.com/image.png}\">","<meta property=\"og:url\" content=\"${5:https://example.com}\">"],"description":"Description and Open Graph"},
+  "Favicon": {"prefix":"favicon","body":["<link rel=\"icon\" href=\"${1:favicon.svg}\" type=\"image/svg+xml\">"],"description":"Favicon"},
+  "Navigation list": {"prefix":"nav","body":["<nav aria-label=\"${1:Main}\">","  <ul>","    <li><a href=\"${2:#}\">${3:Home}</a></li>","    $0","  </ul>","</nav>"],"description":"Navigation list"},
+  "Form": {"prefix":"form","body":["<form action=\"${1:#}\" method=\"${2|post,get|}\">","  <label for=\"${3:name}\">${4:Name}</label>","  <input type=\"text\" id=\"${5:name}\" name=\"${6:name}\" required>","  $0","  <button type=\"submit\">${7:Send}</button>","</form>"],"description":"Form"},
+  "Labelled field": {"prefix":"field","body":["<label for=\"${1:email}\">${2:Email}</label>","<input type=\"${3|email,text,password,number,date,tel,url,search|}\" id=\"${4:email}\" name=\"${5:email}\">"],"description":"Labelled field"},
+  "Select": {"prefix":"select","body":["<select id=\"${1:choice}\" name=\"${2:choice}\">","  <option value=\"${3:1}\">${4:One}</option>","  $0","</select>"],"description":"Select"},
+  "Accessible table": {"prefix":"table","body":["<table>","  <caption>${1:Title}</caption>","  <thead>","    <tr><th scope=\"col\">${2:Column}</th></tr>","  </thead>","  <tbody>","    <tr><td>$0</td></tr>","  </tbody>","</table>"],"description":"Accessible table"},
+  "Image": {"prefix":"img","body":["<img src=\"${1:image.jpg}\" alt=\"${2:Description}\" width=\"${3:800}\" height=\"${4:600}\" loading=\"lazy\">"],"description":"Image"},
+  "Responsive picture": {"prefix":"picture","body":["<picture>","  <source srcset=\"${1:image.avif}\" type=\"image/avif\">","  <source srcset=\"${2:image.webp}\" type=\"image/webp\">","  <img src=\"${3:image.jpg}\" alt=\"${4:Description}\" loading=\"lazy\">","</picture>"],"description":"Responsive picture"},
+  "Figure": {"prefix":"figure","body":["<figure>","  <img src=\"${1:image.jpg}\" alt=\"${2:Description}\">","  <figcaption>${3:Caption}</figcaption>","</figure>"],"description":"Figure"},
+  "Video": {"prefix":"video","body":["<video controls preload=\"metadata\" poster=\"${1:poster.jpg}\">","  <source src=\"${2:video.mp4}\" type=\"video/mp4\">","</video>"],"description":"Video"},
+  "Modal dialog": {"prefix":"dialog","body":["<dialog id=\"${1:modal}\">","  <form method=\"dialog\">","    <p>${2:Message}</p>","    <button>${3:Close}</button>","  </form>","</dialog>"],"description":"Modal dialog"},
+  "Disclosure": {"prefix":"details","body":["<details>","  <summary>${1:Summary}</summary>","  $0","</details>"],"description":"Disclosure"},
+  "Template": {"prefix":"template","body":["<template id=\"${1:item}\">","  $0","</template>"],"description":"Template"},
+  "Module script": {"prefix":"ascript","body":["<script type=\"module\" src=\"${1:script.js}\"></script>"],"description":"Module script"},
+  "Stylesheet link": {"prefix":"css","body":["<link rel=\"stylesheet\" href=\"${1:style.css}\">"],"description":"Stylesheet link"}
+}

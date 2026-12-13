@@ -1,0 +1,21 @@
+id = "seoloon.classic-web"
+name = "Classic Web"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "HTML, CSS and JavaScript: Emmet abbreviations, snippets, open the page in the browser. Completes the IDE's built-in support."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["node"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "html", path = "snippets/html.json" }, { language = "css", path = "snippets/css.json" }, { language = "scss", path = "snippets/css.json" }, { language = "javascript", path = "snippets/javascript.json" }]
+commands = [
+  { id = "seoloon.classic-web.open", title = "Web: open the page in the browser", terminal = ["node", "-e", "const p=process.platform,s=require('path');require('child_process').spawn(p==='win32'?s.join(process.env.SystemRoot,'explorer.exe'):p==='darwin'?'open':'xdg-open',[s.resolve(process.argv[1])],{detached:true,stdio:'ignore'}).unref()", "--", "${file}"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.classic-web.open", when = "language:html" },
+  { where = "explorer", command = "seoloon.classic-web.open", when = "language:html" },
+]
