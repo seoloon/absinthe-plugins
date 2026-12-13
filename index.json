@@ -168,7 +168,8 @@
           "dependencies": {},
           "revoked": null
         }
-      ]
+      ],
+      "theme": true
     },
     {
       "id": "seoloon.tokyo-night",
@@ -192,7 +193,8 @@
           "dependencies": {},
           "revoked": null
         }
-      ]
+      ],
+      "theme": true
     },
     {
       "id": "seoloon.gruvbox",
@@ -216,7 +218,8 @@
           "dependencies": {},
           "revoked": null
         }
-      ]
+      ],
+      "theme": true
     },
     {
       "id": "seoloon.nord",
@@ -240,7 +243,8 @@
           "dependencies": {},
           "revoked": null
         }
-      ]
+      ],
+      "theme": true
     }
   ]
 }
