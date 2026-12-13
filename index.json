@@ -603,6 +603,32 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.java",
+      "name": "Java",
+      "description": "Java: completion, diagnostics, navigation and formatting (Eclipse JDT LS), Maven and Gradle projects, run the current file, build and test, snippets. Needs Java 25.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik00MCA2MGg0MHYxOGEyMCAyMCAwIDAgMS00MCAwek04MCA2NGg2YTkgOSAwIDAgMSAwIDE4aC04TTUwIDMyYy04IDggOCAxMCAwIDE4TTY2IDMyYy04IDggOCAxMCAwIDE4TTM2IDEwOGg1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjg5ODIwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
+      },
+      "readme": "# Java\n\nJava support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. A JDK 25 or later, on `JAVA_HOME` or the `PATH` (`winget install -e --id Microsoft.OpenJDK.25`).\n3. [Eclipse JDT LS](https://download.eclipse.org/jdtls/snapshots/) unpacked into `~/.absinthe/jdtls` (or `JDTLS_HOME`).\n\nThe project must be trusted. Restart Absinthe after installing. The first opening of a project takes a while (import and indexing).\n\n## What it does\n\n- Completion, hover, go to definition, references, rename, diagnostics and formatting (Eclipse JDT LS), in Maven and Gradle projects or on loose files.\n- Snippets (`main`, `record`, `sout`, `stream`, `test`…).\n- Commands: run the current file (`java File.java`), build and test the project (the wrapper first, else `gradle` or `mvn`).\n\n## Limits\n\n- Absinthe does not add the imports a completion asks for: use the quick fix on the unresolved name.\n- Completions insert the name without argument placeholders.\n- No debugger. Build and test look for the project at the root of the workspace.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.java-1.0.0/seoloon.java-1.0.0.absplugin",
+          "sha256": "db3287d7decb4d0df89923f3d20c2aedeb8f1ac73da055fa8ecbe312d4f260bd",
+          "size": 5308,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
