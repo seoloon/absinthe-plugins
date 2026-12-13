@@ -550,6 +550,33 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.shell",
+      "name": "Shell",
+      "description": "Shell (sh, bash): completion, diagnostics and formatting (bash-language-server, ShellCheck, shfmt), run and check the current script, snippets. zsh: snippets and colouring.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+DQogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMxZTI5M2IiLz4NCiAgPHBhdGggZD0iTTI4IDQwbDI2IDI0LTI2IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNNjQgOTBoMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQo8L3N2Zz4NCg=="
+      },
+      "readme": "# Shell\r\n\r\nShell (`sh`, `bash`) support for Absinthe, with colouring and snippets for `zsh`.\r\n\r\n## Requirements\r\n\r\n1. [Node.js](https://nodejs.org/) on the `PATH`.\r\n2. The language server and its two tools:\r\n\r\n   ```sh\r\n   npm install -g bash-language-server\r\n   winget install -e --id koalaman.shellcheck    # macOS: brew install shellcheck\r\n   winget install -e --id mvdan.shfmt            # macOS: brew install shfmt\r\n   ```\r\n\r\n3. To run scripts on Windows, [Git for Windows](https://git-scm.com/): its `bash` is used, not WSL's.\r\n\r\nThe project must be trusted. Restart Absinthe after installing.\r\n\r\n## What it does\r\n\r\n- Completion, hover, go to definition, references and rename (bash-language-server).\r\n- Diagnostics and quick fixes (ShellCheck), formatting (shfmt).\r\n- `.sh`, `.bash`, `.zsh`; `#` comments; snippets (`bash`, `fn`, `if`, `forf`, `wr`, `getopts`, `trap`…).\r\n- Commands: run the script, check its syntax (`bash -n`), run ShellCheck.\r\n\r\n## Limits\r\n\r\n- `zsh` has no language server nor commands: none of these tools parses it.\r\n- Files without an extension (`.bashrc`, a script known by its `#!` line only) are not recognised by the server.\r\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.shell-1.0.0/seoloon.shell-1.0.0.absplugin",
+          "sha256": "7f03b716feaaacb8a3dd30e2c99384bb3d0a76f5765d6f359fb9f7cc86ddaa04",
+          "size": 4435,
+          "permissions": [
+            "process:node",
+            "process:shellcheck"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
