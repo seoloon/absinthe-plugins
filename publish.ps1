@@ -26,6 +26,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $AbsintheRepo 'Cargo.toml') -PathTyp
 $manifest = Get-Content -Raw -LiteralPath $manifestPath
 $id = [regex]::Match($manifest, '(?m)^\s*id\s*=\s*"([^"]+)"').Groups[1].Value
 $version = [regex]::Match($manifest, '(?m)^\s*version\s*=\s*"([^"]+)"').Groups[1].Value
+$wasmRelative = [regex]::Match($manifest, '(?m)^\s*wasm\s*=\s*"([^"]+)"').Groups[1].Value
 if ([string]::IsNullOrWhiteSpace($id) -or [string]::IsNullOrWhiteSpace($version)) {
     throw 'The plugin manifest must define id and version.'
 }
@@ -37,6 +38,23 @@ $assetUrl = "https://github.com/$Repository/releases/download/$tag/$packageName"
 
 Push-Location $repoRoot
 try {
+    $cargoManifest = Join-Path $plugin 'Cargo.toml'
+    if (-not [string]::IsNullOrWhiteSpace($wasmRelative) -and (Test-Path -LiteralPath $cargoManifest -PathType Leaf)) {
+        Write-Output "Building $id WASM component..."
+        $metadataJson = & cargo metadata --manifest-path $cargoManifest --offline --no-deps --format-version 1
+        if ($LASTEXITCODE -ne 0) { throw 'Cargo metadata failed.' }
+        $metadata = $metadataJson | ConvertFrom-Json
+        $packageMetadata = @($metadata.packages)[0]
+        $cdylib = @($packageMetadata.targets | Where-Object { $_.kind -contains 'cdylib' })[0]
+        if ($null -eq $cdylib) { throw 'Cargo package has no cdylib target for the declared WASM component.' }
+        & cargo build --manifest-path $cargoManifest --offline --release --target wasm32-wasip2
+        if ($LASTEXITCODE -ne 0) { throw 'WASM build failed.' }
+        $builtWasm = Join-Path $plugin "target\wasm32-wasip2\release\$($cdylib.name).wasm"
+        if (-not (Test-Path -LiteralPath $builtWasm -PathType Leaf)) { throw "Built WASM not found: $builtWasm" }
+        $wasmPath = Join-Path $plugin $wasmRelative
+        Copy-Item -LiteralPath $builtWasm -Destination $wasmPath -Force
+    }
+
     & cargo run --manifest-path (Join-Path $AbsintheRepo 'Cargo.toml') --offline -p absinthe-plugins --bin absinthe-plugin -- pack $plugin $package
     if ($LASTEXITCODE -ne 0) { throw 'Plugin packaging failed.' }
 

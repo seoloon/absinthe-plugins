@@ -1,4 +1,4 @@
-wit_bindgen::generate!({ world: "plugin", path: "../../../crates/plugins/wit" });
+wit_bindgen::generate!({ world: "plugin", path: "../../wit" });
 
 use serde_json::{json, Value};
 

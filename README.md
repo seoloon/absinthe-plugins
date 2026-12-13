@@ -9,13 +9,15 @@ and `index.json.minisig` over HTTPS when the source is made reachable, verifies
 the signature with the pinned public key, and then verifies every package
 SHA-256 before installation.
 
-The catalogue is intentionally empty until the first plugin is published.
+The catalogue may start empty; it currently contains the official `seoloon.notes`
+plugin.
 
 ## Repository layout
 
 - `index.json` — the catalogue, currently with no published plugins.
 - `index.json.minisig` — Minisign signature for `index.json`.
 - `minisign.pub` — public key for the catalogue; the private key is never stored here.
+- `wit/absinthe-plugin.wit` — the pinned plugin interface used to build plugins from this repository.
 - `plugins/` — working area for plugin source folders while developing them.
 - `publish.ps1` — local publishing workflow.
 
@@ -36,9 +38,12 @@ From this repository, run:
 .\publish.ps1 .\plugins\publisher.plugin-name
 ```
 
-The script packs and validates the plugin with Absinthe's `absinthe-plugin`
-tool, creates a GitHub Release asset tagged `<id>-<version>`, adds the asset to
-`index.json`, signs the index, and commits the index changes. It never stores
+For Rust/WASM plugins with a `Cargo.toml`, the script first rebuilds the
+`wasm32-wasip2` component and copies it to the path declared by `wasm` in the
+manifest. It then packs and validates the plugin with Absinthe's
+`absinthe-plugin` tool, creates a GitHub Release asset tagged `<id>-<version>`,
+adds the asset to `index.json`, signs the index, and commits the index changes.
+It never stores
 the private key in the repository and does not use CI secrets. GitHub access is
 required to publish releases and push the signed index.
 
