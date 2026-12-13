@@ -1,0 +1,31 @@
+id = "seoloon.cpp"
+name = "C / C++"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "C and C++: completion, diagnostics, clang-tidy and formatting (clangd), CMake build and test commands, snippets. Debugging uses the IDE's codelldb. Needs LLVM, CMake and Ninja on the PATH."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["clangd", "clang-format", "cmake", "ctest"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [
+  { language = "cpp", path = "snippets/cpp.json" },
+  { language = "c", path = "snippets/c.json" },
+]
+commands = [
+  { id = "seoloon.cpp.configure", title = "C/C++: configure (CMake, Ninja, Debug)", terminal = ["cmake", "-S", ".", "-B", "build", "-G", "Ninja", "-DCMAKE_BUILD_TYPE=Debug", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"] },
+  { id = "seoloon.cpp.build", title = "C/C++: build (CMake)", terminal = ["cmake", "--build", "build"] },
+  { id = "seoloon.cpp.clean", title = "C/C++: rebuild from clean", terminal = ["cmake", "--build", "build", "--clean-first"] },
+  { id = "seoloon.cpp.test", title = "C/C++: run the tests (CTest)", terminal = ["ctest", "--test-dir", "build", "--output-on-failure"] },
+  { id = "seoloon.cpp.format", title = "C/C++: format the current file (clang-format)", terminal = ["clang-format", "-i", "${file}"] },
+]
+keybindings = [{ command = "seoloon.cpp.build", key = "Ctrl+F8" }]
+menus = [
+  { where = "editor", command = "seoloon.cpp.build", when = "language:cpp" },
+  { where = "editor", command = "seoloon.cpp.test", when = "language:cpp" },
+  { where = "editor", command = "seoloon.cpp.build", when = "language:c" },
+  { where = "editor", command = "seoloon.cpp.test", when = "language:c" },
+]

@@ -1,0 +1,26 @@
+# shortcut: `.h` counts as C++ (the usual mix); clangd takes the real language from compile_commands.json.
+[[language]]
+id = "cpp"
+extensions = ["cpp", "cc", "cxx", "hpp", "hh", "hxx", "h", "inl", "ipp", "ixx", "cppm"]
+name = "C++"
+highlight = "cpp"
+comment = "//"
+icon_file = "icon.svg"
+tab_size = 4
+
+[[language]]
+id = "c"
+extensions = ["c"]
+name = "C"
+highlight = "c"
+comment = "//"
+icon_file = "icon.svg"
+tab_size = 4
+
+# No debugger here: the IDE's own `lldb` (codelldb) already takes C and C++ files.
+[[server]]
+id = "clangd"
+command = "clangd"
+args = ["--background-index", "--clang-tidy", "--header-insertion=iwyu", "--pch-storage=memory"]
+languages = ["cpp", "c"]
+root_markers = []
