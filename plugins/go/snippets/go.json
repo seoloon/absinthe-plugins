@@ -1,0 +1,18 @@
+{
+  "Main package": { "prefix": "pkgmain", "body": ["package main", "", "func main() {", "\t$0", "}"], "description": "package main and main()" },
+  "Function": { "prefix": "func", "body": ["func ${1:name}(${2}) ${3:error} {", "\t$0", "}"], "description": "Function" },
+  "Method": { "prefix": "meth", "body": ["func (${1:r} *${2:Type}) ${3:name}(${4}) ${5:error} {", "\t$0", "}"], "description": "Method" },
+  "Struct": { "prefix": "struct", "body": ["type ${1:Name} struct {", "\t${0}", "}"], "description": "Struct type" },
+  "Interface": { "prefix": "interface", "body": ["type ${1:Name} interface {", "\t${0}", "}"], "description": "Interface type" },
+  "If error": { "prefix": "iferr", "body": ["if err != nil {", "\treturn ${0:err}", "}"], "description": "if err != nil" },
+  "Wrap error": { "prefix": "errw", "body": ["if err != nil {", "\treturn fmt.Errorf(\"${1:context}: %w\", err)", "}"], "description": "Return a wrapped error" },
+  "For range": { "prefix": "forr", "body": ["for ${1:_}, ${2:v} := range ${3:items} {", "\t$0", "}"], "description": "for range" },
+  "Switch": { "prefix": "switch", "body": ["switch ${1:value} {", "case ${2:x}:", "\t$0", "default:", "}"], "description": "switch" },
+  "Select": { "prefix": "select", "body": ["select {", "case ${1:v} := <-${2:ch}:", "\t$0", "case <-ctx.Done():", "}"], "description": "select with cancellation" },
+  "Goroutine": { "prefix": "gof", "body": ["go func() {", "\t$0", "}()"], "description": "Anonymous goroutine" },
+  "Defer": { "prefix": "defer", "body": ["defer func() {", "\t$0", "}()"], "description": "Deferred function" },
+  "HTTP handler": { "prefix": "handler", "body": ["func ${1:name}(w http.ResponseWriter, r *http.Request) {", "\t$0", "}"], "description": "net/http handler" },
+  "Test": { "prefix": "test", "body": ["func Test${1:Name}(t *testing.T) {", "\t$0", "}"], "description": "Test function" },
+  "Table test": { "prefix": "ttest", "body": ["func Test${1:Name}(t *testing.T) {", "\ttests := []struct {", "\t\tname string", "\t}{", "\t\t{name: \"${2:case}\"},", "\t}", "\tfor _, tt := range tests {", "\t\tt.Run(tt.name, func(t *testing.T) {", "\t\t\t$0", "\t\t})", "\t}", "}"], "description": "Table-driven test" },
+  "Benchmark": { "prefix": "bench", "body": ["func Benchmark${1:Name}(b *testing.B) {", "\tfor b.Loop() {", "\t\t$0", "\t}", "}"], "description": "Benchmark (Go 1.24+)" }
+}

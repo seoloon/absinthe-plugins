@@ -1,0 +1,25 @@
+[[language]]
+id = "go"
+extensions = ["go"]
+name = "Go"
+highlight = "go"
+comment = "//"
+icon = "brand-golang"
+tab_size = 4
+hard_tabs = true
+
+# Installed with `go install`, not `go run …@latest`: compiling on first use outlasts the IDE's start timeouts.
+# shortcut: one server at the project root (empty markers), so loose files and several modules work; gopls finds them.
+[[server]]
+id = "gopls"
+command = "gopls"
+languages = ["go"]
+root_markers = []
+settings = { gopls = { staticcheck = true } }
+
+[[debugger]]
+type = "go"
+command = "dlv"
+args = ["dap", "--listen=127.0.0.1:{port}"]
+tcp = true
+extensions = ["go"]

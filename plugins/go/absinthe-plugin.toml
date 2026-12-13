@@ -1,0 +1,35 @@
+id = "seoloon.go"
+name = "Go"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Go: completion, diagnostics, lint (staticcheck) and formatting (gopls), debugging (Delve), run and test commands, snippets. Needs Go on the PATH, then gopls and dlv (install commands included)."
+api = "^1.1"
+icon = "icon.svg"
+
+[permissions]
+process = ["go", "gopls", "dlv"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "go", path = "snippets/go.json" }]
+commands = [
+  { id = "seoloon.go.run", title = "Go: run the project", terminal = ["go", "run", "."] },
+  { id = "seoloon.go.run-file", title = "Go: run the current file", terminal = ["go", "run", "${file}"] },
+  { id = "seoloon.go.test", title = "Go: run the tests", terminal = ["go", "test", "./..."] },
+  { id = "seoloon.go.test-verbose", title = "Go: run the tests (verbose, with coverage)", terminal = ["go", "test", "-v", "-cover", "./..."] },
+  { id = "seoloon.go.vet", title = "Go: vet the project", terminal = ["go", "vet", "./..."] },
+  { id = "seoloon.go.fix", title = "Go: format the current file (go fmt)", terminal = ["go", "fmt", "${file}"] },
+  { id = "seoloon.go.tidy", title = "Go: tidy go.mod", terminal = ["go", "mod", "tidy"] },
+  { id = "seoloon.go.install-gopls", title = "Go: install or update gopls", terminal = ["go", "install", "golang.org/x/tools/gopls@latest"] },
+  { id = "seoloon.go.install-dlv", title = "Go: install or update Delve (dlv)", terminal = ["go", "install", "github.com/go-delve/delve/cmd/dlv@latest"] },
+]
+# Not F8: shortcuts are global, and the Python plugin has it.
+keybindings = [{ command = "seoloon.go.run", key = "F4" }]
+menus = [
+  { where = "editor", command = "seoloon.go.run", when = "language:go" },
+  { where = "editor", command = "seoloon.go.run-file", when = "language:go" },
+  { where = "editor", command = "seoloon.go.test", when = "language:go" },
+  { where = "editor", command = "seoloon.go.fix", when = "language:go" },
+  { where = "editor-tab", command = "seoloon.go.run", when = "language:go" },
+  { where = "explorer", command = "seoloon.go.run-file", when = "language:go" },
+]
