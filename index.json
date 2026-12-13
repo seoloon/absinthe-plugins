@@ -3,9 +3,14 @@
     {
       "id": "seoloon.notes",
       "name": "Notes panel",
-      "description": "A panel of your own: a view drawn by the IDE, the events sent to the WebAssembly part, its answers.",
+      "description": "Notes in a panel: several of them, per project or everywhere, with a Markdown preview.",
       "publisher": "Seoloon",
       "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogIDxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiNiNGUwNjEiLz4KICA8cGF0aCBkPSJNNyA2aDEwdjEySDd6IiBmaWxsPSIjMTYxODFhIi8+CiAgPHBhdGggZD0iTTkgOWg2TTkgMTJoNk05IDE1aDMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I0ZTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"
+      },
+      "readme": "# Notes panel\n\nNotes beside your code.\n\n- Several notes, shared everywhere or kept for one project.\n- The first line of a note is its title.\n- A Markdown preview, one click away.\n\nOpen it from the command palette: **Open panel Notes**. It asks for no permission, and your notes stay on your machine.\n",
       "versions": [
         {
           "version": "1.0.0",
@@ -13,6 +18,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.notes-1.0.0/seoloon.notes-1.0.0.absplugin",
           "sha256": "c08be379e82c2383fbc2b7a4a68ee3f8f8ff839d7b3ae7d69759f99ba7b78a2a",
           "size": 71398,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "2.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.notes-2.0.0/seoloon.notes-2.0.0.absplugin",
+          "sha256": "9a40c6d101291668c32330dcced0399fb060d6c26487948cda6d04b7bd843fb1",
+          "size": 114320,
           "permissions": [],
           "dependencies": {},
           "revoked": null
