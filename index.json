@@ -297,6 +297,33 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.svelte",
+      "name": "Svelte",
+      "description": "Svelte: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik04OCAzNkM3MCAyMCAzNCAzNCAzOCA1NmM0IDIwIDQ4IDEyIDUyIDM2IDQgMjItMzQgMzYtNTIgMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmM2UwMCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+      },
+      "readme": "# Svelte\n\nSvelte support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. The language server **in each project**: run **Svelte: add the language server to the project** from the command\n   palette, or type it yourself with your package manager:\n\n   ```sh\n   npm install -D svelte-language-server typescript@5\n   ```\n\n   Then restart Absinthe. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors in `.svelte` files (Svelte language server).\n- Colouring and snippets (`sbase`, `sstate`, `sprops`, `seach`…).\n- Commands: `npm run dev`, `npm run build`, and the server's installation.\n\n## Limits\n\n- In a `.ts` file, changes of a `.svelte` file are seen as your TypeScript setup sees them.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.svelte-1.0.0/seoloon.svelte-1.0.0.absplugin",
+          "sha256": "689ecda87f9afe90e2da42abcefa9607cb82eff218204955c0b1aa0ec20a388b",
+          "size": 2338,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
