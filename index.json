@@ -629,6 +629,32 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.kotlin",
+      "name": "Kotlin",
+      "description": "Kotlin: completion, diagnostics, navigation and formatting (the official JetBrains kotlin-lsp, in Alpha), run a .kt or .kts file, build and test, snippets.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0zNCAzNGg2MEw2NCA2NGwzMCAzMEgzNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5N2JmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+      },
+      "readme": "# Kotlin\n\nKotlin support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. A JDK 25 or later, on `JAVA_HOME` or the `PATH`, to run and build.\n3. The standalone [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp/releases) unpacked into `~/.absinthe/kotlin-lsp` (or\n   `KOTLIN_LSP_HOME`). It has its own licence: read and accept it as its release page says.\n4. To run files, `kotlinc` on the `PATH` or unpacked into `~/.absinthe/kotlinc`.\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, references, rename, diagnostics and formatting (kotlin-lsp).\n- `.kt`, `.kts`; snippets (`main`, `data`, `when`, `ext`, `test`…).\n- Commands: run the current file, build and test the project (the wrapper first, else `gradle` or `mvn`).\n\n## Limits\n\n- kotlin-lsp is in Alpha; it is made for JVM Gradle and Maven projects, with sources under `src/main/kotlin`.\n- A JDK newer than the project's Kotlin plugin can target makes the Gradle build fail: update the plugin.\n- Absinthe does not add the imports a completion asks for.\n- No debugger.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.kotlin-1.0.0/seoloon.kotlin-1.0.0.absplugin",
+          "sha256": "0a8b57e7c6d7d406a21d1bd8e2a88f18a07d3f84ee35ce0849d16b6c121cf45c",
+          "size": 5679,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
