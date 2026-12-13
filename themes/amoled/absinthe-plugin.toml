@@ -1,0 +1,12 @@
+id = "seoloon.amoled"
+name = "AMOLED"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "AMOLED: a pure black dark theme for OLED screens."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "amoled", label = "AMOLED", kind = "dark", tokens = "themes/amoled.json" },
+]
