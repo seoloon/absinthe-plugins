@@ -1,0 +1,12 @@
+id = "seoloon.nord"
+name = "Nord"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Nord: an arctic, bluish dark theme."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "nord", label = "Nord", kind = "dark", tokens = "themes/nord.json" },
+]
