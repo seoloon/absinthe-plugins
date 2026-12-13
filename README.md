@@ -9,16 +9,14 @@ and `index.json.minisig` over HTTPS when the source is made reachable, verifies
 the signature with the pinned public key, and then verifies every package
 SHA-256 before installation.
 
-The catalogue may start empty; it currently contains the official `seoloon.notes`
-plugin.
-
 ## Repository layout
 
-- `index.json` — the catalogue, currently with no published plugins.
+- `index.json` — the catalogue; `"theme": true` marks what Absinthe lists under Themes.
 - `index.json.minisig` — Minisign signature for `index.json`.
 - `minisign.pub` — public key for the catalogue; the private key is never stored here.
 - `wit/absinthe-plugin.wit` — the pinned plugin interface used to build plugins from this repository.
-- `plugins/` — working area for plugin source folders while developing them.
+- `plugins/` — the sources of the plugins: languages, panels, commands.
+- `themes/` — the sources of the themes: a plugin that brings colors and nothing else.
 - `publish.ps1` — local publishing workflow.
 
 The public index URL used by the Absinthe integration is:
@@ -40,7 +38,8 @@ Keep the private key and password in `D:\DEV\_release-keys`:
 From this repository, run:
 
 ```powershell
-.\publish.ps1 .\plugins\publisher.plugin-name
+.\publish.ps1 .\plugins\name
+.\publish.ps1 .\themes\name
 ```
 
 For Rust/WASM plugins with a `Cargo.toml`, the script first rebuilds the
