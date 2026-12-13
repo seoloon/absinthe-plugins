@@ -1,0 +1,15 @@
+id = "seoloon.coffee-bean"
+name = "Coffee Bean"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Coffee Bean: the Espresso, Mocha, Cappuccino and Latte themes."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "espresso", label = "Coffee Bean Espresso", kind = "dark", tokens = "themes/espresso.json" },
+  { id = "mocha", label = "Coffee Bean Mocha", kind = "dark", tokens = "themes/mocha.json" },
+  { id = "cappuccino", label = "Coffee Bean Cappuccino", kind = "light", tokens = "themes/cappuccino.json" },
+  { id = "latte", label = "Coffee Bean Latte", kind = "light", tokens = "themes/latte.json" },
+]
