@@ -1,0 +1,13 @@
+id = "seoloon.gruvbox"
+name = "Gruvbox"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Gruvbox: the dark and light themes."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "dark", label = "Gruvbox Dark", kind = "dark", tokens = "themes/dark.json" },
+  { id = "light", label = "Gruvbox Light", kind = "light", tokens = "themes/light.json" },
+]
