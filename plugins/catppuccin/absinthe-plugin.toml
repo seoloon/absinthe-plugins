@@ -1,0 +1,15 @@
+id = "seoloon.catppuccin"
+name = "Catppuccin"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Catppuccin: the Latte, Frappé, Macchiato and Mocha themes."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "latte", label = "Catppuccin Latte", kind = "light", tokens = "themes/latte.json" },
+  { id = "frappe", label = "Catppuccin Frappé", kind = "dark", tokens = "themes/frappe.json" },
+  { id = "macchiato", label = "Catppuccin Macchiato", kind = "dark", tokens = "themes/macchiato.json" },
+  { id = "mocha", label = "Catppuccin Mocha", kind = "dark", tokens = "themes/mocha.json" },
+]
