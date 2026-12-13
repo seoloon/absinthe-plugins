@@ -1,3 +1,23 @@
 {
-  "plugins": []
+  "plugins": [
+    {
+      "id": "seoloon.notes",
+      "name": "Notes panel",
+      "description": "A panel of your own: a view drawn by the IDE, the events sent to the WebAssembly part, its answers.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.notes-1.0.0/seoloon.notes-1.0.0.absplugin",
+          "sha256": "9d62f4cd6ca5fff9ec019bdc613ffb0ecf3507e8aa47585e7edd356d617223b4",
+          "size": 71397,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
+    }
+  ]
 }
