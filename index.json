@@ -193,6 +193,30 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.gruvbox",
+      "name": "Gruvbox",
+      "description": "Gruvbox: the dark and light themes.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzI4MjgyOCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjZmI0OTM0Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNmYWJkMmYiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iI2I4YmIyNiIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjODNhNTk4Ii8+Cjwvc3ZnPgo="
+      },
+      "readme": "# Gruvbox\n\nGruvbox: the dark and light themes.\n\n- **Gruvbox Dark** (dark)\n- **Gruvbox Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Gruvbox](https://github.com/morhetz/gruvbox), under its MIT licence.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.gruvbox-1.0.0/seoloon.gruvbox-1.0.0.absplugin",
+          "sha256": "3ae83cd5d7b7dfd4b63bfcd91fa1ecbc35987e0c91e2576c89a710e202b84500",
+          "size": 2249,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
