@@ -143,6 +143,21 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.cpp-1.0.1/seoloon.cpp-1.0.1.absplugin",
+          "sha256": "dbf6892a743a7114e54a9b5d7927354a25f87db97ef0d4d773b3c61cdc126c93",
+          "size": 4007,
+          "permissions": [
+            "process:clangd",
+            "process:clang-format",
+            "process:cmake",
+            "process:ctest"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
