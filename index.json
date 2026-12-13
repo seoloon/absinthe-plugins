@@ -11,8 +11,8 @@
           "version": "1.0.0",
           "api": "^1.0",
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.notes-1.0.0/seoloon.notes-1.0.0.absplugin",
-          "sha256": "9d62f4cd6ca5fff9ec019bdc613ffb0ecf3507e8aa47585e7edd356d617223b4",
-          "size": 71397,
+          "sha256": "c08be379e82c2383fbc2b7a4a68ee3f8f8ff839d7b3ae7d69759f99ba7b78a2a",
+          "size": 71398,
           "permissions": [],
           "dependencies": {},
           "revoked": null
