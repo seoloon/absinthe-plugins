@@ -60,6 +60,34 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.go",
+      "name": "Go",
+      "description": "Go: completion, diagnostics, lint (staticcheck) and formatting (gopls), debugging (Delve), run and test commands, snippets. Needs Go on the PATH, then gopls and dlv (install commands included).",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0xNiA1MGgyMk0xMCA2NGgyMk0yMCA3OGgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjdlOGY5IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik03NSA0OGExOCAxOCAwIDEgMCAyIDMwVjY2SDY2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGFkZDgiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTAyIiBjeT0iNjQiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGFkZDgiIHN0cm9rZS13aWR0aD0iOSIvPgo8L3N2Zz4K"
+      },
+      "readme": "# Go\n\nGo support for Absinthe.\n\n## Requirements\n\n1. [Go](https://go.dev/dl/) on the `PATH` (`winget install --id GoLang.Go -e`, `brew install go`).\n2. The language server and the debugger, once: run **Go: install or update gopls** and\n   **Go: install or update Delve (dlv)** from the command palette, then restart\n   Absinthe so that the server starts.\n\n`go install` puts them in `$(go env GOPATH)/bin`, which must be on the `PATH` (the Windows installer adds it; on\nmacOS and Linux add it yourself). The project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors (gopls).\n- Lint (staticcheck analyses), quick fixes and formatting (gofmt, through gopls). `Shift+Alt+F` formats; format on\n  save is chosen in *Settings*.\n- `.go`; `//` comments; tab indentation; snippets (`pkgmain`, `func`, `iferr`, `forr`, `test`, `ttest`…).\n- Commands: run the project (`F4`) or the current file, tests (plain or verbose with coverage), `go vet`, `go fmt`,\n  `go mod tidy`.\n\n## Debugging\n\nAdd a configuration to `.absinthe/launch.toml`, then set breakpoints and press `F5`:\n\n```toml\n[[configuration]]\nname = \"Go: main package\"\ntype = \"go\"\nrequest = \"launch\"\nmode = \"debug\"\nprogram = \"${workspaceFolder}\"\noutputMode = \"remote\"\n```\n\n`outputMode = \"remote\"` shows the program's output in the debug console. To debug tests, use `mode = \"test\"` and set\n`program` to the package's folder. Other\n[Delve options](https://github.com/go-delve/delve/blob/master/Documentation/api/dap/README.md) (`args`, `env`,\n`buildFlags`…) are passed as written. The program cannot read the keyboard there: run it with `F4`.\n\n## Limits\n\n- **Run the current file** works for a single-file program; a package of several files is run with **Run the project**,\n  which needs `main` at the project root.\n- `go.mod` and `go.work` are not highlighted or completed.\n",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.go-1.0.0/seoloon.go-1.0.0.absplugin",
+          "sha256": "be96501d9a8b627ab8daf8327b7992d40d072514ffd61e29811cd6cc0c6db8b0",
+          "size": 3651,
+          "permissions": [
+            "process:go",
+            "process:gopls",
+            "process:dlv"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
