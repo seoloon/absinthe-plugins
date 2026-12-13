@@ -18,11 +18,11 @@ icon_file = "file.svg"
 tab_size = 2
 
 # Installed by npm, so a `.cmd` on Windows, which the IDE cannot start by name: started through `node` and a shell.
-# It finds `shellcheck` and `shfmt` on the PATH by itself.
+# Windows looks in the current folder first: every program is found on the PATH here, so a project cannot plant one.
 # shortcut: one server at the project root.
 [[server]]
 id = "bash-language-server"
 command = "node"
-args = ["-e", "require('child_process').spawn('bash-language-server start',{shell:true,stdio:'inherit'}).on('exit',c=>process.exit(c??1))"]
+args = ["-e", "const fs=require('fs'),path=require('path'),win=process.platform==='win32';const find=n=>(process.env.PATH||'').split(path.delimiter).filter(d=>path.isAbsolute(d)).map(d=>path.join(d,n)).find(f=>fs.existsSync(f))||'';const server=find(win?'bash-language-server.cmd':'bash-language-server');if(!server){console.error('bash-language-server is not on the PATH');process.exit(1)};process.env.SHELLCHECK_PATH=find(win?'shellcheck.exe':'shellcheck');process.env.SHFMT_PATH=find(win?'shfmt.exe':'shfmt');process.env.NoDefaultCurrentDirectoryInExePath='1';const q=String.fromCharCode(34);require('child_process').spawn(win?q+server+q+' start':server,win?[]:['start'],{shell:win,stdio:'inherit',cwd:require('os').homedir()}).on('exit',c=>process.exit(c??1))"]
 languages = ["shellscript"]
 root_markers = []

@@ -13,7 +13,7 @@ tab_size = 4
 [[server]]
 id = "powershell-editor-services"
 command = "pwsh"
-args = ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$h = $env:PSES_BUNDLE_PATH ? $env:PSES_BUNDLE_PATH : (Join-Path $HOME '.absinthe/powershell-editor-services'); $t = [IO.Path]::GetTempPath(); & (Join-Path $h 'PowerShellEditorServices/Start-EditorServices.ps1') -BundledModulesPath $h -LogPath (Join-Path $t 'absinthe-pses') -SessionDetailsPath (Join-Path $t ('absinthe-pses-' + $PID + '.json')) -HostName Absinthe -HostProfileId Absinthe -HostVersion 1.0.0 -Stdio -LogLevel Warning"]
+args = ["-NoLogo", "-NoProfile", "-NonInteractive", "-Command", "$h = $env:PSES_BUNDLE_PATH ? $env:PSES_BUNDLE_PATH : (Join-Path $HOME '.absinthe/powershell-editor-services'); $t = Join-Path $HOME '.absinthe/pses'; $null = New-Item -ItemType Directory -Force $t; & (Join-Path $h 'PowerShellEditorServices/Start-EditorServices.ps1') -BundledModulesPath $h -LogPath (Join-Path $t 'logs') -SessionDetailsPath (Join-Path $t ('session-' + $PID + '.json')) -HostName Absinthe -HostProfileId Absinthe -HostVersion 1.0.0 -Stdio -LogLevel Warning"]
 languages = ["powershell"]
 root_markers = []
 

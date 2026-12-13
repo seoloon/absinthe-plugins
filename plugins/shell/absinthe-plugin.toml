@@ -14,8 +14,8 @@ languages = "languages.toml"
 snippets = [{ language = "shellscript", path = "snippets/shell.json" }, { language = "zsh", path = "snippets/shell.json" }]
 # `node` finds bash: on Windows, the one of Git (the `bash` of the PATH is often WSL, which cannot open `C:\…`).
 commands = [
-  { id = "seoloon.shell.run", title = "Shell: run the current script", terminal = ["node", "-e", "const c=require('child_process');let b='bash';if(process.platform==='win32')b=require('path').join(c.execSync('git --exec-path').toString().trim(),'../../../bin/bash.exe');process.exit(c.spawnSync(b,process.argv.slice(1),{stdio:'inherit'}).status??1)", "--", "${file}"] },
-  { id = "seoloon.shell.check", title = "Shell: check the syntax (bash -n)", terminal = ["node", "-e", "const c=require('child_process');let b='bash';if(process.platform==='win32')b=require('path').join(c.execSync('git --exec-path').toString().trim(),'../../../bin/bash.exe');const s=c.spawnSync(b,process.argv.slice(1),{stdio:'inherit'}).status;if(s===0)console.log('Syntax OK');process.exit(s??1)", "--", "-n", "${file}"] },
+  { id = "seoloon.shell.run", title = "Shell: run the current script", terminal = ["node", "-e", "const c=require('child_process');let b='bash';if(process.platform==='win32')b=require('path').join(c.execFileSync('git',['--exec-path'],{cwd:require('os').homedir()}).toString().trim(),'../../../bin/bash.exe');process.exit(c.spawnSync(b,process.argv.slice(1),{stdio:'inherit'}).status??1)", "--", "${file}"] },
+  { id = "seoloon.shell.check", title = "Shell: check the syntax (bash -n)", terminal = ["node", "-e", "const c=require('child_process');let b='bash';if(process.platform==='win32')b=require('path').join(c.execFileSync('git',['--exec-path'],{cwd:require('os').homedir()}).toString().trim(),'../../../bin/bash.exe');const s=c.spawnSync(b,process.argv.slice(1),{stdio:'inherit'}).status;if(s===0)console.log('Syntax OK');process.exit(s??1)", "--", "-n", "${file}"] },
   { id = "seoloon.shell.shellcheck", title = "Shell: run ShellCheck on the current script", terminal = ["shellcheck", "-x", "${file}"] },
 ]
 menus = [
