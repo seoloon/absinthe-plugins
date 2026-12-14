@@ -8,7 +8,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMjQgMjQiPgogIDxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiNiNGUwNjEiLz4KICA8cGF0aCBkPSJNNyA2aDEwdjEySDd6IiBmaWxsPSIjMTYxODFhIi8+CiAgPHBhdGggZD0iTTkgOWg2TTkgMTJoNk05IDE1aDMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2I0ZTA2MSIgc3Ryb2tlLXdpZHRoPSIxLjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMzkgMzFoMzdsMTUgMTV2NDlIMzl6IiBzdHJva2U9IiNiNGUwNjEiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHBhdGggZD0iTTc2IDMydjE2aDE1TTUxIDYwaDI4TTUxIDcyaDI4TTUxIDg0aDE3IiBzdHJva2U9IiNiNGUwNjEiIHN0cm9rZS13aWR0aD0iNSIvPgogICAgPHBhdGggZD0ibTg0IDkxIDE3LTE3IDggOC0xNyAxNy0xMSAzeiIgZmlsbD0iI2UyZjViNSIgc3Ryb2tlPSIjZTJmNWI1IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8L2c+Cjwvc3ZnPgo="
       },
       "readme": "# Notes panel\n\nNotes beside your code.\n\n- Several notes, shared everywhere or kept for one project.\n- The first line of a note is its title.\n- A Markdown preview, one click away.\n\nOpen it from the command palette: **Open panel Notes**. It asks for no permission, and your notes stay on your machine.\n",
       "versions": [
@@ -31,6 +31,16 @@
           "permissions": [],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "2.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.notes-2.0.1/seoloon.notes-2.0.1.absplugin",
+          "sha256": "b7f8120989a390d562c9457c679f905d3610d478b07ce92500a807d426aec3dc",
+          "size": 114702,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -42,7 +52,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik00NiAzNCAyNCA2NGwyMiAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNODIgMzRsMjIgMzAtMjIgMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZhY2MxNSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMTkiIHk9IjE4IiB3aWR0aD0iOTAiIGhlaWdodD0iOTIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSJub25lIj48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmQ0M2IiIGQ9Ik0xMiA5aC03YTIgMiAwIDAgMCAtMiAydjRhMiAyIDAgMCAwIDIgMmgzIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDQzYiIgZD0iTTEyIDE1aDdhMiAyIDAgMCAwIDIgLTJ2LTRhMiAyIDAgMCAwIC0yIC0yaC0zIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDQzYiIgZD0iTTggOXYtNGEyIDIgMCAwIDEgMiAtMmg0YTIgMiAwIDAgMSAyIDJ2NWEyIDIgMCAwIDEgLTIgMmgtNGEyIDIgMCAwIDAgLTIgMnY1YTIgMiAwIDAgMCAyIDJoNGEyIDIgMCAwIDAgMiAtMnYtNCIgLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiNmZmQ0M2IiIGQ9Ik0xMSA2bDAgLjAxIiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZDQzYiIgZD0iTTEzIDE4bDAgLjAxIiAvPjwvZz48L3N2Zz4KPC9zdmc+Cg=="
       },
       "readme": "# Python\n\nPython support for Absinthe.\n\n## Requirement\n\n[uv](https://docs.astral.sh/uv/) on the `PATH` (`winget install --id astral-sh.uv -e`, `brew install uv`). uv\ndownloads basedpyright, ruff, debugpy and pytest the first time each is used, so that first use needs the network and\nis slower. The project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors (basedpyright).\n- Lint, quick fixes and formatting (ruff, configured by your `pyproject.toml` or `ruff.toml`). `Shift+Alt+F` formats;\n  format on save is chosen in *Settings*.\n- `.py`, `.pyi`, `.pyw`; `#` comments; 4-space indentation; snippets (`ifmain`, `def`, `class`, `dataclass`, `test`…).\n- Commands: run the file (`F8`), pytest (project or current file), ruff check, ruff fix.\n\nRun, test and debug use the project's environment through `uv run`. In a project with a `pyproject.toml`, that creates\nor syncs `.venv` and `uv.lock`.\n\n## Debugging\n\nAdd a configuration to `.absinthe/launch.toml`, then set breakpoints and press `F5`:\n\n```toml\n[[configuration]]\nname = \"Python: main.py\"\ntype = \"python\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/main.py\"\n```\n\nOther [debugpy options](https://github.com/microsoft/debugpy/wiki/Debug-configuration-settings) (`args`, `env`,\n`module`, `justMyCode`…) are passed as written. The program's output shows in the debug console; `input()` cannot be\ntyped there, so run such a program with `F8`.\n\n## Limits\n\nOne language server per project: in a monorepo with a `.venv` per sub-folder, open the sub-folder as the project.\n",
       "versions": [
@@ -52,6 +62,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.python-1.0.0/seoloon.python-1.0.0.absplugin",
           "sha256": "c5865df565819b9fb3b0a201e0528a284c66725d610abb8f289e96fe354280af",
           "size": 3203,
+          "permissions": [
+            "process:uv",
+            "process:uvx"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.python-1.0.1/seoloon.python-1.0.1.absplugin",
+          "sha256": "7ade3dfcec0722c03693c600b4cd016644049017de75a16fdd52a0630adb5dae",
+          "size": 4471,
           "permissions": [
             "process:uv",
             "process:uvx"
@@ -69,7 +92,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0xNiA1MGgyMk0xMCA2NGgyMk0yMCA3OGgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNjdlOGY5IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik03NSA0OGExOCAxOCAwIDEgMCAyIDMwVjY2SDY2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGFkZDgiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iMTAyIiBjeT0iNjQiIHI9IjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiMwMGFkZDgiIHN0cm9rZS13aWR0aD0iOSIvPgo8L3N2Zz4K"
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMTQiIHk9IjE0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDI0IDI0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij48ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwYWRkOCIgZD0iTTE1LjY5NSAxNC4zMDVjMS4wNjEgMS4wNiAyLjk1MyAuODg4IDQuMjI2IC0uMzg0YzEuMjcyIC0xLjI3MyAxLjQ0NCAtMy4xNjUgLjM4NCAtNC4yMjZjLTEuMDYxIC0xLjA2IC0yLjk1MyAtLjg4OCAtNC4yMjYgLjM4NGMtMS4yNzIgMS4yNzMgLTEuNDQ0IDMuMTY1IC0uMzg0IDQuMjI2IiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwYWRkOCIgZD0iTTEyLjY4IDkuMjMzYy0xLjA4NCAtLjQ5NyAtMi41NDUgLS4xOTEgLTMuNTkxIC44NDZjLTEuMjg0IDEuMjczIC0xLjQ1NyAzLjE2NSAtLjM4OCA0LjIyNmMxLjA3IDEuMDYgMi45NzggLjg4OCA0LjI2MSAtLjM4NGEzLjY2OSAzLjY2OSAwIDAgMCAxLjAzOCAtMS45MjFoLTIuNDI3IiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwYWRkOCIgZD0iTTUuNSAxNWgtMS41IiAvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwYWRkOCIgZD0iTTYgOWgtMiIgLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMGFkZDgiIGQ9Ik01IDEyaC0zIiAvPjwvZz48L3N2Zz4KPC9zdmc+Cg=="
       },
       "readme": "# Go\n\nGo support for Absinthe.\n\n## Requirements\n\n1. [Go](https://go.dev/dl/) on the `PATH` (`winget install --id GoLang.Go -e`, `brew install go`).\n2. The language server and the debugger, once: run **Go: install or update gopls** and\n   **Go: install or update Delve (dlv)** from the command palette, then restart\n   Absinthe so that the server starts.\n\n`go install` puts them in `$(go env GOPATH)/bin`, which must be on the `PATH` (the Windows installer adds it; on\nmacOS and Linux add it yourself). The project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors (gopls).\n- Lint (staticcheck analyses), quick fixes and formatting (gofmt, through gopls). `Shift+Alt+F` formats; format on\n  save is chosen in *Settings*.\n- `.go`; `//` comments; tab indentation; snippets (`pkgmain`, `func`, `iferr`, `forr`, `test`, `ttest`…).\n- Commands: run the project (`F4`) or the current file, tests (plain or verbose with coverage), `go vet`, `go fmt`,\n  `go mod tidy`.\n\n## Debugging\n\nAdd a configuration to `.absinthe/launch.toml`, then set breakpoints and press `F5`:\n\n```toml\n[[configuration]]\nname = \"Go: main package\"\ntype = \"go\"\nrequest = \"launch\"\nmode = \"debug\"\nprogram = \"${workspaceFolder}\"\noutputMode = \"remote\"\n```\n\n`outputMode = \"remote\"` shows the program's output in the debug console. To debug tests, use `mode = \"test\"` and set\n`program` to the package's folder. Other\n[Delve options](https://github.com/go-delve/delve/blob/master/Documentation/api/dap/README.md) (`args`, `env`,\n`buildFlags`…) are passed as written. The program cannot read the keyboard there: run it with `F4`.\n\n## Limits\n\n- **Run the current file** works for a single-file program; a package of several files is run with **Run the project**,\n  which needs `main` at the project root.\n- `go.mod` and `go.work` are not highlighted or completed.\n",
       "versions": [
@@ -79,6 +102,20 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.go-1.0.0/seoloon.go-1.0.0.absplugin",
           "sha256": "be96501d9a8b627ab8daf8327b7992d40d072514ffd61e29811cd6cc0c6db8b0",
           "size": 3651,
+          "permissions": [
+            "process:go",
+            "process:gopls",
+            "process:dlv"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.go-1.0.1/seoloon.go-1.0.1.absplugin",
+          "sha256": "b9aeb6cbcfb58dd064af2233b28d999f36fc77b101ba679427e3efd9e998c525",
+          "size": 5049,
           "permissions": [
             "process:go",
             "process:gopls",
@@ -97,7 +134,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik01OCA0MmEyNCAyNCAwIDEgMCAwIDQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiNhNzhiZmEiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04NCA0NmwtNiAzNk0xMDIgNDZsLTYgMzZNNzQgNTZoMzZNNzIgNzJoMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E3OGJmYSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+PGNsaXBQYXRoIGlkPSJzcXVpcmNsZSI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIvPjwvY2xpcFBhdGg+PC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNzcXVpcmNsZSkiPgogICAgPHBhdGggZD0iTTAgMGgxMjhMNjQgNjRIMHoiIGZpbGw9IiNBMTc5REMiLz4KICAgIDxwYXRoIGQ9Ik0xMjggMHYxMjhMNjQgNjR6IiBmaWxsPSIjMzkwMDkxIi8+CiAgICA8cGF0aCBkPSJNMTI4IDEyOEgwVjY0aDY0eiIgZmlsbD0iIzI4MDA2OCIvPgogICAgPHN2ZyB4PSIxMSIgeT0iMTgiIHdpZHRoPSIxMDYiIGhlaWdodD0iOTIiIHZpZXdCb3g9IjIwIDQwIDIxNiAyMDAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiPjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0iI2ExNzlkYyI+PGcgZmlsbD0iI2ExNzlkYyI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTIwMS44OTIzMjYsMTE2LjI5NDAwOCBMMjAxLjg5MjMyNiwxMjkuNzY3NjkyIEwyMTUuMzY2MDEsMTI5Ljc2NzY5MiBMMjE1LjM2NjAxLDExNi4yOTQwMDggTDIyMi4xMDI4NTIsMTE2LjI5NDAwOCBMMjIyLjEwMjg1MiwxMjkuNzY3NjkyIEwyMzUuNTc2NTM3LDEyOS43Njc2OTIgTDIzNS41NzY1MzcsMTM2LjUwNDUzNCBMMjIyLjEwMjg1MiwxMzYuNTA0NTM0IEwyMjIuMTAyODUyLDE0OS45NzgyMTggTDIzNS41NzY1MzcsMTQ5Ljk3ODIxOCBMMjM1LjU3NjUzNywxNTYuNzE1MDYgTDIyMi4xMDI4NTIsMTU2LjcxNTA2IEwyMjIuMTAyODUyLDE3MC4xODg3NDQgTDIxNS4zNjYwMSwxNzAuMTg4NzQ0IEwyMTUuMzY2MDEsMTU2LjcxNTA2IEwyMDEuODkyMzI2LDE1Ni43MTUwNiBMMjAxLjg5MjMyNiwxNzAuMTg4NzQ0IEwxOTUuMTU1NDg0LDE3MC4xODg3NDQgTDE5NS4xNTU0ODQsMTU2LjcxNTA2IEwxODEuNjgxOCwxNTYuNzE1MDYgTDE4MS42ODE4LDE0OS45NzgyMTggTDE5NS4xNTU0ODQsMTQ5Ljk3ODIxOCBMMTk1LjE1NTQ4NCwxMzYuNTA0NTM0IEwxODEuNjgxOCwxMzYuNTA0NTM0IEwxODEuNjgxOCwxMjkuNzY3NjkyIEwxOTUuMTU1NDg0LDEyOS43Njc2OTIgTDE5NS4xNTU0ODQsMTE2LjI5NDAwOCBMMjAxLjg5MjMyNiwxMTYuMjk0MDA4IFogTTIxNS4zNjYwMSwxMzYuNTA0NTM0IEwyMDEuODkyMzI2LDEzNi41MDQ1MzQgTDIwMS44OTIzMjYsMTQ5Ljk3ODIxOCBMMjE1LjM2NjAxLDE0OS45NzgyMTggTDIxNS4zNjYwMSwxMzYuNTA0NTM0IFoiIC8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTEyOC40NTY3NTIsNDguNjI1ODc2IEMxNjMuNjAwNTIzLDQ4LjYyNTg3NiAxOTQuMjgzODg1LDY3LjcxMjE3NDEgMjEwLjcxODU2Miw5Ni4wODE5NDM1IEwyMTAuNTU4MTkyLDk1LjgwODg3NiBMMTY5LjIwOTYxNSwxMTkuNjE3MTU5IEMxNjEuMDYyOTU5LDEwNS44MjM1NTQgMTQ2LjEyODEzNiw5Ni41MTUwNzE3IDEyOC45OTYzODMsOTYuMzIzMzcyMiBMMTI4LjQ1Njc1Miw5Ni4zMjAzNTQ0IEMxMDIuMzMxMTc4LDk2LjMyMDM1NDQgODEuMTUwNjcwNSwxMTcuNDk5NzQzIDgxLjE1MDY3MDUsMTQzLjYyNTMxNiBDODEuMTUwNjcwNSwxNTIuMTY4OTMxIDgzLjQyODQ0NTMsMTYwLjE3NzUyIDg3LjM4OTY0NjksMTY3LjA5NDc5MiBDOTUuNTQzNzQ1LDE4MS4zMzAwNDUgMTEwLjg3MjU1NCwxOTAuOTMxMzk4IDEyOC40NTY3NTIsMTkwLjkzMTM5OCBDMTQ2LjE0OTUyMiwxOTAuOTMxMzk4IDE2MS41NjU2MzYsMTgxLjIwODA0MSAxNjkuNjc4MzIsMTY2LjgyMDU2MyBMMTY5LjQ4MTE5MiwxNjcuMTY1ODc2IEwyMTAuNzY3Njc4LDE5MS4wODM5MTMgQzE5NC41MTMyOCwyMTkuMjEzNDcgMTY0LjI1MDI3LDIzOC4yNDA4NjEgMTI5LjUxNDk3NywyMzguNjIwMTAyIEwxMjguNDU2NzUyLDIzOC42MjU4NzYgQzkzLjIwMjE3MDEsMjM4LjYyNTg3NiA2Mi40MzE1MDI4LDIxOS40MjIwNTIgNDYuMDM4MjM5OCwxOTAuOTAyMjk2IEMzOC4wMzUyNDcxLDE3Ni45NzkzMjcgMzMuNDU2MTkyMiwxNjAuODM3OTA3IDMzLjQ1NjE5MjIsMTQzLjYyNTMxNiBDMzMuNDU2MTkyMiw5MS4xNTkyNjM2IDc1Ljk4ODQ2MDQsNDguNjI1ODc2IDEyOC40NTY3NTIsNDguNjI1ODc2IFoiIGZpbGwtcnVsZT0ibm9uemVybyIgLz48L2c+PC9nPjwvc3ZnPgogIDwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# C#\n\nC# support for Absinthe.\n\n## Requirements\n\n1. The [.NET SDK](https://dotnet.microsoft.com/download) on the `PATH` (`winget install --id Microsoft.DotNet.SDK.10 -e`).\n2. The language server [csharp-ls](https://github.com/razzmatazz/csharp-language-server), once. Its version must\n   match your SDK: run **C#: install csharp-ls (.NET 8 SDK)** or **(.NET 10 SDK)** from the command palette. With\n   another SDK: `dotnet tool update -g csharp-ls --version 0.20.0` (.NET 9), or without `--version` (the latest\n   needs .NET 11). `dotnet --list-sdks` shows yours.\n3. For debugging only: [netcoredbg](https://github.com/Samsung/netcoredbg/releases), unzipped, its folder on the\n   `PATH`.\n\nRestart Absinthe after installing. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename, errors and formatting (csharp-ls). `Shift+Alt+F` formats; format on\n  save is chosen in *Settings*.\n- `.cs`, `.csx`; `//` comments; 4-space indentation; snippets (`ns`, `class`, `ctor`, `prop`, `cw`, `fact`…).\n- Commands: run (`Shift+F8`), build, test, `dotnet format` (whole project), restore. In a solution, right-click a\n  `.csproj` › **C#: run this project**.\n\n## Debugging\n\nBuild first (**C#: build**), add a configuration to `.absinthe/launch.toml`, set breakpoints and press `F5`:\n\n```toml\n[[configuration]]\nname = \"C#: app\"\ntype = \"coreclr\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/bin/Debug/net8.0/app.dll\"\ncwd = \"${workspaceFolder}\"\n```\n\n## Limits\n\n- csharp-ls is not the server of Microsoft's VS Code extension, and Microsoft's debugger (`vsdbg`) is only licensed\n  for Microsoft products.\n- **Run the project** needs a single `.csproj` in the root folder. Build and test also take a solution.\n- Errors of a file opened while the project is still loading show at the first edit.\n- Debugging does not build: build again after a change.\n",
       "versions": [
@@ -128,6 +165,20 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.0.2",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.csharp-1.0.2/seoloon.csharp-1.0.2.absplugin",
+          "sha256": "b8da5cba828fe1bf9f74ce7196b2978f09a08001a8db72390b2820a56030f1d2",
+          "size": 5035,
+          "permissions": [
+            "process:dotnet",
+            "process:csharp-ls",
+            "process:netcoredbg"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -139,7 +190,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik01NiA0MmEyNCAyNCAwIDEgMCAwIDQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiM2MGE1ZmEiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik03MCA1NHYyME02MCA2NGgyME0xMDAgNTR2MjBNOTAgNjRoMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYwYTVmYSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+PGNsaXBQYXRoIGlkPSJzcXVpcmNsZSI+PHJlY3QgeD0iNCIgeT0iNCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIxMjAiIHJ4PSIyOCIvPjwvY2xpcFBhdGg+PC9kZWZzPgogIDxnIGNsaXAtcGF0aD0idXJsKCNzcXVpcmNsZSkiPgogICAgPHBhdGggZD0iTTAgMGgxMjhMNjQgNjRIMHoiIGZpbGw9IiM2NTlBRDIiLz4KICAgIDxwYXRoIGQ9Ik0xMjggMHYxMjhMNjQgNjR6IiBmaWxsPSIjMDA1OTlDIi8+CiAgICA8cGF0aCBkPSJNMTI4IDEyOEgwVjY0aDY0eiIgZmlsbD0iIzAwNDQ4MiIvPgogICAgPHN2ZyB4PSI2IiB5PSIxOCIgd2lkdGg9IjExNiIgaGVpZ2h0PSI5MiIgdmlld0JveD0iMzUgNjUgMjcwIDIyMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNjU5YWQyIj48ZyBmaWxsPSIjNjU5YWQyIj48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMTUzLDI3NC4xNzVjLTU2LjI0MywwLTEwMi00NS43NTctMTAyLTEwMnM0NS43NTctMTAyLDEwMi0xMDJjMzYuMjkyLDAsNzAuMTM5LDE5LjUzLDg4LjMzMSw1MC45NjggICBsLTQ0LjE0MywyNS41NDRjLTkuMTA1LTE1LjczNi0yNi4wMzgtMjUuNTEyLTQ0LjE4OC0yNS41MTJjLTI4LjEyMiwwLTUxLDIyLjg3OC01MSw1MWMwLDI4LjEyMSwyMi44NzgsNTEsNTEsNTEgICBjMTguMTUyLDAsMzUuMDg1LTkuNzc2LDQ0LjE5MS0yNS41MTVsNDQuMTQzLDI1LjU0M0MyMjMuMTQyLDI1NC42NDQsMTg5LjI5NCwyNzQuMTc1LDE1MywyNzQuMTc1eiIgLz48L2c+PGcgZmlsbD0iIzY1OWFkMiI+PHBvbHlnb24gZmlsbD0iI0ZGRkZGRiIgcG9pbnRzPSIyNTUsMTY2LjUwOCAyNDMuNjY2LDE2Ni41MDggMjQzLjY2NiwxNTUuMTc1IDIzMi4zMzQsMTU1LjE3NSAyMzIuMzM0LDE2Ni41MDggMjIxLDE2Ni41MDggICAgMjIxLDE3Ny44NDEgMjMyLjMzNCwxNzcuODQxIDIzMi4zMzQsMTg5LjE3NSAyNDMuNjY2LDE4OS4xNzUgMjQzLjY2NiwxNzcuODQxIDI1NSwxNzcuODQxICAiIC8+PC9nPjxnIGZpbGw9IiM2NTlhZDIiPjxwb2x5Z29uIGZpbGw9IiNGRkZGRkYiIHBvaW50cz0iMjk3LjUsMTY2LjUwOCAyODYuMTY2LDE2Ni41MDggMjg2LjE2NiwxNTUuMTc1IDI3NC44MzQsMTU1LjE3NSAyNzQuODM0LDE2Ni41MDggMjYzLjUsMTY2LjUwOCAgICAyNjMuNSwxNzcuODQxIDI3NC44MzQsMTc3Ljg0MSAyNzQuODM0LDE4OS4xNzUgMjg2LjE2NiwxODkuMTc1IDI4Ni4xNjYsMTc3Ljg0MSAyOTcuNSwxNzcuODQxICAiIC8+PC9nPjwvZz48L3N2Zz4KICA8L2c+Cjwvc3ZnPgo="
       },
       "readme": "# C / C++\n\nC and C++ support for Absinthe.\n\n## Requirements\n\n[LLVM](https://llvm.org/) (`clangd`, `clang-format`), [CMake](https://cmake.org/) and\n[Ninja](https://ninja-build.org/) on the `PATH`, with a compiler:\n\n- Windows: `winget install LLVM.LLVM Kitware.CMake Ninja-build.Ninja`, plus the Visual Studio Build Tools (C++).\n  The LLVM installer does not add itself to the `PATH`: add `C:\\Program Files\\LLVM\\bin` yourself.\n- macOS: `brew install llvm cmake ninja`, then add `$(brew --prefix llvm)/bin` to the `PATH`.\n- Linux: `apt install clangd clang-format cmake ninja-build g++`.\n\nRestart Absinthe after installing. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename, errors, clang-tidy checks and formatting (clangd, configured by your\n  `.clangd`, `.clang-tidy` and `.clang-format`). `Shift+Alt+F` formats.\n- `.c` is C; `.h`, `.cpp`, `.cc`, `.cxx`, `.hpp` and the module files are C++. `//` comments, 4-space indentation,\n  snippets.\n- Commands: configure, build (`Ctrl+F8`), rebuild, CTest, clang-format.\n\n**Configure** first: it writes `build/compile_commands.json`, which clangd needs to find headers and compile\noptions. It assumes a `CMakeLists.txt` at the project root.\n\n## Debugging\n\nInstall the debugger once in *Settings › Modules › codelldb*. Build, then add a configuration to\n`.absinthe/launch.toml`, set breakpoints and press `F5` (`Ctrl+F5` runs without debugging):\n\n```toml\n[[configuration]]\nname = \"C++: app\"\ntype = \"lldb\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/build/app.exe\"\ncwd = \"${workspaceFolder}\"\nterminal = \"console\"\n```\n\nWithout `.exe` on macOS and Linux. On Windows, LLDB reads programs built with Microsoft's compiler less completely\nthan Clang or GCC ones (some standard library types show as raw fields).\n\n## Limits\n\n- Without CMake, give clangd the compile options in a `compile_flags.txt` at the project root.\n- The Visual Studio CMake generator writes no `compile_commands.json`: hence Ninja. On Windows, configure from a\n  shell where your compiler is found (a *Developer PowerShell* for MSVC).\n",
       "versions": [
@@ -164,6 +215,21 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.cpp-1.0.1/seoloon.cpp-1.0.1.absplugin",
           "sha256": "dbf6892a743a7114e54a9b5d7927354a25f87db97ef0d4d773b3c61cdc126c93",
           "size": 4007,
+          "permissions": [
+            "process:clangd",
+            "process:clang-format",
+            "process:cmake",
+            "process:ctest"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.2",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.cpp-1.0.2/seoloon.cpp-1.0.2.absplugin",
+          "sha256": "927d252ccc4284d632eda1f05b5bb01396bc511ad18c78f64b6a9b1bce5e3f2e",
+          "size": 5530,
           "permissions": [
             "process:clangd",
             "process:clang-format",
@@ -308,7 +374,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0yNCAzMmw0MCA2OCA0MC02OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDJiODgzIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDggMzJsMTYgMjggMTYtMjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzY0NzQ4YiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPHBhdGggZD0iTTIyIDMwIDY0IDEwMSAxMDYgMzAiIHN0cm9rZT0iIzQyYjg4MyIgc3Ryb2tlLXdpZHRoPSIxMiIvPgogIDxwYXRoIGQ9Im00NSAzMCAxOSAzMiAxOS0zMiIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEyIi8+CjwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# Vue\n\nVue support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. The language server **in each project**: run **Vue: add the language server to the project** from the command\n   palette, or type it yourself with your package manager:\n\n   ```sh\n   npm install -D @vue/language-server@2 typescript@5\n   ```\n\n   Then restart Absinthe. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors in `.vue` files (Vue language server).\n- Colouring and snippets (`vbase`, `vref`, `vcomputed`, `vprops`, `vfor`…).\n- Commands: `npm run dev`, `npm run build`, and the server's installation.\n\n## Limits\n\n- The language server stays on version 2: version 3 needs a TypeScript bridge that only the editor can provide.\n- TypeScript 5 is required (`typescript/lib`).\n- In a `.ts` file, an imported `.vue` component is only typed through the `*.vue` declaration of the project.\n",
       "versions": [
@@ -318,6 +384,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.vue-1.0.0/seoloon.vue-1.0.0.absplugin",
           "sha256": "0352384dee426f12513a4adc7d7078e84f9003e154b63aa7d8f7c4bf83a31caf",
           "size": 2508,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.vue-1.0.1/seoloon.vue-1.0.1.absplugin",
+          "sha256": "e9e57857c16056630d188d6888f9c6d9abaf3f680ec99fa71cb670fb85cbd74d",
+          "size": 3630,
           "permissions": [
             "process:node",
             "process:npm"
@@ -335,7 +414,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik04OCAzNkM3MCAyMCAzNCAzNCAzOCA1NmM0IDIwIDQ4IDEyIDUyIDM2IDQgMjItMzQgMzYtNTIgMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmM2UwMCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMjUiIHk9IjciIHdpZHRoPSI3OCIgaGVpZ2h0PSIxMTQiIHZpZXdCb3g9IjAgMCA5OC4xIDExOCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjZmYzZTAwIj48cGF0aCBmaWxsPSIjRkYzRTAwIiBkPSJNOTEuOCwxNS42QzgwLjktMC4xLDU5LjItNC43LDQzLjYsNS4yTDE2LjEsMjIuOEM4LjYsMjcuNSwzLjQsMzUuMiwxLjksNDMuOWMtMS4zLDcuMy0wLjIsMTQuOCwzLjMsMjEuMyAgYy0yLjQsMy42LTQsNy42LTQuNywxMS44Yy0xLjYsOC45LDAuNSwxOC4xLDUuNywyNS40YzExLDE1LjcsMzIuNiwyMC4zLDQ4LjIsMTAuNGwyNy41LTE3LjVjNy41LTQuNywxMi43LTEyLjQsMTQuMi0yMS4xICBjMS4zLTcuMywwLjItMTQuOC0zLjMtMjEuM2MyLjQtMy42LDQtNy42LDQuNy0xMS44Qzk5LjIsMzIuMSw5Ny4xLDIyLjksOTEuOCwxNS42IiAvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik00MC45LDEwMy45Yy04LjksMi4zLTE4LjItMS4yLTIzLjQtOC43Yy0zLjItNC40LTQuNC05LjktMy41LTE1LjNjMC4yLTAuOSwwLjQtMS43LDAuNi0yLjZsMC41LTEuNmwxLjQsMSAgYzMuMywyLjQsNi45LDQuMiwxMC44LDUuNGwxLDAuM2wtMC4xLDFjLTAuMSwxLjQsMC4zLDIuOSwxLjEsNC4xYzEuNiwyLjMsNC40LDMuNCw3LjEsMi43YzAuNi0wLjIsMS4yLTAuNCwxLjctMC43TDY1LjUsNzIgIGMxLjQtMC45LDIuMy0yLjIsMi42LTMuOGMwLjMtMS42LTAuMS0zLjMtMS00LjZjLTEuNi0yLjMtNC40LTMuMy03LjEtMi42Yy0wLjYsMC4yLTEuMiwwLjQtMS43LDAuN2wtMTAuNSw2LjcgIGMtMS43LDEuMS0zLjYsMS45LTUuNiwyLjRjLTguOSwyLjMtMTguMi0xLjItMjMuNC04LjdjLTMuMS00LjQtNC40LTkuOS0zLjQtMTUuM2MwLjktNS4yLDQuMS05LjksOC42LTEyLjdsMjcuNS0xNy41ICBjMS43LTEuMSwzLjYtMS45LDUuNi0yLjVjOC45LTIuMywxOC4yLDEuMiwyMy40LDguN2MzLjIsNC40LDQuNCw5LjksMy41LDE1LjNjLTAuMiwwLjktMC40LDEuNy0wLjcsMi42bC0wLjUsMS42bC0xLjQtMSAgYy0zLjMtMi40LTYuOS00LjItMTAuOC01LjRsLTEtMC4zbDAuMS0xYzAuMS0xLjQtMC4zLTIuOS0xLjEtNC4xYy0xLjYtMi4zLTQuNC0zLjMtNy4xLTIuNmMtMC42LDAuMi0xLjIsMC40LTEuNywwLjdMMzIuNCw0Ni4xICBjLTEuNCwwLjktMi4zLDIuMi0yLjYsMy44czAuMSwzLjMsMSw0LjZjMS42LDIuMyw0LjQsMy4zLDcuMSwyLjZjMC42LTAuMiwxLjItMC40LDEuNy0wLjdsMTAuNS02LjdjMS43LTEuMSwzLjYtMS45LDUuNi0yLjUgIGM4LjktMi4zLDE4LjIsMS4yLDIzLjQsOC43YzMuMiw0LjQsNC40LDkuOSwzLjUsMTUuM2MtMC45LDUuMi00LjEsOS45LTguNiwxMi43bC0yNy41LDE3LjVDNDQuOCwxMDIuNSw0Mi45LDEwMy4zLDQwLjksMTAzLjkiIC8+PC9nPjwvc3ZnPgo8L3N2Zz4K"
       },
       "readme": "# Svelte\n\nSvelte support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. The language server **in each project**: run **Svelte: add the language server to the project** from the command\n   palette, or type it yourself with your package manager:\n\n   ```sh\n   npm install -D svelte-language-server typescript@5\n   ```\n\n   Then restart Absinthe. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition, rename and type errors in `.svelte` files (Svelte language server).\n- Colouring and snippets (`sbase`, `sstate`, `sprops`, `seach`…).\n- Commands: `npm run dev`, `npm run build`, and the server's installation.\n\n## Limits\n\n- In a `.ts` file, changes of a `.svelte` file are seen as your TypeScript setup sees them.\n",
       "versions": [
@@ -364,6 +443,19 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.0.2",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.svelte-1.0.2/seoloon.svelte-1.0.2.absplugin",
+          "sha256": "5eff03102539216c3855294a95c84437854ff3999260a96c3e2df5340e2a21da",
+          "size": 4114,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -375,7 +467,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0zMCA5Nkw1NiAzMGgxNmwyNiA2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZTJlOGYwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNNDggOTJjNCAyMCAyOCAyMCAzMiAwLTEwIDgtMjIgOC0zMiAweiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY1ZDAxIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K"
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMjIiIHk9IjYiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMTYiIHZpZXdCb3g9IjAgMCAyNTYgMzY2IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij48ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiNmZjVkMDEiPjxnIGZpbGw9IiNmZjVkMDEiPjxwYXRoIGZpbGw9IiNmOGZhZmMiIGQ9Ik0xODIuMDIxODk5LDkuMTQ3Mjk1MTMgQzE4NS4wMDM1NTQsMTIuODQ4OTgxOCAxODYuNTI0MDM5LDE3Ljg0Mzk1OTkgMTg5LjU2NTAwOCwyNy44MzM4NzUxIEwyNTYsMjQ2LjA3MzI0IEMyMzEuNDM3MDM1LDIzMy4zMzA5NDkgMjA0LjczNDY3NSwyMjQuMTQwOTU1IDE3Ni41NzQwMDcsMjE5LjE4MjcxMSBMMTMzLjMxODEyMiw3My4wMDgzODUgQzEzMi42MTA0NDUsNzAuNjE2NTk3NyAxMzAuNDEzMzcxLDY4Ljk3NTg0ODggMTI3LjkxOTMxOCw2OC45NzU4NDg4IEMxMjUuNDE4NzIsNjguOTc1ODQ4OCAxMjMuMjE3OTY1LDcwLjYyNTE4OCAxMjIuNTE1NjA1LDczLjAyNTE1NjYgTDc5Ljc4MzcyODcsMjE5LjEwOTA4IEM1MS40OTIxNjExLDIyNC4wNDQ4MjYgMjQuNjY3OTgxOSwyMzMuMjUxNTkxIDAsMjQ2LjA0MDEwNiBMNjYuNzYwODIxLDI3Ljc4MzM1NTkgQzY5LjgxMTE5ODYsMTcuODEwNjIxMyA3MS4zMzY1OTIsMTIuODI0MTkyNiA3NC4zMTg2NTYyLDkuMTI5MzM3MyBDNzYuOTUwOTcyMiw1Ljg2NzM5MjYyIDgwLjM3NTIzMjgsMy4zMzQwODIgODQuMjY0NTk3MiwxLjc3MDc4OTAyIEM4OC42NzAxOTgzLDAgOTMuODg0NTE1NiwwIDEwNC4zMTM1NTksMCBMMTUxLjk5NzEzNSwwIEMxNjIuNDM5Njc3LDAgMTY3LjY2MDk0OSwwIDE3Mi4wNzA2NCwxLjc3NDQ4Mjg1IEMxNzUuOTYzMjc3LDMuMzQxMDE1NjEgMTc5LjM4OTU4Myw1Ljg3OTQ1OTk2IDE4Mi4wMjE4OTksOS4xNDcyOTUxMyBaIiAvPjxwYXRoIGZpbGw9IiNGRjVEMDEiIGQ9Ik0xODkuOTcxNjE2LDI1Ni40NTkzMzIgQzE3OS4wMTk3OTEsMjY1LjgyNDQwNSAxNTcuMTU5OTEsMjcyLjIxMTA5NSAxMzEuOTgwNDg5LDI3Mi4yMTEwOTUgQzEwMS4wNzU4MzEsMjcyLjIxMTA5NSA3NS4xNzMxODc0LDI2Mi41ODk5NDkgNjguMjk5NzEzNCwyNDkuNjUwNDkgQzY1Ljg0MjQ3NjEsMjU3LjA2NjM4MSA2NS4yOTE0NjkxLDI2NS41NTM2MDYgNjUuMjkxNDY5MSwyNzAuOTc1MzE4IEM2NS4yOTE0NjkxLDI3MC45NzUzMTggNjMuNjcyNDAwNSwyOTcuNTk3OTExIDgyLjE4OTAxNTEsMzE2LjExNDkzNCBDODIuMTg5MDE1MSwzMDYuNDk5OTI1IDg5Ljk4MzY5NzQsMjk4LjcwNTY1MiA5OS41OTgyOTgsMjk4LjcwNTY1MiBDMTE2LjA3ODE5MSwyOTguNzA1NjUyIDExNi4wNTk3ODMsMzEzLjA4MzM3NCAxMTYuMDQ0NjQ4LDMyNC43NDgxOTUgQzExNi4wNDQyMzksMzI1LjA5NzUzNCAxMTYuMDQzODMsMzI1LjQ0NDgyOCAxMTYuMDQzODMsMzI1Ljc4OTI1OCBDMTE2LjA0MzgzLDM0My40OTQyOTMgMTI2Ljg2NDc1NSwzNTguNjcxNzMyIDE0Mi4yNTM2NzksMzY1LjA2OTA1NyBDMTM5Ljk1NTE1OCwzNjAuMzQxNTI0IDEzOC42NjU3OTQsMzU1LjAzMjcxNCAxMzguNjY1Nzk0LDM0OS40MjI0MjQgQzEzOC42NjU3OTQsMzMyLjUzNjMzMiAxNDguNTc5NDE5LDMyNi4yNDkwNDQgMTYwLjEwMTA2OCwzMTguOTQxNTU1IEMxNjkuMjY4MTU0LDMxMy4xMjc1NTIgMTc5LjQ1MzgwNiwzMDYuNjY4MDQ5IDE4Ni40NzMzMTUsMjkzLjcwOTc3NCBDMTkwLjEzNTY1LDI4Ni45NDg3OTIgMTkyLjIxNTMyMywyNzkuMjA0ODMzIDE5Mi4yMTUzMjMsMjcwLjk3NTMxOCBDMTkyLjIxNTMyMywyNjUuOTE0Mzk5IDE5MS40MjkxMDUsMjYxLjAzNzE0OSAxODkuOTcxNjE2LDI1Ni40NTkzMzIgWiIgLz48L2c+PC9nPjwvc3ZnPgo8L3N2Zz4K"
       },
       "readme": "# Astro\n\nAstro support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. The language server **in each project**: run **Astro: add the language server to the project** from the command\n   palette, or type it yourself with your package manager:\n\n   ```sh\n   npm install -D @astrojs/language-server typescript@5\n   ```\n\n   Then restart Absinthe. The project must be trusted.\n\n## What it does\n\n- Completion, hover, go to definition and type errors in `.astro` files (Astro language server).\n- Colouring and snippets (`apage`, `acomp`, `amap`, `apaths`…).\n- Commands: `npm run dev`, `npm run build`, and the server's installation.\n\n## Limits\n\n- Colouring is this plugin's own: TypeScript in the frontmatter and HTML below; `{…}` expressions stay plain.\n",
       "versions": [
@@ -385,6 +477,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.astro-1.0.0/seoloon.astro-1.0.0.absplugin",
           "sha256": "c089dce8f6ff6f164fe1df74f547604262491c4f26b021f878d96072a6213fd0",
           "size": 3046,
+          "permissions": [
+            "process:node",
+            "process:npm"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.astro-1.0.1/seoloon.astro-1.0.1.absplugin",
+          "sha256": "aba90da6efeaea2434b14ff6e9c60f1a9cbd91ceb27f910a300135d75609121a",
+          "size": 4804,
           "permissions": [
             "process:node",
             "process:npm"
@@ -402,7 +507,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxjaXJjbGUgY3g9IjU2IiBjeT0iNzIiIHI9IjM2IiBmaWxsPSIjM2I0ZmQ4Ii8+CiAgPGNpcmNsZSBjeD0iNjgiIGN5PSI2MCIgcj0iMTEiIGZpbGw9IiMxZTI5M2IiLz4KICA8Y2lyY2xlIGN4PSIxMDIiIGN5PSIyOCIgcj0iMTEiIGZpbGw9IiMzYjRmZDgiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMTIiIHk9IjEyIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjEwNCIgdmlld0JveD0iMCAwIDk0NyA5NDciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiPjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0iIzUxNjhlOCI+PGcgZmlsbD0iIzUxNjhlOCI+PHBhdGggZmlsbD0iIzUxNjhlOCIgZD0iTTgzNS41LDQ3My42YzAtMTk5LjgtMTYyLjItMzYyLTM2Mi0zNjJzLTM2MiwxNjIuMi0zNjIsMzYyYzAsMTk5LjgsMTYyLjIsMzYyLDM2MiwzNjIgICBTODM1LjUsNjczLjQsODM1LjUsNDczLjYiIC8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTcyOS41LDMyMy42YzAtNTguNS00Ny41LTEwNi0xMDYtMTA2cy0xMDYsNDcuNS0xMDYsMTA2YzAsNTguNSw0Ny41LDEwNiwxMDYsMTA2UzcyOS41LDM4Mi4xLDcyOS41LDMyMy42IiAvPjxwYXRoIGZpbGw9IiM1MTY4ZTgiIGQ9Ik05NDEuNSwxMTEuNWMwLTU4LjUtNDcuNS0xMDYtMTA2LTEwNnMtMTA2LDQ3LjUtMTA2LDEwNmMwLDU4LjUsNDcuNSwxMDYsMTA2LDEwNlM5NDEuNSwxNzAuMSw5NDEuNSwxMTEuNSIgLz48ZyBmaWxsPSIjNTE2OGU4Ij48cGF0aCBmaWxsPSIjRkZGRkZGIiBkPSJNMjU4LjEsNjI3LjhoMTE3LjN2MjYuN0gyMjcuOFY0MTdoMzAuM1Y2MjcuOHoiIC8+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTUxNS41LDY1NC41di0yMy44Yy0xNiwyMi41LTMxLjksMzEuMy01NywzMS4zYy0zMy4yLDAtNTQuNC0xOC4yLTU0LjQtNDYuNlY0ODMuOGgyN3YxMjAuOSAgICBjMCwyMC41LDEzLjcsMzMuNiwzNS4yLDMzLjZjMjguMywwLDQ2LjYtMjIuOCw0Ni42LTU3Ljd2LTk2LjhoMjd2MTcwLjdINTE1LjV6IiAvPjxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Ik03MzguNCw2NTkuMWMtOC44LDIuMy0xMywyLjktMTguNiwyLjljLTE3LjYsMC0yNi4xLTcuOC0yOC0yNS4xYy0xOS4yLDE3LjYtMzYuNSwyNS4xLTU4LDI1LjEgICAgYy0zNC41LDAtNTYtMTkuNS01Ni01MC41YzAtMjIuMiwxMC4xLTM3LjUsMzAtNDUuNmMxMC40LTQuMiwxNi4zLTUuNSw1NC43LTEwLjRjMjEuNS0yLjYsMjguMy03LjUsMjguMy0xOC45di03LjIgICAgYzAtMTYuMy0xMy43LTI1LjQtMzguMS0yNS40Yy0yNS40LDAtMzcuOCw5LjQtNDAuMSwzMC4zaC0yNy40YzAuNy0xNi45LDMuOS0yNi43LDExLjctMzUuNWMxMS40LTEyLjcsMzEuOS0xOS45LDU2LjctMTkuOSAgICBjNDIsMCw2NC4yLDE2LjMsNjQuMiw0Ni42djEwMC40YzAsOC41LDUuMiwxMy40LDE0LjcsMTMuNGMxLjYsMCwyLjksMCw1LjktMC43VjY1OS4xeiBNNjkwLjgsNTcwLjFjLTkuMSw0LjItMTUsNS41LTQzLjcsOS40ICAgIGMtMjksNC4yLTQxLjEsMTMuNC00MS4xLDMxLjNjMCwxNy4zLDEyLjQsMjcuNCwzMy42LDI3LjRjMTYsMCwyOS4zLTUuMiw0MC40LTE1LjNjOC4xLTcuNSwxMC44LTEzLDEwLjgtMjIuMlY1NzAuMXoiIC8+PC9nPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgwODA4MCIgc3Ryb2tlLXdpZHRoPSIxMC44NjEyIiBzdHJva2UtbWl0ZXJsaW1pdD0iMTAiIGQ9Ik04OTAuNiwyNjEgICBjMzMuNSw2NS44LDUxLDEzOC42LDUxLDIxMi41YzAsMjU4LjQtMjA5LjcsNDY4LjEtNDY4LjEsNDY4LjFTNS40LDczMS45LDUuNCw0NzMuNUM1LjQsMjE1LjEsMjE1LjEsNS40LDQ3My41LDUuNCAgIGM4My4xLDAsMTY0LjYsMjIuMSwyMzYuMiw2My45IiAvPjwvZz48L2c+PC9zdmc+Cjwvc3ZnPgo="
       },
       "readme": "# Lua\n\nLua support for Absinthe.\n\n## Requirements\n\n1. [lua-language-server](https://luals.github.io/) on the `PATH` (`winget install --id LuaLS.lua-language-server -e`,\n   `brew install lua-language-server`).\n2. To run files, `lua` on the `PATH`.\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, rename, diagnostics and formatting (lua-language-server).\n- `.lua`; `--` comments; snippets (`lfn`, `fori`, `forp`, `mod`, `req`…).\n- Command: run the current file.\n\n## Limits\n\n- Globals of a host program (Neovim, Love2D, game engines) are declared in the project's `.luarc.json`.\n",
       "versions": [
@@ -412,6 +517,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.lua-1.0.0/seoloon.lua-1.0.0.absplugin",
           "sha256": "be1c22bf1420a7880af1ed251b31b4590cb3a4849a13bb8e9e323909a46cfd42",
           "size": 2180,
+          "permissions": [
+            "process:lua",
+            "process:lua-language-server"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.lua-1.0.1/seoloon.lua-1.0.1.absplugin",
+          "sha256": "a524b63662a97dca467c239aa73010fc8e5402ae20f58937b2b59560b1a4bb60",
+          "size": 2855,
           "permissions": [
             "process:lua",
             "process:lua-language-server"
@@ -429,7 +547,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0zNCAzNmg2MEwzNCA5Mmg2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjdhNDFkIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMTAiIHk9IjExIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwNiIgdmlld0JveD0iMCAwIDE2MCAxNDAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIG1lZXQiPjxnIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgZmlsbD0iI2Y3YTQxZCI+PGcgZmlsbD0iI0Y3QTQxRCI+PGcgZmlsbD0iI0Y3QTQxRCI+PHBvbHlnb24gZmlsbD0iI0Y3QTQxRCIgcG9pbnRzPSI0NiwyMiAyOCw0NCAxOSwzMCIgLz48cG9seWdvbiBmaWxsPSIjRjdBNDFEIiBwb2ludHM9IjQ2LDIyIDMzLDMzIDI4LDQ0IDIyLDQ0IDIyLDk1IDMxLDk1IDIwLDEwMCAxMiwxMTcgMCwxMTcgMCwyMiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiAvPjxwb2x5Z29uIGZpbGw9IiNGN0E0MUQiIHBvaW50cz0iMzEsOTUgMTIsMTE3IDQsMTA2IiAvPjwvZz48ZyBmaWxsPSIjRjdBNDFEIj48cG9seWdvbiBmaWxsPSIjRjdBNDFEIiBwb2ludHM9IjU2LDIyIDYyLDM2IDM3LDQ0IiAvPjxwb2x5Z29uIGZpbGw9IiNGN0E0MUQiIHBvaW50cz0iNTYsMjIgMTExLDIyIDExMSw0NCAzNyw0NCA1NiwzMiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiAvPjxwb2x5Z29uIGZpbGw9IiNGN0E0MUQiIHBvaW50cz0iMTE2LDk1IDk3LDExNyA5MCwxMDQiIC8+PHBvbHlnb24gZmlsbD0iI0Y3QTQxRCIgcG9pbnRzPSIxMTYsOTUgMTAwLDEwNCA5NywxMTcgNDIsMTE3IDQyLDk1IiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIC8+PHBvbHlnb24gZmlsbD0iI0Y3QTQxRCIgcG9pbnRzPSIxNTAsMCA1MiwxMTcgMywxNDAgMTAxLDIyIiAvPjwvZz48ZyBmaWxsPSIjRjdBNDFEIj48cG9seWdvbiBmaWxsPSIjRjdBNDFEIiBwb2ludHM9IjE0MSwyMiAxNDAsNDAgMTIyLDQ1IiAvPjxwb2x5Z29uIGZpbGw9IiNGN0E0MUQiIHBvaW50cz0iMTUzLDIyIDE1MywxMTcgMTA2LDExNyAxMjAsMTA1IDEyNSw5NSAxMzEsOTUgMTMxLDQ1IDEyMiw0NSAxMzIsMzYgMTQxLDIyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIC8+PHBvbHlnb24gZmlsbD0iI0Y3QTQxRCIgcG9pbnRzPSIxMjUsOTUgMTMwLDExMCAxMDYsMTE3IiAvPjwvZz48L2c+PGcgZmlsbD0iI2Y4ZmFmYyI+PGcgZmlsbD0iI2Y4ZmFmYyI+PHBvbHlnb24gZmlsbD0iI2Y4ZmFmYyIgcG9pbnRzPSIyNjAsMjIgMjYwLDM3IDIyOSw0MCAxNzcsNDAgMTc3LDIyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIC8+PHBvbHlnb24gZmlsbD0iI2Y4ZmFmYyIgcG9pbnRzPSIyNjAsMzcgMjA3LDk5IDIwNywxMDMgMTc2LDEwMyAyMjksNDAgMjI5LDM3IiAvPjxwb2x5Z29uIGZpbGw9IiNmOGZhZmMiIHBvaW50cz0iMjYxLDk5IDI2MSwxMTcgMTc2LDExNyAxNzYsMTAzIDIwNiw5OSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIiAvPjwvZz48cmVjdCBmaWxsPSIjZjhmYWZjIiB4PSIyNzIiIHk9IjIyIiBzaGFwZS1yZW5kZXJpbmc9ImNyaXNwRWRnZXMiIHdpZHRoPSIyMiIgaGVpZ2h0PSI5NSIgLz48ZyBmaWxsPSIjZjhmYWZjIj48cG9seWdvbiBmaWxsPSIjZjhmYWZjIiBwb2ludHM9IjM5NCw2NyAzOTQsMTA2IDM3NiwxMDYgMzc2LDgxIDM2MCw3MCAzNDYsNjciIHNoYXBlLXJlbmRlcmluZz0iY3Jpc3BFZGdlcyIgLz48cG9seWdvbiBmaWxsPSIjZjhmYWZjIiBwb2ludHM9IjM2MCw2OCAzNzYsODEgMzQ2LDY3IiAvPjxwYXRoIGZpbGw9IiNmOGZhZmMiIGQ9Ik0zOTQsMTA2Yy0xMC4yLDcuMy0yNCwxMi0zNy43LDEyYy0yOSwwLTUxLjEtMjAuOC01MS4xLTQ4LjNjMC0yNy4zLDIyLjUtNDguMSw1Mi00OC4xICAgIGMxNC4zLDAsMjkuMiw1LjUsMzguOSwxNGwtMTMsMTVjLTcuMS02LjMtMTYuOC0xMC0yNS45LTEwYy0xNywwLTMwLjIsMTIuOS0zMC4yLDI5LjVjMCwxNi44LDEzLjMsMjkuNiwzMC4zLDI5LjYgICAgYzUuNywwLDEyLjgtMi4zLDE5LTUuNUwzOTQsMTA2eiIgLz48L2c+PC9nPjwvZz48L3N2Zz4KPC9zdmc+Cg=="
       },
       "readme": "# Zig\n\nZig support for Absinthe.\n\n## Requirements\n\n1. [Zig](https://ziglang.org/download/) on the `PATH` (`winget install --id zig.zig -e`, `brew install zig`).\n2. [zls](https://github.com/zigtools/zls), **of the same version as Zig** (`winget install --id zigtools.zls -e`,\n   `brew install zls`).\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, rename, diagnostics and formatting (zls).\n- `.zig`, `.zon`; `//` comments; snippets (`main`, `fn`, `struct`, `test`…).\n- Commands: run, test or format the current file, `zig build`, `zig build run`, `zig build test`.\n\n## Limits\n\n- No debugging configuration: build, then debug the binary with the IDE's `lldb`.\n",
       "versions": [
@@ -439,6 +557,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.zig-1.0.0/seoloon.zig-1.0.0.absplugin",
           "sha256": "7bae94154a2425176783fa684742ea47d67db1b476f991d21041b3379edeaeff",
           "size": 2368,
+          "permissions": [
+            "process:zig",
+            "process:zls"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.zig-1.0.1/seoloon.zig-1.0.1.absplugin",
+          "sha256": "70791a3675662ca879969b2c9515f124b6b6c283ae505e8bc1b7b2e95cf93020",
+          "size": 2872,
           "permissions": [
             "process:zig",
             "process:zls"
@@ -456,7 +587,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxnIGZpbGw9IiM4YjVjZjYiPjxwYXRoIGQ9Ik0yNiAyOGwyNiAxNXYzMEwyNiA1OHoiLz48cGF0aCBkPSJNNTggNDZsMjYgMTV2MzBMNTggNzZ6Ii8+PHBhdGggZD0iTTkwIDQzbDI2LTE1djMwTDkwIDczeiIvPjxwYXRoIGQ9Ik01OCA4NGwyNiAxNXYxOEw1OCAxMDJ6Ii8+PC9nPgo8L3N2Zz4K"
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMTciIHk9IjE1IiB3aWR0aD0iOTQiIGhlaWdodD0iOTgiIHZpZXdCb3g9IjAgMCA2MCA2MC4xNSIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjNWM0ZWU1Ij48cGF0aCBmaWxsPSIjNDA0MEIyIiBkPSJNMzYuNCAyMC4ydjE4LjkzbDE2LjQtOS40NlYxMC43MkwzNi40IDIwLjJ6IiAvPjxwYXRoIGZpbGw9IiM1QzRFRTUiIGQ9Ik0xOC4yIDEwLjcybDE2LjQgOS40OHYxOC45M2wtMTYuNC05LjQ3VjEwLjcyeiIgLz48cGF0aCBmaWxsPSIjNUM0RUU1IiBkPSJNMCAuMTV2MTguOTRsMTYuNCA5LjQ3VjkuNjJMMCAuMTV6bTE4LjIgNTAuNTNsMTYuNCA5LjQ3VjQxLjIxbC0xNi40LTkuNDd2MTguOTR6IiAvPjwvZz48L3N2Zz4KPC9zdmc+Cg=="
       },
       "readme": "# Terraform\n\nTerraform support for Absinthe.\n\n## Requirements\n\n1. [Terraform](https://developer.hashicorp.com/terraform/install) on the `PATH`\n   (`winget install --id Hashicorp.Terraform -e`).\n2. [terraform-ls](https://github.com/hashicorp/terraform-ls) (`winget install --id Hashicorp.TerraformLanguageServer -e`,\n   `brew install hashicorp/tap/terraform-ls`).\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, validation and formatting (terraform-ls). Run **init** first: provider\n  schemas come from it.\n- `.tf`, `.tfvars`; `#` comments; snippets (`res`, `data`, `var`, `out`, `mod`…).\n- Commands: `init`, `validate`, `plan`, `fmt`.\n\n## Limits\n\n- `apply` and `destroy` are not offered: type them yourself.\n- OpenTofu (`tofu`) is not handled.\n",
       "versions": [
@@ -466,6 +597,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.terraform-1.0.0/seoloon.terraform-1.0.0.absplugin",
           "sha256": "331b30996494d09e712423848533ee27d5c3b4105f1699f778d7f13009c02ab2",
           "size": 2375,
+          "permissions": [
+            "process:terraform",
+            "process:terraform-ls"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.terraform-1.0.1/seoloon.terraform-1.0.1.absplugin",
+          "sha256": "f5f8483e0ceb658175e5f1e7a2b9d86aa380482e917224f3a3548ff8c5708e7f",
+          "size": 3846,
           "permissions": [
             "process:terraform",
             "process:terraform-ls"
@@ -533,7 +677,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+DQogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMwMTI0NTYiLz4NCiAgPHBhdGggZD0iTTM2IDM2bDM2IDI4LTQ0IDMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNNjggOTZoMzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQo8L3N2Zz4NCg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJtMjggMzQgMzkgMzAtMzkgMzAiIHN0cm9rZT0iI2Y4ZmFmYyIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogICAgPHBhdGggZD0iTTczIDk0aDMyIiBzdHJva2U9IiM3ZGQzZmMiIHN0cm9rZS13aWR0aD0iOSIvPgogIDwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# PowerShell\r\n\r\nPowerShell support for Absinthe.\r\n\r\n## Requirements\r\n\r\n1. [PowerShell 7](https://github.com/PowerShell/PowerShell) (`pwsh`) on the `PATH`\r\n   (`winget install -e --id Microsoft.PowerShell`, `brew install powershell`).\r\n2. [PowerShell Editor Services](https://github.com/PowerShell/PowerShellEditorServices/releases/latest), its\r\n   `PowerShellEditorServices.zip` unzipped into `~/.absinthe/powershell-editor-services` (or any folder named by the\r\n   `PSES_BUNDLE_PATH` environment variable). In `pwsh`:\r\n\r\n   ```powershell\r\n   $zip = Join-Path ([IO.Path]::GetTempPath()) 'pses.zip'\r\n   Invoke-WebRequest https://github.com/PowerShell/PowerShellEditorServices/releases/latest/download/PowerShellEditorServices.zip -OutFile $zip\r\n   Expand-Archive $zip (Join-Path $HOME '.absinthe/powershell-editor-services')\r\n   ```\r\n\r\n3. To run tests, Pester 5 or later: `Install-Module Pester -Scope CurrentUser -Force -SkipPublisherCheck`.\r\n\r\nThe project must be trusted. Restart Absinthe after installing.\r\n\r\n## What it does\r\n\r\n- Completion, hover, go to definition, references and rename (PowerShell Editor Services).\r\n- Diagnostics, quick fixes and formatting (PSScriptAnalyzer, shipped in the same zip).\r\n- `.ps1`, `.psm1`, `.psd1`; `#` comments; snippets (`pwsh`, `advfn`, `help`, `try`, `splat`, `describe`…).\r\n- Commands: run the script, analyze the file, run its Pester tests.\r\n\r\n## Limits\r\n\r\n- No debugger.\r\n- Windows PowerShell 5.1 is not used; `#Requires -Version 5.1` scripts are still analyzed by PowerShell 7.\r\n- A `PSScriptAnalyzerSettings.psd1` is not read by the server unless named in its settings.\r\n",
       "versions": [
@@ -543,6 +687,18 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.powershell-1.0.0/seoloon.powershell-1.0.0.absplugin",
           "sha256": "51fa22fca339ef004ae1225b63e28e37fb98e099b76d5b64d8528ad660986ae2",
           "size": 4513,
+          "permissions": [
+            "process:pwsh"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.powershell-1.0.1/seoloon.powershell-1.0.1.absplugin",
+          "sha256": "e035f1a17ef70a588eb4a3a6d1ad1d01d4e1abac74125bf215816c18ec990538",
+          "size": 5483,
           "permissions": [
             "process:pwsh"
           ],
@@ -559,7 +715,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+DQogIDxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiIGZpbGw9IiMxZTI5M2IiLz4NCiAgPHBhdGggZD0iTTI4IDQwbDI2IDI0LTI2IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0YWRlODAiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNNjQgOTBoMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIxMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQo8L3N2Zz4NCg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzRhZGU4MCIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Im0yNSAzNCAzNCAzMC0zNCAzME03MCA5NGgzNSIvPgogIDwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# Shell\r\n\r\nShell (`sh`, `bash`) support for Absinthe, with colouring and snippets for `zsh`.\r\n\r\n## Requirements\r\n\r\n1. [Node.js](https://nodejs.org/) on the `PATH`.\r\n2. The language server and its two tools:\r\n\r\n   ```sh\r\n   npm install -g bash-language-server\r\n   winget install -e --id koalaman.shellcheck    # macOS: brew install shellcheck\r\n   winget install -e --id mvdan.shfmt            # macOS: brew install shfmt\r\n   ```\r\n\r\n3. To run scripts on Windows, [Git for Windows](https://git-scm.com/): its `bash` is used, not WSL's.\r\n\r\nThe project must be trusted. Restart Absinthe after installing.\r\n\r\n## What it does\r\n\r\n- Completion, hover, go to definition, references and rename (bash-language-server).\r\n- Diagnostics and quick fixes (ShellCheck), formatting (shfmt).\r\n- `.sh`, `.bash`, `.zsh`; `#` comments; snippets (`bash`, `fn`, `if`, `forf`, `wr`, `getopts`, `trap`…).\r\n- Commands: run the script, check its syntax (`bash -n`), run ShellCheck.\r\n\r\n## Limits\r\n\r\n- `zsh` has no language server nor commands: none of these tools parses it.\r\n- Files without an extension (`.bashrc`, a script known by its `#!` line only) are not recognised by the server.\r\n",
       "versions": [
@@ -569,6 +725,19 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.shell-1.0.0/seoloon.shell-1.0.0.absplugin",
           "sha256": "7f03b716feaaacb8a3dd30e2c99384bb3d0a76f5765d6f359fb9f7cc86ddaa04",
           "size": 4435,
+          "permissions": [
+            "process:node",
+            "process:shellcheck"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.shell-1.0.1/seoloon.shell-1.0.1.absplugin",
+          "sha256": "5025dc2af0e923033b8b506910f0f121dc0a95ad5bee68d4e1f4d752647f774f",
+          "size": 5834,
           "permissions": [
             "process:node",
             "process:shellcheck"
@@ -586,7 +755,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik00NiA0MEwyMiA2NGwyNCAyNE04MiA0MGwyNCAyNC0yNCAyNE03MiAzMEw1NiA5OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhiZGY4IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNNTIgMzkgMjkgNjRsMjMgMjVNNzYgMzlsMjMgMjUtMjMgMjUiIHN0cm9rZT0iIzdkZDNmYyIgc3Ryb2tlLXdpZHRoPSI5Ii8+CiAgICA8cGF0aCBkPSJNNjkgMzAgNTggOTgiIHN0cm9rZT0iI2UyZThmMCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CiAgICA8cGF0aCBkPSJNMzUgMTA1aDU4IiBzdHJva2U9IiNmNTllMGIiIHN0cm9rZS13aWR0aD0iNSIvPgogIDwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# Classic Web\n\nMore for HTML, CSS and JavaScript, on top of what Absinthe already does (colouring, completion, diagnostics, ESLint).\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. For Emmet: `npm install -g @olrtg/emmet-language-server`.\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Emmet in HTML, CSS, SCSS, JSX and TSX: `ul>li*3`, `.card`, `m10`, `df`…\n- Snippets: HTML (`doc`, `form`, `picture`, `dialog`…), CSS (`reset`, `flex`, `grid`, `mq`…), JavaScript (`qs`, `ael`, `fetchj`, `debounce`…).\n- Command: open the HTML page in the default browser.\n\n## Limits\n\n- Tab does not move between the fields of an Emmet expansion: Absinthe does not expand a server's snippets.\n- No live reload.\n",
       "versions": [
@@ -596,6 +765,18 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.classic-web-1.0.0/seoloon.classic-web-1.0.0.absplugin",
           "sha256": "604700b56afb4551a7223a47d189e1912495804dd698fa8ad368353b9c02a2f2",
           "size": 6934,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.classic-web-1.0.1/seoloon.classic-web-1.0.1.absplugin",
+          "sha256": "9376b372d813eb6319a286a3ca68719760cdd3aee561ac07ed6758e4a61ba707",
+          "size": 8112,
           "permissions": [
             "process:node"
           ],
@@ -612,7 +793,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik00MCA2MGg0MHYxOGEyMCAyMCAwIDAgMS00MCAwek04MCA2NGg2YTkgOSAwIDAgMSAwIDE4aC04TTUwIDMyYy04IDggOCAxMCAwIDE4TTY2IDMyYy04IDggOCAxMCAwIDE4TTM2IDEwOGg1MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjg5ODIwIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iI2ZmZmZmZiIvPgogIDxzdmcgeD0iMjIiIHk9IjQiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjAiIHZpZXdCb3g9IjAgMCAzNTQuMzQ2IDQ4MCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjZjg5ODIwIj48ZyBmaWxsPSIjZjg5ODIwIj48cGF0aCBmaWxsPSIjMDA3NEJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTExNy4xNTEsMzQ5LjU5MmMwLDAtMTcuMjY1LDEwLjA0OSwxMi4zMDEsMTMuNDQgICBjMzUuODI0LDQuMDksNTQuMTMsMy41MDEsOTMuNTk2LTMuOTU5YzAsMCwxMC4zOTcsNi41MDQsMjQuODkyLDEyLjEzN0MxNTkuNDM5LDQwOS4xMjcsNDcuNjQ0LDM2OS4wMTMsMTE3LjE1MSwzNDkuNTkyICAgTDExNy4xNTEsMzQ5LjU5MnoiIC8+PHBhdGggZmlsbD0iIzAwNzRCRCIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMDYuMzMxLDMwMC4xMDRjMCwwLTE5LjM2NywxNC4zMzksMTAuMjIxLDE3LjM5NyAgIGMzOC4yNzEsMy45NTEsNjguNDgzLDQuMjc1LDEyMC43OTItNS43OTJjMCwwLDcuMjE4LDcuMzMyLDE4LjU4NSwxMS4zMzlDMTQ4Ljk0MywzNTQuMzQyLDI5Ljc4MiwzMjUuNTEsMTA2LjMzMSwzMDAuMTA0ICAgTDEwNi4zMzEsMzAwLjEwNHoiIC8+PHBhdGggZmlsbD0iI0VBMkQyRSIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xOTcuNDk0LDIxNi4xNDVjMjEuODE4LDI1LjExNS01LjcyMSw0Ny42OTctNS43MjEsNDcuNjk3ICAgczU1LjM2Ny0yOC41NzcsMjkuOTQ1LTY0LjM4Yy0yMy43NTItMzMuMzczLTQxLjk2Mi00OS45NTEsNTYuNjIzLTEwNy4xMjRDMjc4LjM0Miw5Mi4zMzgsMTIzLjU4NywxMzAuOTc5LDE5Ny40OTQsMjE2LjE0NSAgIEwxOTcuNDk0LDIxNi4xNDV6IiAvPjxwYXRoIGZpbGw9IiMwMDc0QkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMzE0LjU0MiwzODYuMjAyYzAsMCwxMi43ODEsMTAuNTM2LTE0LjA3NywxOC42ODQgICBjLTUxLjA3MSwxNS40NjktMjEyLjYwNCwyMC4xMzUtMjU3LjQ3LDAuNjE5Yy0xNi4xMTctNy4wMiwxNC4xMjEtMTYuNzUsMjMuNjM1LTE4LjgwNWM5LjkyLTIuMTQ2LDE1LjU4NC0xLjc1NCwxNS41ODQtMS43NTQgICBjLTE3LjkzNy0xMi42MzEtMTE1LjkzNSwyNC44MDctNDkuNzcyLDM1LjU0NEMyMTIuODcxLDQ0OS43MzYsMzYxLjMzNyw0MDcuMzE3LDMxNC41NDIsMzg2LjIwMkwzMTQuNTQyLDM4Ni4yMDJ6IiAvPjxwYXRoIGZpbGw9IiMwMDc0QkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTI1LjQ2LDI0OC44MjJjMCwwLTgyLjE1NSwxOS41MTktMjkuMDkyLDI2LjYxMyAgIGMyMi40MTIsMi45OTksNjcuMDYzLDIuMzA5LDEwOC42ODUtMS4xODNjMzQuMDA2LTIuODU0LDY4LjEzMy04Ljk1OCw2OC4xMzMtOC45NThzLTExLjk4Miw1LjE0LTIwLjY1NywxMS4wNiAgIEMxNjkuMDg1LDI5OC4zMDEsNy45MTcsMjg4LjA4LDU0LjMyMiwyNjUuNjQyQzkzLjU0OSwyNDYuNjY1LDEyNS40NiwyNDguODIyLDEyNS40NiwyNDguODIyTDEyNS40NiwyNDguODIyeiIgLz48cGF0aCBmaWxsPSIjMDA3NEJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTI3Mi44NDYsMzMxLjE5OGM4NC44MTgtNDQuMDYzLDQ1LjU5Ny04Ni40MTIsMTguMjIzLTgwLjcwOCAgIGMtNi42OTQsMS4zOTctOS42OTcsMi42MDctOS42OTcsMi42MDdzMi40OTQtMy45MDcsNy4yNDMtNS41ODhjNTQuMTU1LTE5LjAzLDk1Ljc5NCw1Ni4xNDYtMTcuNDY0LDg1LjkxOSAgIEMyNzEuMTUsMzMzLjQyOCwyNzIuNDUzLDMzMi4yNDgsMjcyLjg0NiwzMzEuMTk4TDI3Mi44NDYsMzMxLjE5OHoiIC8+PHBhdGggZmlsbD0iI0VBMkQyRSIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMjEuNzE5LDBjMCwwLDQ2Ljk2Myw0Ni45OS00NC41NTcsMTE5LjIyNyAgIGMtNzMuMzkzLDU3Ljk2OS0xNi43MzQsOTEuMDA5LTAuMDI2LDEyOC43NzhjLTQyLjg0NS0zOC42NTMtNzQuMjcxLTcyLjY4NC01My4xOTItMTA0LjM1MiAgIEMxNTQuODk4LDk3LjE3NCwyNDAuNjYzLDc0LjYzMiwyMjEuNzE5LDBMMjIxLjcxOSwweiIgLz48cGF0aCBmaWxsPSIjMDA3NEJEIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTEzMy43OTksNDUwLjYzN2M4MS4zOTcsNS4yMDQsMjA2LjQyNi0yLjg5NiwyMDkuMzg1LTQxLjQxNSAgIGMwLDAtNS42ODgsMTQuNjAyLTY3LjI3NiwyNi4xODhjLTY5LjQ4MSwxMy4wODEtMTU1LjE5NywxMS41NTgtMjA2LjAxNiwzLjE2N0M2OS44OTIsNDM4LjU3Nyw4MC4zMDMsNDQ3LjE5NCwxMzMuNzk5LDQ1MC42MzcgICBMMTMzLjc5OSw0NTAuNjM3eiIgLz48L2c+PC9nPjwvc3ZnPgo8L3N2Zz4K"
       },
       "readme": "# Java\n\nJava support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. A JDK 25 or later, on `JAVA_HOME` or the `PATH` (`winget install -e --id Microsoft.OpenJDK.25`).\n3. [Eclipse JDT LS](https://download.eclipse.org/jdtls/snapshots/) unpacked into `~/.absinthe/jdtls` (or `JDTLS_HOME`).\n\nThe project must be trusted. Restart Absinthe after installing. The first opening of a project takes a while (import and indexing).\n\n## What it does\n\n- Completion, hover, go to definition, references, rename, diagnostics and formatting (Eclipse JDT LS), in Maven and Gradle projects or on loose files.\n- Snippets (`main`, `record`, `sout`, `stream`, `test`…).\n- Commands: run the current file (`java File.java`), build and test the project (the wrapper first, else `gradle` or `mvn`).\n\n## Limits\n\n- Absinthe does not add the imports a completion asks for: use the quick fix on the unresolved name.\n- Completions insert the name without argument placeholders.\n- No debugger. Build and test look for the project at the root of the workspace.\n",
       "versions": [
@@ -622,6 +803,18 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.java-1.0.0/seoloon.java-1.0.0.absplugin",
           "sha256": "db3287d7decb4d0df89923f3d20c2aedeb8f1ac73da055fa8ecbe312d4f260bd",
           "size": 5308,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.java-1.0.1/seoloon.java-1.0.1.absplugin",
+          "sha256": "6fb38eeb83a04da335ef621b87f1cc96891880159dbac83a8322eeccb4068268",
+          "size": 6183,
           "permissions": [
             "process:node"
           ],
@@ -638,7 +831,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMjkzYiIvPgogIDxwYXRoIGQ9Ik0zNCAzNGg2MEw2NCA2NGwzMCAzMEgzNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2E5N2JmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzdmNTJmZiIvPgogIDxkZWZzPjxjbGlwUGF0aCBpZD0ia290bGluLXNxdWlyY2xlIj48cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4Ii8+PC9jbGlwUGF0aD48L2RlZnM+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI2tvdGxpbi1zcXVpcmNsZSkiPgogICAgPHBhdGggZD0iTTAgMGg2NEwwIDY0eiIgZmlsbD0iI2Y4ODkwOSIvPgogICAgPHBhdGggZD0iTTAgNjRoNjRMMCAxMjh6IiBmaWxsPSIjMmY4MGVkIi8+CiAgICA8cGF0aCBkPSJNMCAxMjggNjQgNjRsNjQgNjR6IiBmaWxsPSIjYTk3YmZmIi8+CiAgICA8cGF0aCBkPSJNNjQgNjQgMTI4IDB2MTI4eiIgZmlsbD0iIzliNmJmZiIvPgogIDwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# Kotlin\n\nKotlin support for Absinthe.\n\n## Requirements\n\n1. [Node.js](https://nodejs.org/) on the `PATH`.\n2. A JDK 25 or later, on `JAVA_HOME` or the `PATH`, to run and build.\n3. The standalone [kotlin-lsp](https://github.com/Kotlin/kotlin-lsp/releases) unpacked into `~/.absinthe/kotlin-lsp` (or\n   `KOTLIN_LSP_HOME`). It has its own licence: read and accept it as its release page says.\n4. To run files, `kotlinc` on the `PATH` or unpacked into `~/.absinthe/kotlinc`.\n\nThe project must be trusted. Restart Absinthe after installing.\n\n## What it does\n\n- Completion, hover, go to definition, references, rename, diagnostics and formatting (kotlin-lsp).\n- `.kt`, `.kts`; snippets (`main`, `data`, `when`, `ext`, `test`…).\n- Commands: run the current file, build and test the project (the wrapper first, else `gradle` or `mvn`).\n\n## Limits\n\n- kotlin-lsp is in Alpha; it is made for JVM Gradle and Maven projects, with sources under `src/main/kotlin`.\n- A JDK newer than the project's Kotlin plugin can target makes the Gradle build fail: update the plugin.\n- Absinthe does not add the imports a completion asks for.\n- No debugger.\n",
       "versions": [
@@ -648,6 +841,18 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.kotlin-1.0.0/seoloon.kotlin-1.0.0.absplugin",
           "sha256": "0a8b57e7c6d7d406a21d1bd8e2a88f18a07d3f84ee35ce0849d16b6c121cf45c",
           "size": 5679,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.kotlin-1.0.1/seoloon.kotlin-1.0.1.absplugin",
+          "sha256": "df0c966d1acd58d66c35b4eae0219938db4c725c3f4916616093a7957228b068",
+          "size": 6618,
           "permissions": [
             "process:node"
           ],
@@ -689,7 +894,7 @@
       "repository": "https://github.com/seoloon/absinthe-plugins",
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3dpZnQtZ3JhZGllbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuOCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmODg1MzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmQyMjIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBmaWxsPSJ1cmwoI3N3aWZ0LWdyYWRpZW50KSIgZD0iTTE5LjQyMiA0LjAwN3M2LjIxNyAzLjU1NCA3Ljg0NCA5LjJjMS40NjYgNS4xLjI5MiA3LjUzNC4yOTIgNy41MzRhOC45MTUgOC45MTUgMCAwIDEgMS43NDIgMi44IDQuODI1IDQuODI1IDAgMCAxIC4yOSA0LjQ1M3MtLjEtMi4wOC0zLjItMi41MTFjLTIuODQxLS40LTMuODc0IDIuMzY2LTkuMyAyLjIzMkExOC40MzUgMTguNDM1IDAgMCAxIDIgMTkuMzU0YzIuNjUxIDEuNDQ2IDYuMTI0IDMuNjkxIDEwLjQ0OSAzLjM0NnM1LjIyOC0xLjY3NCA1LjIyOC0xLjY3NEE2Ni45IDY2LjkgMCAwIDEgNC44OTEgNy42NDNjMy40IDIuODQ1IDExLjgyMiA4LjUwNyAxMS42MjYgOC4zNjNBNzUuODI2IDc1LjgyNiAwIDAgMSA4LjA5MiA2LjI0czEyLjYzNiAxMC4zODkgMTMuNjUzIDEwLjMyM2MuNDE4LS44NjEgMi41NzktNS4zMTgtMi4zMjQtMTIuNTU3eiIvPgo8L3N2Zz4K"
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0ic3dpZnQtZ3JhZGllbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuOCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y4ODUzNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZkMjIyMSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzIDEzKSBzY2FsZSgzLjE4NzUpIj48cGF0aCBmaWxsPSJ1cmwoI3N3aWZ0LWdyYWRpZW50KSIgZD0iTTE5LjQyMiA0LjAwN3M2LjIxNyAzLjU1NCA3Ljg0NCA5LjJjMS40NjYgNS4xLjI5MiA3LjUzNC4yOTIgNy41MzRhOC45MTUgOC45MTUgMCAwIDEgMS43NDIgMi44IDQuODI1IDQuODI1IDAgMCAxIC4yOSA0LjQ1M3MtLjEtMi4wOC0zLjItMi41MTFjLTIuODQxLS40LTMuODc0IDIuMzY2LTkuMyAyLjIzMkExOC40MzUgMTguNDM1IDAgMCAxIDIgMTkuMzU0YzIuNjUxIDEuNDQ2IDYuMTI0IDMuNjkxIDEwLjQ0OSAzLjM0NnM1LjIyOC0xLjY3NCA1LjIyOC0xLjY3NEE2Ni45IDY2LjkgMCAwIDEgNC44OTEgNy42NDNjMy40IDIuODQ1IDExLjgyMiA4LjUwNyAxMS42MjYgOC4zNjNBNzUuODI2IDc1LjgyNiAwIDAgMSA4LjA5MiA2LjI0czEyLjYzNiAxMC4zODkgMTMuNjUzIDEwLjMyM2MuNDE4LS44NjEgMi41NzktNS4zMTgtMi4zMjQtMTIuNTU3eiIvPjwvZz4KPC9zdmc+Cg=="
       },
       "readme": "# Swift and SwiftUI for Absinthe\n\nOne plugin covers both Swift and SwiftUI. SwiftUI is Apple's UI framework, written in Swift, so SwiftUI source files use the same language support as every other `.swift` file.\n\n## Features\n\n- Swift syntax highlighting, `//` comments, four-space indentation, and a Swift file icon.\n- SourceKit-LSP completion, hover, go to definition, references, rename, diagnostics, quick fixes, inlay hints, and formatting.\n- Swift and SwiftUI snippets for views, state, forms, lists, navigation, previews, app entry points, protocols, enums, async code, and tests.\n- Swift Package Manager commands to build, build for release, test, run, resolve dependencies, and clean build output. Build, test, and run are also available from the Swift editor menu.\n- LLDB DAP debugging for Swift executables.\n\n## Requirements\n\nInstall a Swift toolchain and make `swift` and `sourcekit-lsp` available on `PATH`. For debugging, use Swift 6 or later and make `lldb-dap` available on `PATH`; on macOS, `xcrun -f lldb-dap` locates the adapter. SourceKit-LSP and LLDB DAP are included with the Swift toolchain. SwiftUI app builds need Xcode and its platform SDKs on macOS.\n\nOpen a Swift file inside a project containing `Package.swift` or a Git checkout for language-server features. Trust the project in Absinthe when prompted so the server, debugger, and package commands can run.\n\n## Package commands\n\nUse the command palette or the Swift editor menu for **Build package**, **Test package**, and **Run package**. The other package commands are available from the command palette. These commands use the current project root and target Swift Package Manager projects containing `Package.swift`.\n\n## Debugging\n\nBuild the executable first, then add a configuration to `.absinthe/launch.toml` in the project:\n\n```toml\n[[configuration]]\nname = \"Debug my Swift executable\"\ntype = \"swift\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/.build/debug/my-executable\"\ncwd = \"${workspaceFolder}\"\n```\n\nReplace `my-executable` with the executable product name from your package. Absinthe asks you to approve the launch configuration before the first run and whenever it changes.\n",
       "versions": [
@@ -703,6 +908,47 @@
             "process:sourcekit-lsp",
             "process:swift",
             "process:lldb-dap"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.1.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.swift-1.1.1/seoloon.swift-1.1.1.absplugin",
+          "sha256": "91deab3f123cc2ed6098f2815313e8f6895a3ee518bb4a2bf9ce09e84c648069",
+          "size": 5651,
+          "permissions": [
+            "process:sourcekit-lsp",
+            "process:swift",
+            "process:lldb-dap"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
+    },
+    {
+      "id": "seoloon.fivem",
+      "name": "FiveM Resource Tools",
+      "description": "FiveM resource snippets, a manifest checker and a framework-agnostic resource scaffold.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzExMTcyMiIvPgogIDxzdmcgeD0iMjUiIHk9IjI1IiB3aWR0aD0iNzgiIGhlaWdodD0iNzgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgbWVldCI+PGcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsPSIjYjRlMDYxIj48cGF0aCBmaWxsPSIjYjRlMDYxIiBkPSJNMjIuNCAyNGgtNS4yMjVjLS4xMTcgMC0uNDU1LTEuMTI3LTEuMDI2LTMuMzc1LTEuOTgyLTYuOTA5LTMuMTI0LTEwLjk0Ni0zLjQxNy0xMi4xMmwzLjM3LTMuMzI1aC4wOTljLjQ1NCAxLjQyIDIuNTU0IDcuNjc2IDYuMjk5IDE4Ljc2OFpNMTIuMzQyIDcuMDg0aC0uMDQ4YTMuMzgyIDMuMzg1IDAgMCAxLS4wOTgtLjQ5MnYtLjA5OGExMDIuNjE5IDEwMi43MTUgMCAwIDEgMy4yNzItMy4yNzVjLjEzLjE5Ni4xOTYuMzU2LjE5Ni40OTF2LjA1YTE0MC42OTQgMTQwLjgyNiAwIDAgMS0zLjMyMiAzLjMyNFpNNS45OTQgMTAuOWgtLjA1Yy42Ny0yLjEyIDEuMDc2LTMuMjA5IDEuMjIzLTMuMjc1TDE0LjQ5Mi4zNDNjLjA4IDAgLjI1OC41MjQuNTMzIDEuNTYyem0xLjM3LTQuMDE0aC0uMDVDOC44MTMgMi4zNDIgOS42MTIuMDQ4IDkuNzEgMGg0LjQ5NXYuMDVhNjY0Ljk3MSA2NjQuOTcxIDAgMCAxLTYuODQxIDYuODM5Wm0tMi42OSA3Ljg3NGgtLjA1Yy4xNjYtLjc5OC41NTQtMS40MTggMS4xNzQtMS44NTVhMzEyLjkxOCAzMTMuMjEzIDAgMCAxIDUuNzEtNS43MTdoLjA1Yy0uMTE3LjY3Mi0uMzc1IDEuMTc1LS43ODEgMS41MnpNMS41OTggMjRsLS4wOTgtLjA1YzEuMzk5LTQuMTcyIDIuMTQ4LTYuMzIyIDIuMjQ4LTYuNDVsNi43NC02LjY5NHYuMDVDMTAuMjMyIDExLjg4IDguOTc0IDE2LjI2MyA2LjczIDI0WiIgLz48L2c+PC9zdmc+Cjwvc3ZnPgo="
+      },
+      "readme": "# FiveM Resource Tools\n\nSmall FiveM workflow tools for AbsintheIDE. The plugin works with the existing Lua support and does not replace its Lua language server.\n\n## Features\n\n- Lua snippets for `fxmanifest.lua`, client/server events, threads, commands, exports, callbacks and NUI callbacks.\n- **FiveM Resources** panel: finds resources in the open project, checks statically declared manifest paths, and creates a framework-agnostic starter resource.\n- **FiveM: check the current resource** command in the command palette and Lua editor menu.\n\nThe checker verifies literal paths in `client_script(s)`, `server_script(s)`, `shared_script(s)`, `files` and `ui_page`. It skips globs and expressions that cannot be resolved without executing the manifest. For a local `ui_page`, it also checks that the page appears in `files`.\n\nThe scaffold is created under `resources/[local]/<name>/` and contains an `fxmanifest.lua`, `shared/config.lua`, `client/main.lua` and `server/main.lua`. It refuses to overwrite an existing resource. The project read and write permissions are used only for the panel's resource scan and scaffold operation.\n\n## FiveM language intelligence\n\nLua syntax colouring and the Lua language server come from the separate Lua support plugin. This plugin adds workflow tools and snippets; it does not yet configure FiveM native definitions or CfxLua parsing in LuaLS. That needs project-specific LuaLS settings support in AbsintheIDE.\n\n## Use\n\nOpen **FiveM Resources** from the panel list, scan the workspace, inspect a resource, or enter a name and create a starter resource. To check the resource containing the active Lua file, run **FiveM: check the current resource**.\n",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.fivem-0.1.1/seoloon.fivem-0.1.1.absplugin",
+          "sha256": "0e5e240520a3df00cfbe50aac9948d05cda28c7f02048d8dd545116617ac1c33",
+          "size": 133491,
+          "permissions": [
+            "fs:project:read",
+            "fs:project:write"
           ],
           "dependencies": {},
           "revoked": null
