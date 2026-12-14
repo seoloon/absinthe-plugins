@@ -680,6 +680,34 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.swift",
+      "name": "Swift",
+      "description": "Swift and SwiftUI language support with SourceKit-LSP, snippets, Swift package commands, and LLDB debugging. Needs a Swift toolchain with swift and sourcekit-lsp on PATH; Swift 6+ and lldb-dap on PATH are required for debugging; SwiftUI app builds also need Xcode on macOS.",
+      "publisher": "Seoloon",
+      "repository": "https://github.com/seoloon/absinthe-plugins",
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgdmlld0JveD0iMCAwIDMyIDMyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3dpZnQtZ3JhZGllbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjAuOCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmODg1MzUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmQyMjIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBmaWxsPSJ1cmwoI3N3aWZ0LWdyYWRpZW50KSIgZD0iTTE5LjQyMiA0LjAwN3M2LjIxNyAzLjU1NCA3Ljg0NCA5LjJjMS40NjYgNS4xLjI5MiA3LjUzNC4yOTIgNy41MzRhOC45MTUgOC45MTUgMCAwIDEgMS43NDIgMi44IDQuODI1IDQuODI1IDAgMCAxIC4yOSA0LjQ1M3MtLjEtMi4wOC0zLjItMi41MTFjLTIuODQxLS40LTMuODc0IDIuMzY2LTkuMyAyLjIzMkExOC40MzUgMTguNDM1IDAgMCAxIDIgMTkuMzU0YzIuNjUxIDEuNDQ2IDYuMTI0IDMuNjkxIDEwLjQ0OSAzLjM0NnM1LjIyOC0xLjY3NCA1LjIyOC0xLjY3NEE2Ni45IDY2LjkgMCAwIDEgNC44OTEgNy42NDNjMy40IDIuODQ1IDExLjgyMiA4LjUwNyAxMS42MjYgOC4zNjNBNzUuODI2IDc1LjgyNiAwIDAgMSA4LjA5MiA2LjI0czEyLjYzNiAxMC4zODkgMTMuNjUzIDEwLjMyM2MuNDE4LS44NjEgMi41NzktNS4zMTgtMi4zMjQtMTIuNTU3eiIvPgo8L3N2Zz4K"
+      },
+      "readme": "# Swift and SwiftUI for Absinthe\n\nOne plugin covers both Swift and SwiftUI. SwiftUI is Apple's UI framework, written in Swift, so SwiftUI source files use the same language support as every other `.swift` file.\n\n## Features\n\n- Swift syntax highlighting, `//` comments, four-space indentation, and a Swift file icon.\n- SourceKit-LSP completion, hover, go to definition, references, rename, diagnostics, quick fixes, inlay hints, and formatting.\n- Swift and SwiftUI snippets for views, state, forms, lists, navigation, previews, app entry points, protocols, enums, async code, and tests.\n- Swift Package Manager commands to build, build for release, test, run, resolve dependencies, and clean build output. Build, test, and run are also available from the Swift editor menu.\n- LLDB DAP debugging for Swift executables.\n\n## Requirements\n\nInstall a Swift toolchain and make `swift` and `sourcekit-lsp` available on `PATH`. For debugging, use Swift 6 or later and make `lldb-dap` available on `PATH`; on macOS, `xcrun -f lldb-dap` locates the adapter. SourceKit-LSP and LLDB DAP are included with the Swift toolchain. SwiftUI app builds need Xcode and its platform SDKs on macOS.\n\nOpen a Swift file inside a project containing `Package.swift` or a Git checkout for language-server features. Trust the project in Absinthe when prompted so the server, debugger, and package commands can run.\n\n## Package commands\n\nUse the command palette or the Swift editor menu for **Build package**, **Test package**, and **Run package**. The other package commands are available from the command palette. These commands use the current project root and target Swift Package Manager projects containing `Package.swift`.\n\n## Debugging\n\nBuild the executable first, then add a configuration to `.absinthe/launch.toml` in the project:\n\n```toml\n[[configuration]]\nname = \"Debug my Swift executable\"\ntype = \"swift\"\nrequest = \"launch\"\nprogram = \"${workspaceFolder}/.build/debug/my-executable\"\ncwd = \"${workspaceFolder}\"\n```\n\nReplace `my-executable` with the executable product name from your package. Absinthe asks you to approve the launch configuration before the first run and whenever it changes.\n",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "api": "^1.1",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.swift-1.1.0/seoloon.swift-1.1.0.absplugin",
+          "sha256": "7ba95ee08d3865153161045c721321f4516ad79a31b53a538d278c21c6d6192e",
+          "size": 4751,
+          "permissions": [
+            "process:sourcekit-lsp",
+            "process:swift",
+            "process:lldb-dap"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
