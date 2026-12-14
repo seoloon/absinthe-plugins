@@ -1,6 +1,6 @@
 id = "seoloon.lua"
 name = "Lua"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Lua: completion and diagnostics (lua-language-server), run the current file, snippets. Needs lua-language-server on the PATH."
 api = "^1.1"

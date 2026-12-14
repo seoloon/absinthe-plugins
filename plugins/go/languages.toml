@@ -2,9 +2,9 @@
 id = "go"
 extensions = ["go"]
 name = "Go"
+icon_file = "icons/go.svg"
 highlight = "go"
 comment = "//"
-icon = "brand-golang"
 tab_size = 4
 hard_tabs = true
 

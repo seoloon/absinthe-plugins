@@ -1,0 +1,15 @@
+[package]
+name = "fivem-resource-tools"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+absinthe-plugin-ui = { path = "../../../AbsintheIDE/crates/plugin-ui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wit-bindgen = "0.57"
+
+[workspace]

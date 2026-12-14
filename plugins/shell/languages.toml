@@ -2,9 +2,9 @@
 id = "shellscript"
 extensions = ["sh", "bash"]
 name = "Shell"
+icon_file = "icons/shellscript.svg"
 highlight = "bash"
 comment = "#"
-icon_file = "file.svg"
 tab_size = 2
 
 # bash-language-server does not parse zsh: no server for it.
@@ -12,9 +12,9 @@ tab_size = 2
 id = "zsh"
 extensions = ["zsh"]
 name = "Zsh"
+icon_file = "icons/zsh.svg"
 highlight = "bash"
 comment = "#"
-icon_file = "file.svg"
 tab_size = 2
 
 # Installed by npm, so a `.cmd` on Windows, which the IDE cannot start by name: started through `node` and a shell.

@@ -1,6 +1,6 @@
 id = "seoloon.shell"
 name = "Shell"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Shell (sh, bash): completion, diagnostics and formatting (bash-language-server, ShellCheck, shfmt), run and check the current script, snippets. zsh: snippets and colouring."
 api = "^1.1"

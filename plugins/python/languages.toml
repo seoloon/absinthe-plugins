@@ -2,9 +2,9 @@
 id = "python"
 extensions = ["py", "pyi", "pyw"]
 name = "Python"
+icon_file = "icons/python.svg"
 highlight = "python"
 comment = "#"
-icon = "brand-python"
 tab_size = 4
 
 # The first server answers most requests; ruff adds lint, quick fixes and formatting.

@@ -2,9 +2,9 @@
 id = "csharp"
 extensions = ["cs", "csx"]
 name = "C#"
+icon_file = "icons/csharp.svg"
 highlight = "csharp"
 comment = "//"
-icon_file = "file.svg"
 tab_size = 4
 
 # shortcut: one server at the project root (empty markers); csharp-ls finds the .sln or .csproj below it.

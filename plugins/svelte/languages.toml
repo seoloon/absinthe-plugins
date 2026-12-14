@@ -2,10 +2,9 @@
 id = "svelte"
 extensions = ["svelte"]
 name = "Svelte"
+icon_file = "icons/svelte.svg"
 highlight = "svelte"
 comment = "//"
-icon_file = "file.svg"
-
 # The server is the project's own dev dependency, run from the server's root.
 # shortcut: a project without it has no completion until the install command is run.
 [[server]]

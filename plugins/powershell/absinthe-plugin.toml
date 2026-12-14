@@ -1,6 +1,6 @@
 id = "seoloon.powershell"
 name = "PowerShell"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "PowerShell: completion, diagnostics and formatting (PowerShell Editor Services, PSScriptAnalyzer), run, analyze and test the current file, snippets. Needs PowerShell 7 (pwsh)."
 api = "^1.1"

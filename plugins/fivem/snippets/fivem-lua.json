@@ -1,0 +1,94 @@
+{
+  "FiveM client event": {
+    "prefix": "fmevent",
+    "body": [
+      "RegisterNetEvent('${1:resource}:client:${2:event}', function(${3:...})",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Register a client network event"
+  },
+  "FiveM server event": {
+    "prefix": "fmeventsv",
+    "body": [
+      "RegisterNetEvent('${1:resource}:server:${2:event}', function(${3:...})",
+      "\tlocal source = source",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Register a server network event"
+  },
+  "FiveM command": {
+    "prefix": "fmcommand",
+    "body": [
+      "RegisterCommand('${1:command}', function(source, args, rawCommand)",
+      "\t$0",
+      "end, ${2:false})"
+    ],
+    "description": "Register a server command"
+  },
+  "FiveM client thread": {
+    "prefix": "fmthread",
+    "body": [
+      "CreateThread(function()",
+      "\twhile true do",
+      "\t\tWait(${1:1000})",
+      "\t\t$0",
+      "\tend",
+      "end)"
+    ],
+    "description": "Create a client or server thread"
+  },
+  "FiveM callback": {
+    "prefix": "fmcallback",
+    "body": [
+      "lib.callback.register('${1:resource}:${2:callback}', function(source, ${3:...})",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Register an ox_lib callback"
+  },
+  "FiveM export": {
+    "prefix": "fmexport",
+    "body": [
+      "exports('${1:name}', function(${2:...})",
+      "\t$0",
+      "end)"
+    ],
+    "description": "Register a resource export"
+  },
+  "FiveM fxmanifest": {
+    "prefix": "fxmanifest",
+    "body": [
+      "fx_version 'cerulean'",
+      "game 'gta5'",
+      "",
+      "author '${1:author}'",
+      "description '${2:FiveM resource}'",
+      "version '1.0.0'",
+      "",
+      "shared_scripts {",
+      "\t'shared/config.lua',",
+      "}",
+      "",
+      "client_scripts {",
+      "\t'client/*.lua',",
+      "}",
+      "",
+      "server_scripts {",
+      "\t'server/*.lua',",
+      "}"
+    ],
+    "description": "Create a basic FiveM fxmanifest"
+  },
+  "FiveM NUI callback": {
+    "prefix": "fmnui",
+    "body": [
+      "RegisterNUICallback('${1:action}', function(data, cb)",
+      "\t$0",
+      "\tcb({ ok = true })",
+      "end)"
+    ],
+    "description": "Handle a callback from a resource NUI"
+  }
+}

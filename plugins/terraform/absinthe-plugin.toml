@@ -1,6 +1,6 @@
 id = "seoloon.terraform"
 name = "Terraform"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Terraform: completion and validation (terraform-ls), init, validate, plan and format commands, snippets. Needs terraform and terraform-ls on the PATH."
 api = "^1.1"

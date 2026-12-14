@@ -13,3 +13,4 @@ target/
 .vscode/
 *.swp
 Thumbs.db
+_temp/

@@ -2,9 +2,9 @@
 id = "java"
 extensions = ["java"]
 name = "Java"
+icon_file = "icons/java.svg"
 highlight = "java"
 comment = "//"
-icon_file = "file.svg"
 tab_size = 4
 
 # Started by full path through `node`, which also turns snippet completions off: AbsintheIDE inserts them unexpanded.

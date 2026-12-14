@@ -1,10 +1,10 @@
 [[language]]
 id = "swift"
 name = "Swift"
+icon_file = "icons/swift.svg"
 extensions = ["swift", "swiftinterface"]
 highlight = "swift"
 comment = "//"
-icon_file = "file.svg"
 tab_size = 4
 hard_tabs = false
 

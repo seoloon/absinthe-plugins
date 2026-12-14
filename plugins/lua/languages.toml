@@ -2,10 +2,9 @@
 id = "lua"
 extensions = ["lua"]
 name = "Lua"
+icon_file = "icons/lua.svg"
 highlight = "lua"
 comment = "--"
-icon_file = "file.svg"
-
 # shortcut: one server at the project root, so loose scripts work too.
 [[server]]
 id = "lua-language-server"

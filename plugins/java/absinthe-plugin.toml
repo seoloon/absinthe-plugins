@@ -1,6 +1,6 @@
 id = "seoloon.java"
 name = "Java"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Java: completion, diagnostics, navigation and formatting (Eclipse JDT LS), Maven and Gradle projects, run the current file, build and test, snippets. Needs Java 25."
 api = "^1.1"

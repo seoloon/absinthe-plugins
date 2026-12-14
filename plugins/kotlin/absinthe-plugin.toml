@@ -1,6 +1,6 @@
 id = "seoloon.kotlin"
 name = "Kotlin"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Kotlin: completion, diagnostics, navigation and formatting (the official JetBrains kotlin-lsp, in Alpha), run a .kt or .kts file, build and test, snippets."
 api = "^1.1"

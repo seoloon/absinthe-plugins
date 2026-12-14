@@ -1,6 +1,6 @@
 id = "seoloon.python"
 name = "Python"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Python: completion and type checking (basedpyright), lint and formatting (ruff), debugging (debugpy), run and test commands, snippets. Needs uv on the PATH."
 api = "^1.1"

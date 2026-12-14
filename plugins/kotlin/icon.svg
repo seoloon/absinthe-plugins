@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#1e293b"/>
-  <path d="M34 34h60L64 64l30 30H34z" fill="none" stroke="#a97bff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="128" height="128" rx="28" fill="#7f52ff"/>
+  <defs><clipPath id="kotlin-squircle"><rect width="128" height="128" rx="28"/></clipPath></defs>
+  <g clip-path="url(#kotlin-squircle)">
+    <path d="M0 0h64L0 64z" fill="#f88909"/>
+    <path d="M0 64h64L0 128z" fill="#2f80ed"/>
+    <path d="M0 128 64 64l64 64z" fill="#a97bff"/>
+    <path d="M64 64 128 0v128z" fill="#9b6bff"/>
+  </g>
 </svg>

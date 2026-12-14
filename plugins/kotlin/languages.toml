@@ -2,9 +2,9 @@
 id = "kotlin"
 extensions = ["kt","kts"]
 name = "Kotlin"
+icon_file = "icons/kotlin.svg"
 highlight = "kotlin"
 comment = "//"
-icon_file = "file.svg"
 tab_size = 4
 
 # Started by full path through `node`, which also turns snippet completions off: AbsintheIDE inserts them unexpanded.

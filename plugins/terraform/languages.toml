@@ -2,18 +2,16 @@
 id = "terraform"
 extensions = ["tf"]
 name = "Terraform"
+icon_file = "icons/terraform.svg"
 highlight = "terraform"
 comment = "#"
-icon_file = "file.svg"
-
 [[language]]
 id = "terraform-vars"
 extensions = ["tfvars"]
 name = "Terraform variables"
+icon_file = "icons/terraform-vars.svg"
 highlight = "terraform"
 comment = "#"
-icon_file = "file.svg"
-
 # shortcut: one server at the project root; it indexes the modules below it.
 [[server]]
 id = "terraform-ls"

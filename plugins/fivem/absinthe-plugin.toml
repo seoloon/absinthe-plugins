@@ -1,0 +1,21 @@
+id = "seoloon.fivem"
+name = "FiveM Resource Tools"
+version = "0.1.1"
+publisher = "Seoloon"
+description = "FiveM resource snippets, a manifest checker and a framework-agnostic resource scaffold."
+api = "^1.1"
+icon = "icon.svg"
+wasm = "plugin.wasm"
+
+[permissions]
+fs = ["project:read", "project:write"]
+
+[contributes]
+commands = [
+  { id = "seoloon.fivem.check-resource", title = "FiveM: check the current resource", wasm = true },
+]
+menus = [
+  { where = "editor", command = "seoloon.fivem.check-resource", when = "language:lua" },
+]
+snippets = [{ language = "lua", path = "snippets/fivem-lua.json" }]
+panels = [{ id = "resources", title = "FiveM Resources" }]

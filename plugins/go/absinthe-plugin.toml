@@ -1,6 +1,6 @@
 id = "seoloon.go"
 name = "Go"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Go: completion, diagnostics, lint (staticcheck) and formatting (gopls), debugging (Delve), run and test commands, snippets. Needs Go on the PATH, then gopls and dlv (install commands included)."
 api = "^1.1"

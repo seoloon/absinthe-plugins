@@ -1,6 +1,6 @@
 id = "seoloon.swift"
 name = "Swift"
-version = "1.1.0"
+version = "1.1.1"
 publisher = "Seoloon"
 description = "Swift and SwiftUI language support with SourceKit-LSP, snippets, Swift package commands, and LLDB debugging. Needs a Swift toolchain with swift and sourcekit-lsp on PATH; Swift 6+ and lldb-dap on PATH are required for debugging; SwiftUI app builds also need Xcode on macOS."
 api = "^1.1"

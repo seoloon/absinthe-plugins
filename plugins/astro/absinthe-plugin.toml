@@ -1,6 +1,6 @@
 id = "seoloon.astro"
 name = "Astro"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Astro: completion, type errors and navigation, snippets, npm commands. Needs Node on the PATH and the language server in the project."
 api = "^1.1"

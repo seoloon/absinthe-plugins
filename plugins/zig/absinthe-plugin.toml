@@ -1,6 +1,6 @@
 id = "seoloon.zig"
 name = "Zig"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Zig: completion and diagnostics (zls), build, run and test commands, snippets. Needs zig and zls on the PATH."
 api = "^1.1"

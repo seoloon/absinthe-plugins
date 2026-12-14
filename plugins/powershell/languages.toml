@@ -2,9 +2,9 @@
 id = "powershell"
 extensions = ["ps1", "psm1", "psd1"]
 name = "PowerShell"
+icon_file = "icons/powershell.svg"
 highlight = "powershell"
 comment = "#"
-icon_file = "file.svg"
 tab_size = 4
 
 # PowerShell Editor Services, unzipped in ~/.absinthe/powershell-editor-services (or PSES_BUNDLE_PATH).
