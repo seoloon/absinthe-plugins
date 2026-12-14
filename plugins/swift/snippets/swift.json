@@ -1,0 +1,232 @@
+{
+  "SwiftUI view": {
+    "prefix": "structview",
+    "body": [
+      "struct ${1:ContentView}: View {",
+      "    var body: some View {",
+      "        ${0:Text(\"Hello, world!\")}",
+      "    }",
+      "}"
+    ],
+    "description": "SwiftUI view"
+  },
+  "SwiftUI stateful view": {
+    "prefix": "stateview",
+    "body": [
+      "struct ${1:ContentView}: View {",
+      "    @State private var ${2:count} = ${3:0}",
+      "",
+      "    var body: some View {",
+      "        VStack(spacing: 12) {",
+      "            Text(\"${4:Count}: \\(${2:count})\")",
+      "            Button(\"${5:Increment}\") {",
+      "                ${2:count} += 1",
+      "            }",
+      "        }",
+      "        .padding()",
+      "    }",
+      "}"
+    ],
+    "description": "SwiftUI view with state and a button"
+  },
+  "SwiftUI form": {
+    "prefix": "swiftform",
+    "body": [
+      "Form {",
+      "    Section(\"${1:Details}\") {",
+      "        TextField(\"${2:Name}\", text: $${3:name})",
+      "        Toggle(\"${4:Enabled}\", isOn: $${5:isEnabled})",
+      "    }",
+      "}",
+      ".navigationTitle(\"${6:Settings}\")"
+    ],
+    "description": "SwiftUI form with a section"
+  },
+  "SwiftUI navigation stack": {
+    "prefix": "navstack",
+    "body": [
+      "NavigationStack {",
+      "    List(${1:items}, id: \\.self) { item in",
+      "        NavigationLink(value: item) {",
+      "            Text(String(describing: item))",
+      "        }",
+      "    }",
+      "    .navigationDestination(for: ${2:Item}.self) { item in",
+      "        ${0:DetailView(item: item)}",
+      "    }",
+      "    .navigationTitle(\"${3:Items}\")",
+      "}"
+    ],
+    "description": "SwiftUI navigation stack and destinations"
+  },
+  "SwiftUI list": {
+    "prefix": "swiftlist",
+    "body": [
+      "List {",
+      "    ForEach(${1:items}) { item in",
+      "        ${0:Text(item.title)}",
+      "    }",
+      "    .onDelete(perform: ${2:deleteItems})",
+      "}",
+      ".toolbar {",
+      "    EditButton()",
+      "}"
+    ],
+    "description": "SwiftUI list with editable rows"
+  },
+  "SwiftUI preview": {
+    "prefix": "preview",
+    "body": [
+      "#Preview {",
+      "    ${1:ContentView}()",
+      "}"
+    ],
+    "description": "SwiftUI preview"
+  },
+  "SwiftUI app entry point": {
+    "prefix": "swiftapp",
+    "body": [
+      "@main",
+      "struct ${1:MyApp}: App {",
+      "    var body: some Scene {",
+      "        WindowGroup {",
+      "            ${0:ContentView}()",
+      "        }",
+      "    }",
+      "}"
+    ],
+    "description": "SwiftUI app entry point"
+  },
+  "Swift function": {
+    "prefix": "func",
+    "body": [
+      "func ${1:name}(${2:parameters})${3: -> ReturnType} {",
+      "    ${0}",
+      "}"
+    ],
+    "description": "Swift function"
+  },
+  "Swift async function": {
+    "prefix": "asyncfunc",
+    "body": [
+      "func ${1:loadData}() async throws -> ${2:Value} {",
+      "    ${0:try await service.load()}",
+      "}"
+    ],
+    "description": "Swift async throwing function"
+  },
+  "Swift struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name}: ${2:Equatable} {",
+      "    ${0:let value: String}",
+      "}"
+    ],
+    "description": "Swift struct"
+  },
+  "Swift enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:State} {",
+      "    case ${2:idle}",
+      "    case ${3:loading}",
+      "    case ${0:loaded}",
+      "}"
+    ],
+    "description": "Swift enum"
+  },
+  "Swift protocol": {
+    "prefix": "protocol",
+    "body": [
+      "protocol ${1:Repository} {",
+      "    func ${2:load}() async throws -> ${3:Value}",
+      "}"
+    ],
+    "description": "Swift protocol"
+  },
+  "Swift guard statement": {
+    "prefix": "guard",
+    "body": [
+      "guard ${1:condition} else {",
+      "    ${0:return}",
+      "}"
+    ],
+    "description": "Swift guard statement"
+  },
+  "Swift do-catch": {
+    "prefix": "docatch",
+    "body": [
+      "do {",
+      "    ${1:try await work()}",
+      "} catch {",
+      "    ${0:print(error)}",
+      "}"
+    ],
+    "description": "Swift do-catch error handling"
+  },
+  "Swift concurrency task": {
+    "prefix": "task",
+    "body": [
+      "Task {",
+      "    ${0:try await work()}",
+      "}"
+    ],
+    "description": "Swift concurrency task"
+  },
+  "Swift Testing test": {
+    "prefix": "swifttest",
+    "body": [
+      "import Testing",
+      "",
+      "@Test func ${1:testName}() async throws {",
+      "    #expect(${0:actual == expected})",
+      "}"
+    ],
+    "description": "Swift Testing test"
+  },
+  "XCTest test case": {
+    "prefix": "xctest",
+    "body": [
+      "import XCTest",
+      "",
+      "final class ${1:Feature}Tests: XCTestCase {",
+      "    func test_${2:behavior}() throws {",
+      "        ${0:XCTAssertTrue(true)}",
+      "    }",
+      "}"
+    ],
+    "description": "XCTest test case"
+  },
+  "Swift Observation model": {
+    "prefix": "observable",
+    "body": [
+      "import Observation",
+      "",
+      "@Observable",
+      "final class ${1:UserSettings} {",
+      "    var ${2:displayName} = ${3:\"Guest\"}",
+      "    ${0}",
+      "}"
+    ],
+    "description": "Swift Observation model for SwiftUI"
+  },
+  "Swift Package manifest": {
+    "prefix": "swiftpackage",
+    "body": [
+      "// swift-tools-version: ${1:6.0}",
+      "import PackageDescription",
+      "",
+      "let package = Package(",
+      "    name: \"${2:MyPackage}\",",
+      "    products: [",
+      "        .library(name: \"${3:MyLibrary}\", targets: [\"${3:MyLibrary}\"])",
+      "    ],",
+      "    targets: [",
+      "        .target(name: \"${3:MyLibrary}\"),",
+      "        .testTarget(name: \"${4:MyLibrary}Tests\", dependencies: [\"${3:MyLibrary}\"])",
+      "    ]",
+      ")"
+    ],
+    "description": "Swift Package Manager manifest for a library and test target"
+  }
+}

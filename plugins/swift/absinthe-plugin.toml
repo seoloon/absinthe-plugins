@@ -1,0 +1,28 @@
+id = "seoloon.swift"
+name = "Swift"
+version = "1.1.0"
+publisher = "Seoloon"
+description = "Swift and SwiftUI language support with SourceKit-LSP, snippets, Swift package commands, and LLDB debugging. Needs a Swift toolchain with swift and sourcekit-lsp on PATH; Swift 6+ and lldb-dap on PATH are required for debugging; SwiftUI app builds also need Xcode on macOS."
+api = "^1.1"
+icon = "icon.svg"
+repository = "https://github.com/seoloon/absinthe-plugins"
+
+[permissions]
+process = ["sourcekit-lsp", "swift", "lldb-dap"]
+
+[contributes]
+languages = "languages.toml"
+snippets = [{ language = "swift", path = "snippets/swift.json" }]
+commands = [
+  { id = "seoloon.swift.build", title = "Swift: Build package", terminal = ["swift", "build", "--package-path", "${projectRoot}"] },
+  { id = "seoloon.swift.build-release", title = "Swift: Build package (release)", terminal = ["swift", "build", "--configuration", "release", "--package-path", "${projectRoot}"] },
+  { id = "seoloon.swift.test", title = "Swift: Test package", terminal = ["swift", "test", "--package-path", "${projectRoot}"] },
+  { id = "seoloon.swift.run", title = "Swift: Run package", terminal = ["swift", "run", "--package-path", "${projectRoot}"] },
+  { id = "seoloon.swift.resolve", title = "Swift: Resolve package dependencies", terminal = ["swift", "package", "--package-path", "${projectRoot}", "resolve"] },
+  { id = "seoloon.swift.clean", title = "Swift: Clean package build", terminal = ["swift", "package", "--package-path", "${projectRoot}", "clean"] },
+]
+menus = [
+  { where = "editor", command = "seoloon.swift.build", when = "language:swift" },
+  { where = "editor", command = "seoloon.swift.test", when = "language:swift" },
+  { where = "editor", command = "seoloon.swift.run", when = "language:swift" },
+]

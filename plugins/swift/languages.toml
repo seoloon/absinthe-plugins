@@ -1,0 +1,20 @@
+[[language]]
+id = "swift"
+name = "Swift"
+extensions = ["swift", "swiftinterface"]
+highlight = "swift"
+comment = "//"
+icon_file = "file.svg"
+tab_size = 4
+hard_tabs = false
+
+[[server]]
+id = "sourcekit-lsp"
+command = "sourcekit-lsp"
+languages = ["swift"]
+root_markers = ["Package.swift", ".git"]
+
+[[debugger]]
+type = "swift"
+command = "lldb-dap"
+extensions = ["swift"]
