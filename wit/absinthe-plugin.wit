@@ -1,4 +1,4 @@
-package absinthe:plugin@1.0.0;
+package absinthe:plugin@1.2.0;
 
 /// Everything a plugin can reach. Each function checks the permission the user granted.
 interface host {
@@ -46,6 +46,71 @@ interface host {
   /// `secrets`: the plugin's own entries of the system keychain.
   secret-get: func(name: string) -> result<option<string>, error>;
   secret-set: func(name: string, value: option<string>) -> result<_, error>;
+
+  /// 1.2. `process:<program>`, a program the user picked (`pick-program`), or `full`; a trusted project only. Runs in
+  /// the background until it ends, `kill`, or the project closes; its output reaches `on-process-output`. `cwd` is
+  /// relative to the project (`none`: its root); `env`, added to the IDE's, needs `full`.
+  spawn: func(program: string, args: list<string>, cwd: option<string>, env: list<tuple<string, string>>) -> result<u32, error>;
+  /// 1.2. Empty `data` closes the program's input.
+  write-stdin: func(id: u32, data: list<u8>) -> result<_, error>;
+  /// 1.2. Ends the program; `on-process-exit` follows.
+  kill: func(id: u32) -> result<_, error>;
+  /// 1.2. Always allowed: the user chooses a program file, which the plugin may then `spawn`. `none` if they cancel.
+  pick-program: func(title: string) -> option<string>;
+  /// 1.2. `tools`: where the declared tool is (`none` until installed). `run`, `spawn` and the terminal calls also take
+  /// the id of a declared tool as their `program`.
+  tool-path: func(id: string) -> option<string>;
+  /// 1.2. `tools`, in a trusted project: installs the declared tool, asking the user before any download. Once they
+  /// refused, only a call made during their own action (a command) asks again.
+  install-tool: func(id: string) -> result<_, error>;
+  /// 1.2. Always allowed: `on-timer(id)` after `ms` (at least 10), again every `ms` if `repeat`. The same id replaces.
+  set-timer: func(id: u32, ms: u32, repeat: bool);
+  clear-timer: func(id: u32);
+
+  enum protocol { tcp, udp }
+  /// A connection that lasts: what arrives goes to `on-socket-data`. `localhost`/`127.0.0.1`/`::1` with
+  /// `network:localhost`, another host with `network:<host>`, anything with `full`.
+  connect: func(protocol: protocol, host: string, port: u16) -> result<u32, error>;
+  /// TCP: more of the stream; UDP: one datagram. 1 MiB at most.
+  send: func(id: u32, data: list<u8>) -> result<_, error>;
+  close: func(id: u32) -> result<_, error>;
+
+  /// 1.2. `editor`: shows a file of the project at a position (from 0).
+  open-file: func(path: string, line: u32, character: u32) -> result<_, error>;
+  /// 1.2. Always allowed: a question with one or two buttons (none: « OK »), always closable: `none`.
+  ask: func(message: string, buttons: list<string>) -> result<option<u32>, error>;
+  /// 1.2. Always allowed: a line of text, trimmed; `none` if cancelled or empty.
+  prompt: func(title: string, placeholder: string, value: string) -> option<string>;
+  /// 1.2. Always allowed: one of the plugin's own `[[setting]]`s as text (`true`, `8080`…), its default until changed.
+  setting-get: func(id: string) -> option<string>;
+
+  enum severity { error, warning, information, hint }
+  record diagnostic { start-line: u32, start-character: u32, end-line: u32, end-character: u32, severity: severity, message: string, code: option<string> }
+  /// 1.2. `diagnostics`: the problems of a file of the project, instead of those said before (none: cleared). 1000 at
+  /// most. They go when the plugin stops.
+  publish-diagnostics: func(path: string, diagnostics: list<diagnostic>) -> result<_, error>;
+  /// 1.2. `diagnostics`: those of every file.
+  clear-diagnostics: func() -> result<_, error>;
+  /// 1.2. `status-bar`: a text (64 characters) in the project's windows; the same id replaces, 8 at most. `command`, one
+  /// of the plugin's own (`<plugin>.<name>`), runs on a click.
+  set-status: func(id: string, text: string, tooltip: option<string>, command: option<string>) -> result<_, error>;
+  clear-status: func(id: string) -> result<_, error>;
+
+  /// 1.2. `git`, in a trusted project: the git Absinthe uses, at the project's root. It asks nothing (no prompt, no editor).
+  git: func(args: list<string>, timeout-ms: u32) -> result<output, error>;
+  /// 1.8. `clipboard`: puts a text on the clipboard. 1 MiB at most.
+  clipboard-write: func(text: string) -> result<_, error>;
+  /// 1.8. `editor`: shows a file or a folder of the project in the Explorer, or with `system` in the system's file manager.
+  reveal: func(path: string, system: bool) -> result<_, error>;
+  /// 1.8. `fs:project:read`: where the project is on this computer.
+  project-root: func() -> result<string, error>;
+  /// 1.8. Always allowed: a count on the tool bar icon of one of the plugin's own panels; 0 removes it.
+  set-badge: func(panel: string, count: u32);
+
+  /// 1.2. `open-terminal` that answers once the command is typed, with an id for `terminal-send`. 16 open at most.
+  terminal-open: func(program: string, args: list<string>) -> result<u32, error>;
+  /// 1.2. `terminal`: types in a terminal this plugin opened with `terminal-open`. `\n` is the Enter key. 64 KiB at most.
+  terminal-send: func(id: u32, text: string) -> result<_, error>;
 }
 
 world plugin {
@@ -58,4 +123,17 @@ world plugin {
   export on-event: func(kind: string, path: string);
   /// A message from one of the plugin's panels; the answer goes back to it.
   export on-panel-message: func(panel: string, message: string) -> option<string>;
+}
+
+/// 1.2: a plugin that runs programs in the background, keeps connections or sets timers. What arrives while it is busy is merged.
+world plugin-v2 {
+  include plugin;
+
+  export on-process-output: func(id: u32, stderr: bool, data: list<u8>);
+  export on-process-exit: func(id: u32, code: option<s32>);
+  export on-timer: func(id: u32);
+  /// TCP: pieces that arrived while the plugin was busy are joined; UDP: one call per datagram.
+  export on-socket-data: func(id: u32, data: list<u8>);
+  /// The other end closed it, it failed, or the plugin closed it.
+  export on-socket-closed: func(id: u32);
 }

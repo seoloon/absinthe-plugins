@@ -1,0 +1,18 @@
+id = "seoloon.next-routes"
+name = "Next.js routes"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "The pages of the project's Next.js apps (App Router and Pages Router), by URL, beside the explorer."
+api = "^1.8"
+icon = "icon.svg"
+wasm = "plugin.wasm"
+activation = ["files-changed"]
+
+[permissions]
+fs = ["project:read"]
+editor = true
+clipboard = true
+
+[contributes]
+panels = [{ id = "routes", title = "Routes", icon = "route", toolbar = true }]
+commands = [{ id = "seoloon.next-routes.toggle", title = "Next.js routes", panel = "routes" }]
