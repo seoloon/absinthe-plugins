@@ -15,7 +15,7 @@ clipboard = true
 process = ["dotnet", "csharp-ls", "netcoredbg"]
 
 [contributes]
-panels = [{ id = "project", title = "C#", icon = "brand-c-sharp", toolbar = true }]
+panels = [{ id = "project", title = "C#", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "csharp", path = "snippets/csharp.json" }]
 commands = [

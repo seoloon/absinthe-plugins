@@ -16,7 +16,7 @@ clipboard = true
 process = ["uv"]
 
 [contributes]
-panels = [{ id = "project", title = "Python", icon = "brand-python", toolbar = true }]
+panels = [{ id = "project", title = "Python", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "python", path = "snippets/python.json" }]
 commands = [

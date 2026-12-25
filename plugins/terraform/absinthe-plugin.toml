@@ -16,7 +16,7 @@ tools = true
 process = ["terraform"]
 
 [contributes]
-panels = [{ id = "project", title = "Terraform", icon = "brand-terraform", toolbar = true }]
+panels = [{ id = "project", title = "Terraform", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "terraform", path = "snippets/terraform.json" }]
 commands = [

@@ -15,7 +15,7 @@ clipboard = true
 process = ["node", "npm"]
 
 [contributes]
-panels = [{ id = "project", title = "Astro", icon = "brand-astro", toolbar = true }]
+panels = [{ id = "project", title = "Astro", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "astro", path = "snippets/astro.json" }]
 commands = [

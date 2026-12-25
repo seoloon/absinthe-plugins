@@ -15,7 +15,7 @@ clipboard = true
 process = ["go", "gopls", "dlv"]
 
 [contributes]
-panels = [{ id = "project", title = "Go", icon = "brand-golang", toolbar = true }]
+panels = [{ id = "project", title = "Go", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "go", path = "snippets/go.json" }]
 commands = [

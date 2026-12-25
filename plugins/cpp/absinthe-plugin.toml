@@ -16,7 +16,7 @@ clipboard = true
 process = ["clang-format", "cmake", "ctest"]
 
 [contributes]
-panels = [{ id = "project", title = "C/C++", icon = "brand-cpp", toolbar = true }]
+panels = [{ id = "project", title = "C/C++", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [
   { language = "cpp", path = "snippets/cpp.json" },

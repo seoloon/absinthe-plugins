@@ -15,7 +15,7 @@ clipboard = true
 process = ["node", "npm"]
 
 [contributes]
-panels = [{ id = "project", title = "Svelte", icon = "brand-svelte", toolbar = true }]
+panels = [{ id = "project", title = "Svelte", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "svelte", path = "snippets/svelte.json" }]
 commands = [

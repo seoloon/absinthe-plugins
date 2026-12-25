@@ -18,7 +18,7 @@ secrets = true
 network = ["localhost", "runtime.fivem.net"]
 
 [contributes]
-panels = [{ id = "resources", title = "FiveM", icon = "car", toolbar = true }]
+panels = [{ id = "resources", title = "FiveM", icon = "panel.svg", toolbar = true }]
 commands = [
   { id = "seoloon.fivem.open", title = "FiveM: resources and server", panel = "resources" },
   { id = "seoloon.fivem.natives", title = "FiveM: install or update native completion", wasm = true },

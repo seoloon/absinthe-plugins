@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="22 8 34 40"><path d="M38 13a12 12 0 1 0 0 22" fill="none" stroke="#659ad2" stroke-width="6" stroke-linecap="round" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="tile"><rect width="128" height="128" rx="28"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#659AD2"/>
+    <polygon fill="#004482" points="66.76,64 128,99.36 128,128 0,128 0,102.54"/><polygon fill="#00599C" points="66.76,64 128,28.64 128,99.36"/>
+    <g transform="translate(-3.62 -15.2) scale(0.46)"><path fill="#fff" d="M153,274.175c-56.243,0-102-45.757-102-102s45.757-102,102-102c36.292,0,70.139,19.53,88.331,50.968 l-44.143,25.544c-9.105-15.736-26.038-25.512-44.188-25.512c-28.122,0-51,22.878-51,51c0,28.121,22.878,51,51,51 c18.152,0,35.085-9.776,44.191-25.515l44.143,25.543C223.142,254.644,189.294,274.175,153,274.175z"/></g>
+  </g>
+</svg>

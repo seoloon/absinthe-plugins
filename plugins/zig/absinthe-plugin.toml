@@ -15,7 +15,7 @@ clipboard = true
 process = ["zig", "zls"]
 
 [contributes]
-panels = [{ id = "project", title = "Zig", icon = "letter-z", toolbar = true }]
+panels = [{ id = "project", title = "Zig", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "zig", path = "snippets/zig.json" }]
 commands = [

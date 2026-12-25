@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#111722"/>
-  <svg x="17" y="15" width="94" height="98" viewBox="0 0 60 60.15" preserveAspectRatio="xMidYMid meet"><g xmlns="http://www.w3.org/2000/svg" fill="#5c4ee5"><path fill="#4040B2" d="M36.4 20.2v18.93l16.4-9.46V10.72L36.4 20.2z" /><path fill="#5C4EE5" d="M18.2 10.72l16.4 9.48v18.93l-16.4-9.47V10.72z" /><path fill="#5C4EE5" d="M0 .15v18.94l16.4 9.47V9.62L0 .15zm18.2 50.53l16.4 9.47V41.21l-16.4-9.47v18.94z" /></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="tile"><rect width="128" height="128" rx="28"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#5C4EE5"/>
+    <svg x="26.38" y="21" width="75.24" height="86" viewBox="0 0 52.8 60.35"><path fill="#fff" fill-opacity="0.7" d="M36.4 20.2v18.93l16.4-9.46V10.72L36.4 20.2z"/><path fill="#fff" d="M18.2 10.72l16.4 9.48v18.93l-16.4-9.47V10.72z"/><path fill="#fff" d="M0 .15v18.94l16.4 9.47V9.62L0 .15zm18.2 50.53l16.4 9.47V41.21l-16.4-9.47v18.94z"/></svg>
+  </g>
 </svg>

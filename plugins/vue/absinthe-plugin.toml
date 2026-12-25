@@ -15,7 +15,7 @@ clipboard = true
 process = ["node", "npm"]
 
 [contributes]
-panels = [{ id = "project", title = "Vue", icon = "brand-vue", toolbar = true }]
+panels = [{ id = "project", title = "Vue", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "vue", path = "snippets/vue.json" }]
 commands = [

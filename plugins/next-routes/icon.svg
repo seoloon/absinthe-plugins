@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#111111"/>
-  <path d="M40 92 H76 a14 14 0 0 0 0 -28 H52 a14 14 0 0 1 0 -28 H88" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-  <circle cx="34" cy="92" r="11" fill="#b4e36b"/>
-  <circle cx="94" cy="36" r="11" fill="#b4e36b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="tile"><rect width="128" height="128" rx="28"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#0B0B0D"/>
+    <path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M34 64h30M64 36v56M64 36h30M64 92h30"/><circle cx="30" cy="64" r="11" fill="#fff"/><circle cx="98" cy="36" r="11" fill="#3B9EFF"/><circle cx="98" cy="92" r="11" fill="#3B9EFF"/><rect x="1.5" y="1.5" width="125" height="125" rx="26.5" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="3"/>
+  </g>
 </svg>

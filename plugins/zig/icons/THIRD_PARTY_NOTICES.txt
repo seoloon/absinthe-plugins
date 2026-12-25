@@ -1,0 +1,2 @@
+The icons of this plugin draw the Zig (Zig Software Foundation) logo, a trademark of its owner, used only to say which language or
+platform the plugin supports. This plugin is not affiliated with or endorsed by it.

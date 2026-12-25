@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#111722"/>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M22 30 64 101 106 30" stroke="#42b883" stroke-width="12"/>
-  <path d="m45 30 19 32 19-32" stroke="#e2e8f0" stroke-width="12"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs><clipPath id="tile"><rect width="128" height="128" rx="28"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="128" height="128" fill="#FFFFFF"/>
+    <svg x="18" y="27.16" width="92" height="79.67" viewBox="0 0 261.76 226.69"><polygon fill="#41B883" points="0,0 52.35,0 130.88,135.98 209.41,0 261.76,0 130.88,226.69"/><polygon fill="#34495E" points="52.35,0 100.65,0 130.88,52.35 161.1,0 209.41,0 130.88,135.98"/></svg>
+  </g>
 </svg>

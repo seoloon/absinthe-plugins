@@ -16,7 +16,7 @@ clipboard = true
 process = ["sourcekit-lsp", "swift", "lldb-dap"]
 
 [contributes]
-panels = [{ id = "project", title = "Swift", icon = "brand-swift", toolbar = true }]
+panels = [{ id = "project", title = "Swift", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "swift", path = "snippets/swift.json" }]
 commands = [

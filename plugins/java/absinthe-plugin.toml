@@ -15,7 +15,7 @@ clipboard = true
 process = ["node"]
 
 [contributes]
-panels = [{ id = "project", title = "Java", icon = "coffee", toolbar = true }]
+panels = [{ id = "project", title = "Java", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "java", path = "snippets/java.json" }]
 commands = [

@@ -15,7 +15,7 @@ clipboard = true
 process = ["node"]
 
 [contributes]
-panels = [{ id = "project", title = "Kotlin", icon = "brand-kotlin", toolbar = true }]
+panels = [{ id = "project", title = "Kotlin", icon = "panel.svg", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "kotlin", path = "snippets/kotlin.json" }]
 commands = [
