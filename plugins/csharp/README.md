@@ -42,3 +42,8 @@ cwd = "${workspaceFolder}"
 - **Run the project** needs a single `.csproj` in the root folder. Build and test also take a solution.
 - Errors of a file opened while the project is still loading show at the first edit.
 - Debugging does not build: build again after a change.
+
+## Project panel
+
+A C# button on the tool bar opens a panel with the project's commands and its files (.sln, .slnx, .csproj).
+Needs Absinthe's plugin API 1.8.

@@ -19,3 +19,8 @@ The project must be trusted. Restart Absinthe after installing.
 ## Limits
 
 - No debugging configuration: build, then debug the binary with the IDE's `lldb`.
+
+## Project panel
+
+A Zig button on the tool bar opens a panel with the project's commands and its files (build.zig, build.zig.zon).
+Needs Absinthe's plugin API 1.8.

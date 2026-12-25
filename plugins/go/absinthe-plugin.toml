@@ -1,15 +1,21 @@
 id = "seoloon.go"
 name = "Go"
-version = "1.0.1"
+version = "1.1.0"
 publisher = "Seoloon"
 description = "Go: completion, diagnostics, lint (staticcheck) and formatting (gopls), debugging (Delve), run and test commands, snippets. Needs Go on the PATH, then gopls and dlv (install commands included)."
-api = "^1.1"
+api = "^1.8"
+wasm = "plugin.wasm"
+activation = ["files-changed"]
 icon = "icon.svg"
 
 [permissions]
+fs = ["project:read"]
+editor = true
+clipboard = true
 process = ["go", "gopls", "dlv"]
 
 [contributes]
+panels = [{ id = "project", title = "Go", icon = "brand-golang", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "go", path = "snippets/go.json" }]
 commands = [

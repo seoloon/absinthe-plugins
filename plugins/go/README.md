@@ -45,3 +45,8 @@ outputMode = "remote"
 - **Run the current file** works for a single-file program; a package of several files is run with **Run the project**,
   which needs `main` at the project root.
 - `go.mod` and `go.work` are not highlighted or completed.
+
+## Project panel
+
+A Go button on the tool bar opens a panel with the project's commands and its files (go.mod, go.work).
+Needs Absinthe's plugin API 1.8.

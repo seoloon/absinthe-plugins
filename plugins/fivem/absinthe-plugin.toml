@@ -1,21 +1,43 @@
 id = "seoloon.fivem"
 name = "FiveM Resource Tools"
-version = "0.1.1"
+version = "1.0.0"
 publisher = "Seoloon"
-description = "FiveM resource snippets, a manifest checker and a framework-agnostic resource scaffold."
-api = "^1.1"
+description = "FiveM in the IDE: resources checked as you type, the server and its console, restart a resource in one click, snippets."
+api = "^1.8"
+activation = ["project-opened", "files-changed"]
 icon = "icon.svg"
 wasm = "plugin.wasm"
 
 [permissions]
 fs = ["project:read", "project:write"]
+editor = true
+diagnostics = true
+status-bar = true
+clipboard = true
+secrets = true
+network = ["localhost"]
 
 [contributes]
+panels = [{ id = "resources", title = "FiveM", icon = "car", toolbar = true }]
 commands = [
+  { id = "seoloon.fivem.open", title = "FiveM: resources and server", panel = "resources" },
   { id = "seoloon.fivem.check-resource", title = "FiveM: check the current resource", wasm = true },
 ]
 menus = [
   { where = "editor", command = "seoloon.fivem.check-resource", when = "language:lua" },
 ]
 snippets = [{ language = "lua", path = "snippets/fivem-lua.json" }]
-panels = [{ id = "resources", title = "FiveM Resources" }]
+
+[[setting]]
+id = "server-cfg"
+type = "string"
+default = ""
+title = "Path of server.cfg in the project (empty: found by itself)"
+title_fr = "Chemin de server.cfg dans le projet (vide : trouvé automatiquement)"
+
+[[setting]]
+id = "rcon-port"
+type = "number"
+default = 30120
+title = "Server port, for the remote console (RCON)"
+title_fr = "Port du serveur, pour la console à distance (RCON)"

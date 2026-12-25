@@ -34,3 +34,8 @@ cwd = "${workspaceFolder}"
 ```
 
 Replace `my-executable` with the executable product name from your package. Absinthe asks you to approve the launch configuration before the first run and whenever it changes.
+
+## Project panel
+
+A Swift button on the tool bar opens a panel with the project's commands and its files (Package.swift).
+Needs Absinthe's plugin API 1.8.

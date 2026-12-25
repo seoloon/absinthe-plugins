@@ -38,3 +38,8 @@ typed there, so run such a program with `F8`.
 ## Limits
 
 One language server per project: in a monorepo with a `.venv` per sub-folder, open the sub-folder as the project.
+
+## Project panel
+
+A Python button on the tool bar opens a panel with the project's commands and its files (pyproject.toml, requirements.txt, uv.lock).
+Needs Absinthe's plugin API 1.8.

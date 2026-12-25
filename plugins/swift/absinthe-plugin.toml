@@ -1,16 +1,22 @@
 id = "seoloon.swift"
 name = "Swift"
-version = "1.1.1"
+version = "1.2.0"
 publisher = "Seoloon"
 description = "Swift and SwiftUI language support with SourceKit-LSP, snippets, Swift package commands, and LLDB debugging. Needs a Swift toolchain with swift and sourcekit-lsp on PATH; Swift 6+ and lldb-dap on PATH are required for debugging; SwiftUI app builds also need Xcode on macOS."
-api = "^1.1"
+api = "^1.8"
+wasm = "plugin.wasm"
+activation = ["files-changed"]
 icon = "icon.svg"
 repository = "https://github.com/seoloon/absinthe-plugins"
 
 [permissions]
+fs = ["project:read"]
+editor = true
+clipboard = true
 process = ["sourcekit-lsp", "swift", "lldb-dap"]
 
 [contributes]
+panels = [{ id = "project", title = "Swift", icon = "brand-swift", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "swift", path = "snippets/swift.json" }]
 commands = [

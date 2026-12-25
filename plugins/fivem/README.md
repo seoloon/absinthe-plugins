@@ -1,21 +1,27 @@
-# FiveM Resource Tools
+# FiveM
 
-Small FiveM workflow tools for AbsintheIDE. The plugin works with the existing Lua support and does not replace its Lua language server.
+FiveM in Absinthe's left column, from a car on the tool bar. Needs Absinthe's plugin API 1.8. It works with the Lua
+support plugin, which brings colouring and the language server.
 
-## Features
+## Resources
 
-- Lua snippets for `fxmanifest.lua`, client/server events, threads, commands, exports, callbacks and NUI callbacks.
-- **FiveM Resources** panel: finds resources in the open project, checks statically declared manifest paths, and creates a framework-agnostic starter resource.
-- **FiveM: check the current resource** command in the command palette and Lua editor menu.
+Every folder with an `fxmanifest.lua` (or `__resource.lua`), checked when the project opens and as files change:
+missing `fx_version` or `game`, declared files that do not exist, unsafe paths, a `ui_page` left out of `files`.
+Problems go to *Problems* at their line, and their number shows on the icon. Click a resource with problems to unfold
+them. Right-click one to open its manifest, show it, copy `ensure name`, or restart or stop it on the server.
 
-The checker verifies literal paths in `client_script(s)`, `server_script(s)`, `shared_script(s)`, `files` and `ui_page`. It skips globs and expressions that cannot be resolved without executing the manifest. For a local `ui_page`, it also checks that the page appears in `files`.
+The `+` button writes a new resource under `resources/[local]/`.
 
-The scaffold is created under `resources/[local]/<name>/` and contains an `fxmanifest.lua`, `shared/config.lua`, `client/main.lua` and `server/main.lua`. It refuses to overwrite an existing resource. The project read and write permissions are used only for the panel's resource scan and scaffold operation.
+## Server
 
-## FiveM language intelligence
+**Start** runs FXServer with `+exec server.cfg`, in the folder of that file; its console fills the bottom of the panel.
+The first time you choose the `FXServer` program, which must be **outside the project**. The project must be trusted.
 
-Lua syntax colouring and the Lua language server come from the separate Lua support plugin. This plugin adds workflow tools and snippets; it does not yet configure FiveM native definitions or CfxLua parsing in LuaLS. That needs project-specific LuaLS settings support in AbsintheIDE.
+A server started another way (txAdmin, a service) is reached on this computer through its remote console: set
+`rcon_password` in `server.cfg`, and the same password from the panel's menu (kept in the system keychain). A server on
+another machine is not reached.
 
-## Use
+## Limits
 
-Open **FiveM Resources** from the panel list, scan the workspace, inspect a resource, or enter a name and create a starter resource. To check the resource containing the active Lua file, run **FiveM: check the current resource**.
+FiveM's natives are not completed: that needs per-project settings of the Lua language server, which Absinthe does not
+have yet.

@@ -48,3 +48,8 @@ than Clang or GCC ones (some standard library types show as raw fields).
 - Without CMake, give clangd the compile options in a `compile_flags.txt` at the project root.
 - The Visual Studio CMake generator writes no `compile_commands.json`: hence Ninja. On Windows, configure from a
   shell where your compiler is found (a *Developer PowerShell* for MSVC).
+
+## Project panel
+
+A C/C++ button on the tool bar opens a panel with the project's commands and its files (CMakeLists.txt, CMakePresets.json).
+Needs Absinthe's plugin API 1.8.

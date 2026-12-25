@@ -1,373 +1,396 @@
-wit_bindgen::generate!({ world: "plugin", path: "../../wit" });
+//! FiveM in the left column: the project's resources, checked as the files change, and the server.
+
+wit_bindgen::generate!({ world: "plugin-v2", path: "../../wit" });
+
+mod resources;
+
+use std::cell::RefCell;
+use std::path::Path;
 
 use absinthe::plugin::host;
-use absinthe_plugin_ui::{button, heading, input, row, table, text, view, Event, Style, Styled, TableRow};
+use absinthe_plugin_ui::{button, div, entry, icon, log, menu, rich, span, view, Div, Event, Node, Style, Styled};
+use resources::Resource;
 use serde_json::Value;
-use std::collections::BTreeSet;
 
-const MAX_DIRS: usize = 1800;
-const MAX_DEPTH: usize = 10;
-
-#[derive(Clone, Debug, Default)]
-struct Resource {
-    path: String,
-    issues: Vec<String>,
-    checked: usize,
-}
+const ROOT: &str = "/project";
+const PANEL: &str = "resources";
+const CONSOLE: usize = 500;
+/// Timers: read the resources again, show the console's new lines.
+const SCAN: u32 = 1;
+const FLUSH: u32 = 2;
 
 #[derive(Default)]
-struct Panel {
-    resources: Vec<Resource>,
-    selected: Option<String>,
-    status: String,
-    name: String,
+struct State {
+    server: Option<u32>,
+    console: Vec<String>,
+    /// A line still being written by the server.
+    partial: String,
+    flushing: bool,
+    /// The resource whose problems are unfolded.
+    unfolded: Option<String>,
 }
 
-#[derive(Debug)]
-enum Token {
-    Ident(String),
-    String(String),
-    Symbol(char),
+thread_local! {
+    static STATE: RefCell<State> = RefCell::default();
 }
 
-fn safe_relative(path: &str) -> Option<String> {
-    let path = path.replace('\\', "/");
-    if path.starts_with('/') || path.contains(':') || path.contains('\0') {
-        return None;
+/// The IDE's language and the project's name, kept: timers and events say neither.
+fn context() -> (bool, String) {
+    let kept = host::storage_get("context").unwrap_or_default();
+    let (locale, project) = kept.split_once('\n').unwrap_or((&kept, "project"));
+    (locale == "fr", project.to_string())
+}
+
+fn word(en: &'static str, fr_word: &'static str) -> &'static str {
+    if context().0 { fr_word } else { en }
+}
+
+fn say(r: Result<(), host::Error>) {
+    if let Err(e) = r {
+        host::notify(&format!("FiveM: {e:?}"));
     }
-    let mut parts = Vec::new();
-    for part in path.split('/') {
-        match part {
-            "" | "." => {}
-            ".." => return None,
-            other => parts.push(other),
+}
+
+fn row(id: String) -> Div {
+    div().id(id).h(26.).flex_row().flex_none().items_center().gap(8.).px(8.).rounded(6.).cursor_pointer().hover(|s| s.bg("hover")).on_click()
+}
+
+fn label(text: &str) -> Div {
+    div().flex_1().min_w(0.).truncate().text_size(12.5).child(rich([span(text)]))
+}
+
+fn render(found: &[Resource], state: &State, fr: bool, project: &str) -> String {
+    let t = |en: &'static str, french: &'static str| if fr { french } else { en };
+    let running = state.server.is_some();
+    let server: Node = div()
+        .flex_row()
+        .flex_none()
+        .items_center()
+        .gap(8.)
+        .px(8.)
+        .child(icon("server").color(if running { "success" } else { "muted" }))
+        .child(label(if running { t("Server running", "Serveur lancé") } else { t("Server stopped", "Serveur arrêté") }))
+        .child(if running { button("stop", t("Stop", "Arrêter")).icon("player-pause").danger() } else { button("start", t("Start", "Démarrer")).icon("player-play").primary() })
+        .into();
+    let mut rows: Vec<Node> = Vec::new();
+    for r in found {
+        let name = resources::name(r, project);
+        let (mark, color) = if r.issues.is_empty() { ("package", "muted") } else { ("alert-triangle", "warning") };
+        let mut entries = vec![
+            entry("open", t("Open the manifest", "Ouvrir le manifeste")).icon("file-text"),
+            entry("reveal", t("Reveal in the IDE explorer", "Afficher dans l’explorateur de l’IDE")).icon("list-tree"),
+            entry("system", t("Reveal in the file manager", "Afficher dans le gestionnaire de fichiers")).icon("folder-open"),
+            entry("copy", t("Copy “ensure …”", "Copier « ensure … »")).icon("copy"),
+            absinthe_plugin_ui::separator_entry(),
+            entry("restart", t("Start or restart (ensure)", "Démarrer / redémarrer (ensure)")).icon("refresh"),
+            entry("halt", t("Stop on the server", "Arrêter la ressource (stop)")).icon("player-pause"),
+        ];
+        entries.retain(|e| !r.path.is_empty() || e.id != "reveal");
+        let mut line = row(format!("res:{}", r.path)).tooltip(if r.path.is_empty() { r.manifest.clone() } else { r.path.clone() }).context(entries).child(icon(mark).color(color)).child(label(name));
+        if !r.issues.is_empty() {
+            line = line.child(div().flex_none().text_size(11.5).text_color("warning").child(rich([span(r.issues.len().to_string())])));
         }
-    }
-    Some(parts.join("/"))
-}
-
-fn join(base: &str, child: &str) -> String {
-    if base.is_empty() || base == "." { child.to_string() } else { format!("{base}/{child}") }
-}
-
-fn read_text(path: &str) -> Result<String, String> {
-    host::read_file(path)
-        .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
-        .map_err(|e| format!("{path}: {e:?}"))
-}
-
-/// A small Lua lexer sufficient to collect literal arguments from common fxmanifest directives.
-fn lex(source: &str) -> Vec<Token> {
-    let chars: Vec<char> = source.chars().collect();
-    let mut out = Vec::new();
-    let mut i = 0;
-    while i < chars.len() {
-        let c = chars[i];
-        if c.is_whitespace() {
-            i += 1;
-        } else if c == '-' && chars.get(i + 1) == Some(&'-') {
-            i += 2;
-            while i < chars.len() && chars[i] != '\n' { i += 1; }
-        } else if c == '\'' || c == '"' {
-            let quote = c;
-            i += 1;
-            let mut value = String::new();
-            while i < chars.len() && chars[i] != quote {
-                if chars[i] == '\\' && i + 1 < chars.len() {
-                    i += 1;
-                    value.push(match chars[i] { 'n' => '\n', 'r' => '\r', 't' => '\t', x => x });
-                } else {
-                    value.push(chars[i]);
-                }
-                i += 1;
+        rows.push(line.into());
+        if state.unfolded.as_deref() == Some(r.path.as_str()) {
+            for (i, issue) in r.issues.iter().enumerate() {
+                let text = if fr { &issue.fr } else { &issue.en };
+                rows.push(row(format!("issue:{i}:{}", r.path)).px(30.).tooltip(format!("{text} ({}:{})", r.manifest, issue.line + 1)).child(label(text).text_color("muted")).into());
             }
-            if i < chars.len() { i += 1; }
-            out.push(Token::String(value));
-        } else if c.is_ascii_alphabetic() || c == '_' {
-            let start = i;
-            i += 1;
-            while i < chars.len() && (chars[i].is_ascii_alphanumeric() || chars[i] == '_') { i += 1; }
-            out.push(Token::Ident(chars[start..i].iter().collect()));
-        } else {
-            out.push(Token::Symbol(c));
-            i += 1;
         }
     }
-    out
+    if found.is_empty() {
+        rows.push(div().px(8.).text_size(12.5).text_color("muted").child(rich([span(t("No resource (fxmanifest.lua) in this project.", "Aucune ressource (fxmanifest.lua) dans ce projet."))])).into());
+    }
+    let mut list = div().id("list").flex_col().px(8.).children(rows);
+    let console = !state.console.is_empty();
+    list = if console { list.max_h(260.).overflow_scroll().flex_none() } else { list.flex_1() };
+    let mut items = vec![server, list.into()];
+    if console {
+        items.push(log("console", state.console.iter().map(String::as_str)).fill());
+    }
+    let mut view = view(items).header([
+        button("create", "").icon("plus").ghost().tooltip(t("New resource", "Nouvelle ressource")),
+        button("refresh", "").icon("refresh").ghost().tooltip(t("Check again", "Vérifier à nouveau")),
+        menu(
+            "options",
+            button("options-button", "").icon("dots").ghost().tooltip(t("Server options", "Options du serveur")),
+            [
+                entry("fxserver", t("Choose FXServer…", "Choisir FXServer…")).icon("server"),
+                entry("password", t("Set the RCON password…", "Définir le mot de passe RCON…")).icon("key"),
+                entry("clear", t("Clear the console", "Vider la console")).icon("trash"),
+            ],
+        ),
+    ]);
+    view.style = Some(Style::default().p(0.).gap(6.));
+    view.to_json()
 }
 
-fn manifest_values(source: &str, directive: &str) -> Vec<String> {
-    let tokens = lex(source);
-    let mut found = Vec::new();
-    for (i, token) in tokens.iter().enumerate() {
-        if !matches!(token, Token::Ident(name) if name == directive) { continue; }
-        match tokens.get(i + 1) {
-            Some(Token::String(value)) => found.push(value.clone()),
-            Some(Token::Symbol(open @ ('{' | '('))) => {
-                let expected = if *open == '{' { '}' } else { ')' };
-                let mut stack = vec![expected];
-                let mut j = i + 2;
-                while j < tokens.len() && !stack.is_empty() {
-                    match &tokens[j] {
-                        Token::String(value) => found.push(value.clone()),
-                        Token::Symbol('{') => stack.push('}'),
-                        Token::Symbol('(') => stack.push(')'),
-                        Token::Symbol('[') => stack.push(']'),
-                        Token::Symbol(close @ ('}' | ')' | ']')) if stack.last() == Some(close) => { stack.pop(); }
-                        _ => {}
-                    }
-                    j += 1;
-                }
-            }
-            _ => {}
-        }
+fn found() -> Vec<Resource> {
+    resources::scan(Path::new(ROOT))
+}
+
+fn drawn(found: &[Resource]) -> String {
+    let (fr, project) = context();
+    STATE.with_borrow(|s| render(found, s, fr, &project))
+}
+
+fn post() {
+    host::post_to_panel(PANEL, &drawn(&found()));
+}
+
+/// The resources read again: their problems to « Problèmes », their number to the icon.
+fn check() -> Vec<Resource> {
+    let found = found();
+    let fr = context().0;
+    say(host::clear_diagnostics());
+    for r in found.iter().filter(|r| !r.issues.is_empty()) {
+        let list: Vec<host::Diagnostic> = r
+            .issues
+            .iter()
+            .map(|i| host::Diagnostic { start_line: i.line, start_character: 0, end_line: i.line, end_character: 200, severity: host::Severity::Warning, message: if fr { i.fr.clone() } else { i.en.clone() }, code: None })
+            .collect();
+        say(host::publish_diagnostics(&r.manifest, &list));
     }
+    host::set_badge(PANEL, found.iter().map(|r| r.issues.len() as u32).sum());
     found
 }
 
-fn inspect_resource(path: &str) -> Result<Resource, String> {
-    let manifest = join(path, "fxmanifest.lua");
-    let (manifest_name, source) = match read_text(&manifest) {
-        Ok(text) => ("fxmanifest.lua", text),
-        Err(_) => {
-            let legacy = join(path, "__resource.lua");
-            ("__resource.lua", read_text(&legacy)?)
-        }
+fn password(ask: bool) -> Option<String> {
+    let kept = host::secret_get("rcon").ok().flatten().filter(|p| !p.is_empty());
+    if kept.is_some() && !ask {
+        return kept;
+    }
+    let typed = host::prompt(word("RCON password (rcon_password in server.cfg)", "Mot de passe RCON (rcon_password dans server.cfg)"), "", "")?;
+    say(host::secret_set("rcon", Some(&typed)));
+    Some(typed)
+}
+
+/// `command` to the server: its console when this panel started it, its remote console otherwise.
+fn send(command: &str) {
+    if let Some(id) = STATE.with_borrow(|s| s.server) {
+        return say(host::write_stdin(id, format!("{command}\n").as_bytes()));
+    }
+    let Some(password) = password(false) else { return };
+    let port = host::setting_get("rcon-port").and_then(|p| p.trim().parse().ok()).unwrap_or(30120);
+    match host::connect(host::Protocol::Udp, "127.0.0.1", port) {
+        Ok(socket) => say(host::send(socket, &resources::rcon(&password, command))),
+        Err(e) => say(Err(e)),
+    }
+}
+
+fn choose_server() -> Option<String> {
+    let path = host::pick_program(word("Choose FXServer", "Choisir FXServer"))?;
+    say(host::storage_set("fxserver", Some(&path)));
+    Some(path)
+}
+
+/// `server.cfg`: the setting's, else the first at most two folders down.
+fn config() -> Option<String> {
+    if let Some(set) = host::setting_get("server-cfg").filter(|s| !s.is_empty()) {
+        return Some(set.replace('\\', "/"));
+    }
+    let root = Path::new(ROOT);
+    ["", "server-data", "txData"].iter().map(|d| if d.is_empty() { "server.cfg".to_string() } else { format!("{d}/server.cfg") }).find(|p| root.join(p).is_file())
+}
+
+fn start() {
+    let Some(cfg) = config() else {
+        return host::notify(word("FiveM: no server.cfg found. Set its path in the plugin's settings.", "FiveM : aucun server.cfg trouvé. Indiquez son chemin dans les réglages de l’extension."));
     };
-    let mut report = Resource { path: path.to_string(), ..Resource::default() };
-    if manifest_name == "__resource.lua" {
-        report.issues.push("Legacy __resource.lua: consider migrating to fxmanifest.lua.".into());
-    }
-    if manifest_values(&source, "fx_version").is_empty() {
-        report.issues.push("No fx_version declaration found.".into());
-    }
-
-    let files = manifest_values(&source, "files");
-    let ui_pages = manifest_values(&source, "ui_page");
-    let mut declared_files = BTreeSet::new();
-    for file in &files {
-        if let Some(clean) = normalized_manifest_path(file) { declared_files.insert(clean); }
-    }
-
-    for directive in ["client_script", "client_scripts", "server_script", "server_scripts", "shared_script", "shared_scripts", "files", "ui_page"] {
-        for value in manifest_values(&source, directive) {
-            if is_url(&value) || has_glob(&value) { continue; }
-            let Some(clean) = normalized_manifest_path(&value) else {
-                report.issues.push(format!("Cannot check unsafe or absolute path in {directive}: {value}"));
-                continue;
-            };
-            report.checked += 1;
-            let target = join(path, &clean);
-            if read_text(&target).is_err() {
-                report.issues.push(format!("Missing file referenced by {directive}: {clean}"));
-            }
+    let Some(exe) = host::storage_get("fxserver").or_else(choose_server) else { return };
+    let (dir, file) = cfg.rsplit_once('/').map_or((None, cfg.as_str()), |(d, f)| (Some(d), f));
+    match host::spawn(&exe, &["+exec".to_string(), file.to_string()], dir, &[]) {
+        Ok(id) => {
+            STATE.with_borrow_mut(|s| {
+                s.server = Some(id);
+                s.console = vec![format!("> FXServer +exec {file}")];
+                s.partial.clear();
+            });
+            say(host::set_status("server", word("FiveM: running", "FiveM : lancé"), None, Some("seoloon.fivem.open")));
         }
-    }
-    for page in ui_pages {
-        if is_url(&page) || has_glob(&page) { continue; }
-        if let Some(clean) = normalized_manifest_path(&page) {
-            if !declared_files.contains(&clean) {
-                report.issues.push(format!("Local ui_page is not listed in files: {clean}"));
-            }
-        }
-    }
-    Ok(report)
-}
-
-fn normalized_manifest_path(path: &str) -> Option<String> {
-    if has_glob(path) { return None; }
-    safe_relative(path).filter(|p| !p.is_empty())
-}
-
-fn has_glob(path: &str) -> bool { path.contains(['*', '?', '[']) }
-fn is_url(path: &str) -> bool { path.starts_with("https://") || path.starts_with("http://") }
-
-fn ignored_dir(name: &str) -> bool {
-    matches!(name, ".git" | ".svn" | ".idea" | ".vscode" | "node_modules" | "target" | "build" | "dist" | "cache" | "stream")
-}
-
-fn walk_entries(path: &str, entries: Vec<String>, depth: usize, visited: &mut usize, found: &mut Vec<Resource>) {
-    if depth > MAX_DEPTH || *visited >= MAX_DIRS { return; }
-    *visited += 1;
-    if entries.iter().any(|e| e == "fxmanifest.lua" || e == "__resource.lua") {
-        if let Ok(report) = inspect_resource(path) { found.push(report); }
-    }
-    for entry in entries {
-        if ignored_dir(&entry) || entry.starts_with('.') { continue; }
-        // The host API deliberately exposes names, not file metadata. Probing a child directory is safe;
-        // regular files simply return an error and are skipped.
-        let child = join(path, &entry);
-        if let Ok(children) = host::list_dir(&child) {
-            walk_entries(&child, children, depth + 1, visited, found);
-        }
+        Err(e) => say(Err(e)),
     }
 }
 
-fn scan_workspace() -> Result<Vec<Resource>, String> {
-    let mut found = Vec::new();
-    let mut visited = 0;
-    let entries = host::list_dir(".").map_err(|e| format!("Could not read the project root: {e:?}"))?;
-    walk_entries(".", entries, 0, &mut visited, &mut found);
-    found.sort_by(|a, b| a.path.to_lowercase().cmp(&b.path.to_lowercase()));
-    if visited >= MAX_DIRS {
-        for resource in &mut found { resource.issues.push("Workspace scan stopped at the directory limit.".into()); }
-    }
-    Ok(found)
-}
-
-fn safe_resource_name(input: &str) -> Option<String> {
-    let mut name = String::new();
-    for c in input.trim().chars() {
-        if c.is_ascii_alphanumeric() { name.push(c.to_ascii_lowercase()); }
-        else if c == ' ' { name.push('-'); }
-        else if c == '-' || c == '_' { name.push(c); }
-        else { return None; }
-    }
-    if name.is_empty() || name.len() > 48 || name.starts_with('.') { None } else { Some(name) }
-}
-
-fn create_resource(name: &str) -> Result<String, String> {
-    let Some(name) = safe_resource_name(name) else {
-        return Err("Use 1–48 letters, numbers, dashes or underscores for the resource name.".into());
+fn create() {
+    let title = word("Name of the new resource", "Nom de la nouvelle ressource");
+    let Some(typed) = host::prompt(title, "my-resource", "") else { return };
+    let Some(name) = resources::safe_name(&typed) else {
+        return host::notify(word("FiveM: letters, numbers, dashes or underscores only.", "FiveM : lettres, chiffres, tirets et soulignés seulement."));
     };
     let dir = format!("resources/[local]/{name}");
-    if host::list_dir(&dir).is_ok() {
-        return Err(format!("{dir} already exists. Choose another name; existing files were left untouched."));
+    if Path::new(ROOT).join(&dir).exists() {
+        return host::notify(word("FiveM: this resource already exists.", "FiveM : cette ressource existe déjà."));
     }
-    let files = [
-        ("fxmanifest.lua", "fx_version 'cerulean'\ngame 'gta5'\n\nauthor 'Your name'\ndescription 'A FiveM resource'\nversion '1.0.0'\n\nshared_scripts {\n    'shared/config.lua',\n}\n\nclient_scripts {\n    'client/main.lua',\n}\n\nserver_scripts {\n    'server/main.lua',\n}\n"),
-        ("shared/config.lua", "Config = {}\n\nConfig.Debug = false\n"),
-        ("client/main.lua", "CreateThread(function()\n    print(('^2[%s]^7 client started'):format(GetCurrentResourceName()))\nend)\n"),
-        ("server/main.lua", "CreateThread(function()\n    print(('^2[%s]^7 server started'):format(GetCurrentResourceName()))\nend)\n"),
-    ];
-    for (relative, contents) in files {
-        let target = format!("{dir}/{relative}");
-        host::write_file(&target, contents.as_bytes())
-            .map_err(|e| format!("Could not create {target}: {e:?}"))?;
-    }
-    Ok(format!("Created {dir} with an fxmanifest, shared config, client script and server script."))
-}
-
-fn format_report(report: &Resource) -> String {
-    if report.issues.is_empty() {
-        format!("{}: OK — {} literal file path(s) checked.", report.path, report.checked)
-    } else {
-        let mut lines = vec![format!("{}: {} issue(s); {} literal path(s) checked.", report.path, report.issues.len(), report.checked)];
-        lines.extend(report.issues.iter().map(|issue| format!("• {issue}")));
-        lines.join("\n")
-    }
-}
-
-fn resource_for_file(file: &str) -> Result<Resource, String> {
-    let Some(file) = safe_relative(file) else { return Err("The active file path is not a safe project-relative path.".into()) };
-    if file.is_empty() { return Err("Open a file inside a FiveM resource first.".into()); }
-    let mut parts: Vec<&str> = file.split('/').collect();
-    parts.pop();
-    for _ in 0..=MAX_DEPTH {
-        let dir = parts.join("/");
-        for manifest in ["fxmanifest.lua", "__resource.lua"] {
-            if read_text(&join(&dir, manifest)).is_ok() { return inspect_resource(&dir); }
+    for (file, text) in resources::TEMPLATE {
+        if let Err(e) = host::write_file(&format!("{dir}/{file}"), text.as_bytes()) {
+            return say(Err(e));
         }
-        if parts.pop().is_none() { break; }
     }
-    Err("No fxmanifest.lua or __resource.lua found above the active file.".into())
+    say(host::open_file(&format!("{dir}/client/main.lua"), 0, 0));
 }
 
-fn check_command(args: &str) -> Result<String, String> {
-    let value: Value = serde_json::from_str(args).unwrap_or(Value::Null);
-    let file = value.get("file").and_then(Value::as_str).unwrap_or("");
-    resource_for_file(file).map(|report| format_report(&report))
-}
-
-fn show(panel: &Panel) -> String {
-    let mut items = vec![heading("FiveM Resources")];
-    items.push(text(if panel.status.is_empty() { "Scan this workspace for FiveM resources.".into() } else { panel.status.clone() }));
-    items.push(row([
-        button("refresh", "Scan workspace").icon("refresh"),
-        button("create", "Create resource").icon("plus").primary(),
-    ]));
-    items.push(row([
-        input("resource-name").value(panel.name.clone()).placeholder("my-resource").on_change(),
-    ]));
-    if let Some(selected) = &panel.selected {
-        if let Some(resource) = panel.resources.iter().find(|r| &r.path == selected) {
-            items.push(heading(resource.path.clone()));
-            if resource.issues.is_empty() {
-                items.push(text(format!("No issues found. {} literal file path(s) checked.", resource.checked)));
-            } else {
-                for issue in &resource.issues { items.push(text(format!("• {issue}"))); }
-                items.push(text(format!("{} literal file path(s) checked.", resource.checked)).muted());
+/// A click or a menu entry; `true`: the panel changed.
+fn act(event: &Event, found: &[Resource], project: &str) -> bool {
+    let choice = if event.event == "menu" { event.item.as_str() } else { "" };
+    if event.id == "options" {
+        match choice {
+            "fxserver" => drop(choose_server()),
+            "password" => drop(password(true)),
+            "clear" => {
+                STATE.with_borrow_mut(|s| s.console.clear());
+                return true;
             }
-            items.push(text("Static check only: glob patterns and expressions are skipped.").muted());
-            items.push(button("back", "Show all resources"));
+            _ => {}
         }
-    } else if panel.resources.is_empty() {
-        items.push(text("No resources found yet. Select Scan workspace to search for fxmanifest.lua."));
-    } else {
-        let rows = panel.resources.iter().map(|resource| TableRow {
-            id: resource.path.clone(),
-            cells: vec![resource.path.clone(), if resource.issues.is_empty() { "OK".into() } else { format!("{} issue(s)", resource.issues.len()) }],
-        });
-        items.push(table("resources", ["Resource", "Check"], rows));
+        return false;
     }
-    let mut result = view(items);
-    result.style = Some(Style::default().p(10.).gap(8.));
-    result.to_json()
+    match event.id.as_str() {
+        "refresh" => return true,
+        "create" => create(),
+        "start" => start(),
+        "stop" => {
+            if let Some(id) = STATE.with_borrow(|s| s.server) {
+                say(host::kill(id));
+            }
+        }
+        id => {
+            if let Some((i, path)) = id.strip_prefix("issue:").and_then(|s| s.split_once(':')) {
+                let at = found.iter().find(|r| r.path == path).and_then(|r| Some((r, r.issues.get(i.parse::<usize>().ok()?)?)));
+                if let Some((r, issue)) = at {
+                    say(host::open_file(&r.manifest, issue.line, 0));
+                }
+                return false;
+            }
+            let Some(r) = id.strip_prefix("res:").and_then(|p| found.iter().find(|r| r.path == p)) else { return false };
+            let name = resources::name(r, project);
+            match choice {
+                "" if !r.issues.is_empty() => {
+                    STATE.with_borrow_mut(|s| s.unfolded = (s.unfolded.as_deref() != Some(r.path.as_str())).then(|| r.path.clone()));
+                    return true;
+                }
+                "" | "open" => say(host::open_file(&r.manifest, 0, 0)),
+                "reveal" => say(host::reveal(&r.path, false)),
+                "system" => say(host::reveal(if r.path.is_empty() { &r.manifest } else { &r.path }, true)),
+                "copy" => say(host::clipboard_write(&format!("ensure {name}"))),
+                // `ensure` starts a resource, or restarts it when it runs; `refresh` first for a new one.
+                "restart" => {
+                    send("refresh");
+                    send(&format!("ensure {name}"));
+                }
+                "halt" => send(&format!("stop {name}")),
+                _ => {}
+            }
+        }
+    }
+    matches!(event.id.as_str(), "start")
+}
+
+/// The command `check-resource`: the problems of the resource the active file is in.
+fn report(file: &str) -> Result<String, String> {
+    let fr = context().0;
+    let found = found();
+    let r = found
+        .iter()
+        .filter(|r| r.path.is_empty() || file.starts_with(&format!("{}/", r.path)))
+        .max_by_key(|r| r.path.len())
+        .ok_or_else(|| word("Open a file of a FiveM resource first.", "Ouvrez d’abord un fichier d’une ressource FiveM.").to_string())?;
+    if r.issues.is_empty() {
+        return Ok(format!("{}: OK", r.manifest));
+    }
+    Ok(r.issues.iter().map(|i| format!("{}:{} — {}", r.manifest, i.line + 1, if fr { &i.fr } else { &i.en })).collect::<Vec<_>>().join("\n"))
+}
+
+fn flush_soon(s: &mut State) {
+    if !s.flushing {
+        s.flushing = true;
+        host::set_timer(FLUSH, 200, false);
+    }
 }
 
 struct FiveM;
 
 impl Guest for FiveM {
-    fn activate() -> Result<(), String> { Ok(()) }
+    fn activate() -> Result<(), String> {
+        Ok(())
+    }
 
     fn run_command(id: String, args: String) -> Result<String, String> {
         match id.as_str() {
-            "check-resource" => check_command(&args),
-            other => Err(format!("Unknown command: {other}")),
-        }
-    }
-
-    fn on_event(_kind: String, _path: String) {}
-
-    fn on_panel_message(panel: String, message: String) -> Option<String> {
-        if panel != "resources" { return None; }
-        let event = Event::parse(&message)?;
-        let mut state = Panel { name: "my-resource".into(), ..Panel::default() };
-        if let Some(saved) = host::storage_get("panel-state") {
-            if let Ok(old) = serde_json::from_str::<PanelState>(&saved) { state.name = old.name; }
-        }
-        match (event.event.as_str(), event.id.as_str()) {
-            ("open", _) | ("click", "refresh") => match scan_workspace() {
-                Ok(resources) => {
-                    let count = resources.len();
-                    state.resources = resources;
-                    state.status = format!("Found {count} resource(s). Select a row to inspect its manifest.");
-                }
-                Err(error) => state.status = format!("Could not scan this workspace: {error}"),
-            },
-            ("change", "resource-name") => state.name = event.value("resource-name").to_string(),
-            ("click", "create") => {
-                state.name = event.value("resource-name").to_string();
-                match create_resource(&state.name) {
-                    Ok(message) => {
-                        state.status = message;
-                        state.resources = scan_workspace().unwrap_or_default();
-                        state.selected = Some(format!("resources/[local]/{}", safe_resource_name(&state.name).unwrap_or_default()));
-                    }
-                    Err(error) => state.status = error,
-                }
+            "check-resource" => {
+                let value: Value = serde_json::from_str(&args).unwrap_or(Value::Null);
+                report(value.get("file").and_then(Value::as_str).unwrap_or(""))
             }
-            ("select", "resources") => state.selected = Some(event.item.clone()),
-            ("click", "back") => state.selected = None,
-            _ => return None,
+            other => Err(format!("unknown command {other}")),
         }
-        let saved = serde_json::to_string(&PanelState { name: state.name.clone() }).ok()?;
-        let _ = host::storage_set("panel-state", Some(&saved));
-        Some(show(&state))
     }
-}
 
-#[derive(serde::Serialize, serde::Deserialize)]
-struct PanelState { name: String }
+    fn on_event(kind: String, _path: String) {
+        if kind == "files-changed" || kind == "project-opened" {
+            host::set_timer(SCAN, 500, false);
+        }
+    }
+
+    fn on_panel_message(_panel: String, message: String) -> Option<String> {
+        let event = Event::parse(&message)?;
+        let _ = host::storage_set("context", Some(&format!("{}\n{}", event.context.locale, event.context.project)));
+        match event.event.as_str() {
+            "open" => Some(drawn(&check())),
+            "click" | "menu" => {
+                let found = found();
+                act(&event, &found, &event.context.project).then(|| drawn(&check()))
+            }
+            _ => None,
+        }
+    }
+
+    fn on_timer(id: u32) {
+        if id == FLUSH {
+            STATE.with_borrow_mut(|s| s.flushing = false);
+            return post();
+        }
+        let found = check();
+        host::post_to_panel(PANEL, &drawn(&found));
+    }
+
+    fn on_process_output(_id: u32, _stderr: bool, data: Vec<u8>) {
+        STATE.with_borrow_mut(|s| {
+            s.partial.push_str(&String::from_utf8_lossy(&data));
+            while let Some(end) = s.partial.find('\n') {
+                let line: String = s.partial.drain(..=end).collect();
+                s.console.push(resources::plain(line.trim_end_matches('\n')));
+            }
+            let extra = s.console.len().saturating_sub(CONSOLE);
+            s.console.drain(..extra);
+            if s.partial.len() > 8000 {
+                s.partial.clear();
+            }
+            flush_soon(s);
+        });
+    }
+
+    fn on_process_exit(id: u32, code: Option<i32>) {
+        STATE.with_borrow_mut(|s| {
+            if s.server == Some(id) {
+                s.server = None;
+                s.console.push(format!("> {} ({})", word("Server stopped", "Serveur arrêté"), code.map_or_else(|| "-".into(), |c| c.to_string())));
+            }
+        });
+        say(host::clear_status("server"));
+        post();
+    }
+
+    fn on_socket_data(id: u32, data: Vec<u8>) {
+        // The remote console's answer: `\xff\xff\xff\xffprint …`.
+        let text = String::from_utf8_lossy(data.get(4..).unwrap_or_default()).into_owned();
+        let text = resources::plain(text.strip_prefix("print ").unwrap_or(&text).trim());
+        if !text.is_empty() {
+            host::notify(&format!("FiveM: {text}"));
+        }
+        say(host::close(id));
+    }
+
+    fn on_socket_closed(_id: u32) {}
+}
 
 export!(FiveM);

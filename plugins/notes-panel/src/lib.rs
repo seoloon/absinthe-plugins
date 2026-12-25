@@ -7,7 +7,7 @@ wit_bindgen::generate!({ world: "plugin", path: "../../wit" });
 use std::collections::BTreeMap;
 
 use absinthe::plugin::host;
-use absinthe_plugin_ui::{button, choice, div, input, item, list, markdown, spacer, tabs, text, view, Event, Node, Style, Styled};
+use absinthe_plugin_ui::{button, choice, div, entry, input, item, list, markdown, separator_entry, tabs, text, view, Event, Node, Style, Styled};
 use serde::{Deserialize, Serialize};
 
 const KEY: &str = "book";
@@ -46,6 +46,7 @@ struct Words {
     project: &'static str,
     new: &'static str,
     delete: &'static str,
+    copy: &'static str,
     edit: &'static str,
     preview: &'static str,
     write: &'static str,
@@ -54,8 +55,8 @@ struct Words {
     unsaved: &'static str,
 }
 
-const EN: Words = Words { all: "Everywhere", project: "This project", new: "New note", delete: "Delete", edit: "Edit", preview: "Preview", write: "Write here… (Markdown)", empty: "Empty note", ask: "Delete this note?", unsaved: "The list of notes could not be saved." };
-const FR: Words = Words { all: "Partout", project: "Ce projet", new: "Nouvelle note", delete: "Supprimer", edit: "Modifier", preview: "Aperçu", write: "Écrire ici… (Markdown)", empty: "Note vide", ask: "Supprimer cette note ?", unsaved: "La liste des notes n'a pas pu être enregistrée." };
+const EN: Words = Words { all: "Everywhere", project: "This project", new: "New note", delete: "Delete", copy: "Copy the text", edit: "Edit", preview: "Preview", write: "Write here… (Markdown)", empty: "Empty note", ask: "Delete this note?", unsaved: "The list of notes could not be saved." };
+const FR: Words = Words { all: "Partout", project: "Ce projet", new: "Nouvelle note", delete: "Supprimer", copy: "Copier le texte", edit: "Modifier", preview: "Aperçu", write: "Écrire ici… (Markdown)", empty: "Note vide", ask: "Supprimer cette note ?", unsaved: "La liste des notes n'a pas pu être enregistrée." };
 
 /// The note's input.
 fn field(note: u32) -> String {
@@ -137,7 +138,7 @@ impl Book {
                 None => return false,
             },
             ("click", "delete") => shelf.current,
-            ("menu", "notes") => match item() {
+            ("menu", "notes") if event.key == "delete" => match item() {
                 Some(note) => note,
                 None => return false,
             },
@@ -157,18 +158,7 @@ impl Book {
         if !event.context.project.is_empty() {
             items.push(tabs("scope", [choice(ALL, words.all), choice(HERE, words.project)]).selected(if here { HERE } else { ALL }));
         }
-        items.push(
-            div()
-                .flex_row()
-                .items_center()
-                .gap(6.)
-                .child(button("new", words.new).icon("plus").primary())
-                .child(spacer())
-                .child(button("preview", "").icon(if preview { "pencil" } else { "eye" }).ghost().tooltip(if preview { words.edit } else { words.preview }))
-                .child(button("delete", "").icon("trash").ghost().tooltip(words.delete))
-                .into(),
-        );
-        let notes = shelf.notes.iter().map(|&n| item(n.to_string(), title(event.value(&field(n)), words)).menu([words.delete]));
+        let notes = shelf.notes.iter().map(|&n| item(n.to_string(), title(event.value(&field(n)), words)).context([entry("copy", words.copy).icon("copy"), separator_entry(), entry("delete", words.delete).icon("trash").danger()]));
         items.push(div().max_h(160.).overflow_scroll().flex_none().child(list("notes", notes).selected(shelf.current.to_string())).into());
         items.push(if preview {
             markdown(event.value(&field(shelf.current)))
@@ -178,7 +168,11 @@ impl Book {
         if unsaved {
             items.push(text(words.unsaved));
         }
-        let mut view = view(items);
+        let mut view = view(items).header([
+            button("new", "").icon("plus").ghost().tooltip(words.new),
+            button("preview", "").icon(if preview { "pencil" } else { "eye" }).ghost().tooltip(if preview { words.edit } else { words.preview }),
+            button("delete", "").icon("trash").ghost().tooltip(words.delete),
+        ]);
         view.style = Some(Style::default().p(10.).gap(8.));
         view.to_json()
     }
@@ -203,6 +197,12 @@ impl Guest for Notes {
         let stored = host::storage_get(KEY);
         let mut book: Book = stored.as_deref().and_then(|s| serde_json::from_str(s).ok()).unwrap_or_default();
         let confirm = |title: &str| host::pick(&format!("{} “{title}”", words.ask), &[words.delete.into()]).is_some();
+        if event.event == "menu" && event.key == "copy" {
+            if let Err(e) = host::clipboard_write(event.value(&field(event.item.parse().unwrap_or_default()))) {
+                host::notify(&format!("{e:?}"));
+            }
+            return None;
+        }
         if !book.handle(&event, confirm, words) {
             return None;
         }
@@ -239,7 +239,7 @@ mod tests {
         assert!(book.handle(&event(r#"{"event":"click","id":"delete"}"#), |_| unreachable!(), &EN));
         assert_eq!(book.shelves[""].notes, [0]);
         // A note with text stays when the user says no; the last one deleted leaves an empty one, under a new id.
-        let delete = event(r#"{"event":"menu","id":"notes","item":"0","index":0,"values":{"text":"first"}}"#);
+        let delete = event(r#"{"event":"menu","id":"notes","item":"0","key":"delete","values":{"text":"first"}}"#);
         assert!(book.handle(&delete, |_| false, &EN));
         assert_eq!(book.shelves[""].notes, [0]);
         assert!(book.handle(&delete, |_| true, &EN));

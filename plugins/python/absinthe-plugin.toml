@@ -1,15 +1,21 @@
 id = "seoloon.python"
 name = "Python"
-version = "1.0.1"
+version = "1.1.0"
 publisher = "Seoloon"
 description = "Python: completion and type checking (basedpyright), lint and formatting (ruff), debugging (debugpy), run and test commands, snippets. Needs uv on the PATH."
-api = "^1.1"
+api = "^1.8"
+wasm = "plugin.wasm"
+activation = ["files-changed"]
 icon = "icon.svg"
 
 [permissions]
+fs = ["project:read"]
+editor = true
+clipboard = true
 process = ["uv", "uvx"]
 
 [contributes]
+panels = [{ id = "project", title = "Python", icon = "brand-python", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "python", path = "snippets/python.json" }]
 commands = [
