@@ -43,3 +43,7 @@ One language server per project: in a monorepo with a `.venv` per sub-folder, op
 
 A Python button on the tool bar opens a panel with the project's commands and its files (pyproject.toml, requirements.txt, uv.lock).
 Needs Absinthe's plugin API 1.8.
+
+## Requirements
+
+Absinthe downloads `uv` itself, after asking: nothing to install. basedpyright, ruff and debugpy are run through it. The project must be trusted. Restart Absinthe after installing.

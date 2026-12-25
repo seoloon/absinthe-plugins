@@ -4,11 +4,7 @@ Lua support for Absinthe.
 
 ## Requirements
 
-1. [lua-language-server](https://luals.github.io/) on the `PATH` (`winget install --id LuaLS.lua-language-server -e`,
-   `brew install lua-language-server`).
-2. To run files, `lua` on the `PATH`.
-
-The project must be trusted. Restart Absinthe after installing.
+Absinthe downloads the language server (lua-language-server) itself, after asking: nothing to install. The project must be trusted. Restart Absinthe after installing.
 
 ## What it does
 

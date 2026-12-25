@@ -8,6 +8,6 @@ comment = "--"
 # shortcut: one server at the project root, so loose scripts work too.
 [[server]]
 id = "lua-language-server"
-command = "lua-language-server"
+tool = "lua-language-server"
 languages = ["lua"]
 root_markers = []

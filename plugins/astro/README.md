@@ -23,3 +23,8 @@ Astro support for Absinthe.
 ## Limits
 
 - Colouring is this plugin's own: TypeScript in the frontmatter and HTML below; `{…}` expressions stay plain.
+
+## Project panel
+
+A Astro button on the tool bar opens a panel with the project's commands and its files (package.json, astro.config.mjs, astro.config.ts, tsconfig.json).
+Needs Absinthe's plugin API 1.8.

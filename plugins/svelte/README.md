@@ -23,3 +23,8 @@ Svelte support for Absinthe.
 ## Limits
 
 - In a `.ts` file, changes of a `.svelte` file are seen as your TypeScript setup sees them.
+
+## Project panel
+
+A Svelte button on the tool bar opens a panel with the project's commands and its files (package.json, svelte.config.js, vite.config.ts, vite.config.js).
+Needs Absinthe's plugin API 1.8.

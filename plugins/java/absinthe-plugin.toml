@@ -1,15 +1,21 @@
 id = "seoloon.java"
 name = "Java"
-version = "1.0.1"
+version = "1.1.0"
 publisher = "Seoloon"
 description = "Java: completion, diagnostics, navigation and formatting (Eclipse JDT LS), Maven and Gradle projects, run the current file, build and test, snippets. Needs Java 25."
-api = "^1.1"
+api = "^1.8"
+wasm = "plugin.wasm"
+activation = ["files-changed"]
 icon = "icon.svg"
 
 [permissions]
+fs = ["project:read"]
+editor = true
+clipboard = true
 process = ["node"]
 
 [contributes]
+panels = [{ id = "project", title = "Java", icon = "coffee", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "java", path = "snippets/java.json" }]
 commands = [

@@ -15,7 +15,7 @@ comment = "#"
 # shortcut: one server at the project root; it indexes the modules below it.
 [[server]]
 id = "terraform-ls"
-command = "terraform-ls"
+tool = "terraform-ls"
 args = ["serve"]
 languages = ["terraform", "terraform-vars"]
 root_markers = []

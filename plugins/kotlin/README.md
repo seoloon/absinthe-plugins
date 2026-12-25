@@ -24,3 +24,8 @@ The project must be trusted. Restart Absinthe after installing.
 - A JDK newer than the project's Kotlin plugin can target makes the Gradle build fail: update the plugin.
 - Absinthe does not add the imports a completion asks for.
 - No debugger.
+
+## Project panel
+
+A Kotlin button on the tool bar opens a panel with the project's commands and its files (pom.xml, build.gradle, build.gradle.kts, settings.gradle, settings.gradle.kts).
+Needs Absinthe's plugin API 1.8.

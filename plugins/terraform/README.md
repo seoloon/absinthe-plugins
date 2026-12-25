@@ -4,12 +4,7 @@ Terraform support for Absinthe.
 
 ## Requirements
 
-1. [Terraform](https://developer.hashicorp.com/terraform/install) on the `PATH`
-   (`winget install --id Hashicorp.Terraform -e`).
-2. [terraform-ls](https://github.com/hashicorp/terraform-ls) (`winget install --id Hashicorp.TerraformLanguageServer -e`,
-   `brew install hashicorp/tap/terraform-ls`).
-
-The project must be trusted. Restart Absinthe after installing.
+Absinthe downloads the language server (terraform-ls) itself, after asking. The commands need `terraform` on the `PATH`. The project must be trusted. Restart Absinthe after installing.
 
 ## What it does
 
@@ -22,3 +17,8 @@ The project must be trusted. Restart Absinthe after installing.
 
 - `apply` and `destroy` are not offered: type them yourself.
 - OpenTofu (`tofu`) is not handled.
+
+## Project panel
+
+A Terraform button on the tool bar opens a panel with the project's commands and its files (.tf, .tfvars).
+Needs Absinthe's plugin API 1.8.

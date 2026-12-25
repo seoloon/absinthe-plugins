@@ -2,17 +2,18 @@ id = "seoloon.python"
 name = "Python"
 version = "1.1.0"
 publisher = "Seoloon"
-description = "Python: completion and type checking (basedpyright), lint and formatting (ruff), debugging (debugpy), run and test commands, snippets. Needs uv on the PATH."
+description = "Python: completion and type checking (basedpyright), lint and formatting (ruff), debugging (debugpy), run and test commands, snippets. Absinthe installs uv."
 api = "^1.8"
 wasm = "plugin.wasm"
 activation = ["files-changed"]
 icon = "icon.svg"
 
 [permissions]
+tools = true
 fs = ["project:read"]
 editor = true
 clipboard = true
-process = ["uv", "uvx"]
+process = ["uv"]
 
 [contributes]
 panels = [{ id = "project", title = "Python", icon = "brand-python", toolbar = true }]
@@ -22,8 +23,8 @@ commands = [
   { id = "seoloon.python.run", title = "Python: run the current file", terminal = ["uv", "run", "${file}"] },
   { id = "seoloon.python.test", title = "Python: run the tests (pytest)", terminal = ["uv", "run", "--with", "pytest", "python", "-m", "pytest"] },
   { id = "seoloon.python.test-file", title = "Python: test the current file (pytest)", terminal = ["uv", "run", "--with", "pytest", "python", "-m", "pytest", "${file}"] },
-  { id = "seoloon.python.lint", title = "Python: lint the project (ruff)", terminal = ["uvx", "ruff", "check"] },
-  { id = "seoloon.python.fix", title = "Python: fix the current file (ruff)", terminal = ["uvx", "ruff", "check", "--fix", "${file}"] },
+  { id = "seoloon.python.lint", title = "Python: lint the project (ruff)", terminal = ["uv", "tool", "run", "ruff", "check"] },
+  { id = "seoloon.python.fix", title = "Python: fix the current file (ruff)", terminal = ["uv", "tool", "run", "ruff", "check", "--fix", "${file}"] },
 ]
 keybindings = [{ command = "seoloon.python.run", key = "F8" }]
 menus = [
@@ -34,3 +35,32 @@ menus = [
   { where = "explorer", command = "seoloon.python.run", when = "language:python" },
   { where = "explorer", command = "seoloon.python.test-file", when = "language:python" },
 ]
+
+[[tool]]
+id = "uv"
+version = "0.14.0"
+[tool.windows-x64]
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-pc-windows-msvc.zip"
+sha256 = "4599e5fcab7f4eb1c1524c2ead0a95f825971b5d32015cdc22477193b4b7e27f"
+size = 15809813
+program = "uv.exe"
+[tool.macos-arm64]
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-apple-darwin.tar.gz"
+sha256 = "9f29a3f22aff771cb5695eb5e3f77e359177e6d09ea0278b0aa3928ec6b63fb1"
+size = 14761448
+program = "uv-aarch64-apple-darwin/uv"
+[tool.macos-x64]
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-apple-darwin.tar.gz"
+sha256 = "07fdb9ee2c47f75a690aa112499a47795d16f4d4c6003e1fb039d129a7f75f45"
+size = 17705571
+program = "uv-x86_64-apple-darwin/uv"
+[tool.linux-x64]
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz"
+sha256 = "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
+size = 17300110
+program = "uv-x86_64-unknown-linux-gnu/uv"
+[tool.linux-arm64]
+url = "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-aarch64-unknown-linux-gnu.tar.gz"
+sha256 = "8c02faed8eca1fba99194a9ee56c4795ff78d894bb28559cc2898257d7a88fef"
+size = 16372297
+program = "uv-aarch64-unknown-linux-gnu/uv"

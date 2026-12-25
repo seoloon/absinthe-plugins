@@ -4,15 +4,7 @@ C and C++ support for Absinthe.
 
 ## Requirements
 
-[LLVM](https://llvm.org/) (`clangd`, `clang-format`), [CMake](https://cmake.org/) and
-[Ninja](https://ninja-build.org/) on the `PATH`, with a compiler:
-
-- Windows: `winget install LLVM.LLVM Kitware.CMake Ninja-build.Ninja`, plus the Visual Studio Build Tools (C++).
-  The LLVM installer does not add itself to the `PATH`: add `C:\Program Files\LLVM\bin` yourself.
-- macOS: `brew install llvm cmake ninja`, then add `$(brew --prefix llvm)/bin` to the `PATH`.
-- Linux: `apt install clangd clang-format cmake ninja-build g++`.
-
-Restart Absinthe after installing. The project must be trusted.
+Absinthe downloads `clangd` itself, after asking (not on Linux arm64: no official build). CMake and a compiler are yours to install. The project must be trusted. Restart Absinthe after installing.
 
 ## What it does
 

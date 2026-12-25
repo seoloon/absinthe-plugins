@@ -1,0 +1,18 @@
+[package]
+name = "terraform-panel"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# The IDE's crate, from a checkout beside this repository.
+absinthe-plugin-ui = { path = "../../../AbsintheIDE/crates/plugin-ui" }
+serde = { version = "1", features = ["derive"] }
+wit-bindgen = "0.57"
+
+[dev-dependencies]
+tempfile = "3"
+
+[workspace]

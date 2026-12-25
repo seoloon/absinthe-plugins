@@ -1,15 +1,21 @@
 id = "seoloon.kotlin"
 name = "Kotlin"
-version = "1.0.1"
+version = "1.1.0"
 publisher = "Seoloon"
 description = "Kotlin: completion, diagnostics, navigation and formatting (the official JetBrains kotlin-lsp, in Alpha), run a .kt or .kts file, build and test, snippets."
-api = "^1.1"
+api = "^1.8"
+wasm = "plugin.wasm"
+activation = ["files-changed"]
 icon = "icon.svg"
 
 [permissions]
+fs = ["project:read"]
+editor = true
+clipboard = true
 process = ["node"]
 
 [contributes]
+panels = [{ id = "project", title = "Kotlin", icon = "brand-kotlin", toolbar = true }]
 languages = "languages.toml"
 snippets = [{ language = "kotlin", path = "snippets/kotlin.json" }]
 commands = [

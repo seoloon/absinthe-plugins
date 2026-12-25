@@ -82,9 +82,18 @@ fn line(id: String, name: &str, color: &str, label: &str, tooltip: String) -> ab
         .child(div().flex_1().min_w(0.).truncate().text_size(12.5).child(rich([span(label)])))
 }
 
+/// The command line in a tooltip, cut: some are a whole script.
+fn shown(argv: &[&str]) -> String {
+    let line = argv.join(" ");
+    match line.char_indices().nth(80) {
+        Some((end, _)) => format!("{}…", &line[..end]),
+        None => line,
+    }
+}
+
 fn render(config: &Config, found: &[String], fr: bool) -> String {
     let word = |en: &'static str, french: &'static str| if fr { french } else { en };
-    let command = |a: &Action| -> Node { line(format!("run:{}", a.id), a.icon, "accent", if fr { a.fr } else { a.en }, a.argv.join(" ")).into() };
+    let command = |a: &Action| -> Node { line(format!("run:{}", a.id), a.icon, "accent", if fr { a.fr } else { a.en }, shown(a.argv)).into() };
     let mut items = vec![section(word("COMMANDS", "COMMANDES"))];
     items.extend(config.actions.iter().map(command));
     if !found.is_empty() {

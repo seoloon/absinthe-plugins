@@ -9,10 +9,11 @@ activation = ["files-changed"]
 icon = "icon.svg"
 
 [permissions]
+tools = true
 fs = ["project:read"]
 editor = true
 clipboard = true
-process = ["clangd", "clang-format", "cmake", "ctest"]
+process = ["clang-format", "cmake", "ctest"]
 
 [contributes]
 panels = [{ id = "project", title = "C/C++", icon = "brand-cpp", toolbar = true }]
@@ -35,3 +36,27 @@ menus = [
   { where = "editor", command = "seoloon.cpp.build", when = "language:c" },
   { where = "editor", command = "seoloon.cpp.test", when = "language:c" },
 ]
+
+[[tool]]
+id = "clangd"
+version = "23.1.0"
+[tool.windows-x64]
+url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-windows-23.1.0.zip"
+sha256 = "23412a240756a162e7b98a282f36aa2a23a88db5ce16a0cbc4fef7253768c810"
+size = 29690805
+program = "clangd_23.1.0/bin/clangd.exe"
+[tool.macos-arm64]
+url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-mac-23.1.0.zip"
+sha256 = "1082e6638223b785ca2daf0939f13afcd0bb95c84ee9a4bbaff4745365159253"
+size = 100060151
+program = "clangd_23.1.0/bin/clangd"
+[tool.macos-x64]
+url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-mac-23.1.0.zip"
+sha256 = "1082e6638223b785ca2daf0939f13afcd0bb95c84ee9a4bbaff4745365159253"
+size = 100060151
+program = "clangd_23.1.0/bin/clangd"
+[tool.linux-x64]
+url = "https://github.com/clangd/clangd/releases/download/23.1.0/clangd-linux-23.1.0.zip"
+sha256 = "e53b1a96196095faedb7642cf64964f7fb9ad4a0c1f00dd2c172a3d9dcbafdfd"
+size = 117949007
+program = "clangd_23.1.0/bin/clangd"

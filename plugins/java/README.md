@@ -21,3 +21,8 @@ The project must be trusted. Restart Absinthe after installing. The first openin
 - Absinthe does not add the imports a completion asks for: use the quick fix on the unresolved name.
 - Completions insert the name without argument placeholders.
 - No debugger. Build and test look for the project at the root of the workspace.
+
+## Project panel
+
+A Java button on the tool bar opens a panel with the project's commands and its files (pom.xml, build.gradle, build.gradle.kts, settings.gradle, settings.gradle.kts).
+Needs Absinthe's plugin API 1.8.

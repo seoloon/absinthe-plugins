@@ -25,3 +25,8 @@ Vue support for Absinthe.
 - The language server stays on version 2: version 3 needs a TypeScript bridge that only the editor can provide.
 - TypeScript 5 is required (`typescript/lib`).
 - In a `.ts` file, an imported `.vue` component is only typed through the `*.vue` declaration of the project.
+
+## Project panel
+
+A Vue button on the tool bar opens a panel with the project's commands and its files (package.json, vite.config.ts, vite.config.js, vue.config.js, tsconfig.json).
+Needs Absinthe's plugin API 1.8.

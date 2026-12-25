@@ -12,22 +12,22 @@ tab_size = 4
 # `.venv` per sub-folder needs root markers.
 [[server]]
 id = "basedpyright"
-command = "uvx"
-args = ["--from", "basedpyright", "basedpyright-langserver", "--stdio"]
+tool = "uv"
+args = ["tool", "run", "--from", "basedpyright", "basedpyright-langserver", "--stdio"]
 languages = ["python"]
 root_markers = []
 settings = { basedpyright = { analysis = { typeCheckingMode = "standard" } } }
 
 [[server]]
 id = "ruff"
-command = "uvx"
-args = ["ruff", "server"]
+tool = "uv"
+args = ["tool", "run", "ruff", "server"]
 languages = ["python"]
 root_markers = []
 
 # The debugged program runs with the project's environment, debugpy laid over it.
 [[debugger]]
 type = "python"
-command = "uv"
+tool = "uv"
 args = ["run", "--with", "debugpy", "python", "-m", "debugpy.adapter"]
 extensions = ["py", "pyw"]
