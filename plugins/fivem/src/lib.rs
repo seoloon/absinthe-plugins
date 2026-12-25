@@ -2,13 +2,17 @@
 
 wit_bindgen::generate!({ world: "plugin-v2", path: "../../wit" });
 
+mod live;
+mod natives;
 mod resources;
 
 use std::cell::RefCell;
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use absinthe::plugin::host;
-use absinthe_plugin_ui::{button, div, entry, icon, log, menu, rich, span, view, Div, Event, Node, Style, Styled};
+use absinthe_plugin_ui::{button, div, entry, icon, input, log, menu, rich, span, switch, table, view, Div, Event, Node, Style, Styled, TableRow};
+use live::{Player, ScriptError, Stamp};
 use resources::Resource;
 use serde_json::Value;
 
@@ -18,6 +22,13 @@ const CONSOLE: usize = 500;
 /// Timers: read the resources again, show the console's new lines.
 const SCAN: u32 = 1;
 const FLUSH: u32 = 2;
+/// Asks the running server who is there.
+const POLL: u32 = 3;
+const POLL_MS: u32 = 4000;
+/// Generated, never committed: its `.gitignore` leaves everything out.
+const NATIVES: &str = ".fivem/natives";
+const ERRORS: usize = 30;
+const HISTORY: usize = 10;
 
 #[derive(Default)]
 struct State {
@@ -28,6 +39,20 @@ struct State {
     flushing: bool,
     /// The resource whose problems are unfolded.
     unfolded: Option<String>,
+    /// The code of each resource as last seen (name → stamp); empty before the first look.
+    stamps: BTreeMap<String, Stamp>,
+    errors: Vec<ScriptError>,
+    /// Commands typed, the last first.
+    history: Vec<String>,
+    players: Vec<Player>,
+    /// Resources the server says it runs, and its places.
+    running: Option<Vec<String>>,
+    places: Option<u32>,
+    socket: Option<u32>,
+    /// Errors not yet in « Problèmes ».
+    new_errors: bool,
+    /// The next view empties the command field.
+    empty_field: bool,
 }
 
 thread_local! {
@@ -59,7 +84,20 @@ fn label(text: &str) -> Div {
     div().flex_1().min_w(0.).truncate().text_size(12.5).child(rich([span(text)]))
 }
 
-fn render(found: &[Resource], state: &State, fr: bool, project: &str) -> String {
+/// What the panel shows besides the resources, read from the project and the storage.
+#[derive(Default)]
+struct Shown {
+    natives: bool,
+    auto: bool,
+    /// The server's console can be written to: started here, or a password is known.
+    command: bool,
+}
+
+fn section(title: String) -> Node {
+    div().h(24.).flex_row().flex_none().items_center().px(8.).text_size(11.).font_semibold().text_color("muted").child(rich([span(title)])).into()
+}
+
+fn render(found: &[Resource], state: &State, shown: &Shown, fr: bool, project: &str) -> String {
     let t = |en: &'static str, french: &'static str| if fr { french } else { en };
     let running = state.server.is_some();
     let server: Node = div()
@@ -72,10 +110,19 @@ fn render(found: &[Resource], state: &State, fr: bool, project: &str) -> String 
         .child(label(if running { t("Server running", "Serveur lancé") } else { t("Server stopped", "Serveur arrêté") }))
         .child(if running { button("stop", t("Stop", "Arrêter")).icon("player-pause").danger() } else { button("start", t("Start", "Démarrer")).icon("player-play").primary() })
         .into();
+    let auto: Node = div().flex_row().flex_none().items_center().px(8.).child(switch("auto", t("Auto restart", "Redémarrage auto")).checked(shown.auto)).into();
     let mut rows: Vec<Node> = Vec::new();
+    if !shown.natives && !found.is_empty() {
+        rows.push(div().flex_row().flex_none().px(8.).child(button("natives", t("Native completion", "Activer les natives")).icon("sparkles")).into());
+    }
     for r in found {
         let name = resources::name(r, project);
-        let (mark, color) = if r.issues.is_empty() { ("package", "muted") } else { ("alert-triangle", "warning") };
+        let up = state.running.as_ref().is_some_and(|all| all.iter().any(|n| n == name));
+        let (mark, color) = match (r.issues.is_empty(), up) {
+            (false, _) => ("alert-triangle", "warning"),
+            (true, true) => ("player-play", "success"),
+            (true, false) => ("package", "muted"),
+        };
         let mut entries = vec![
             entry("open", t("Open the manifest", "Ouvrir le manifeste")).icon("file-text"),
             entry("reveal", t("Reveal in the IDE explorer", "Afficher dans l’explorateur de l’IDE")).icon("list-tree"),
@@ -101,37 +148,90 @@ fn render(found: &[Resource], state: &State, fr: bool, project: &str) -> String 
     if found.is_empty() {
         rows.push(div().px(8.).text_size(12.5).text_color("muted").child(rich([span(t("No resource (fxmanifest.lua) in this project.", "Aucune ressource (fxmanifest.lua) dans ce projet."))])).into());
     }
-    let mut list = div().id("list").flex_col().px(8.).children(rows);
+    if !state.errors.is_empty() {
+        rows.push(section(format!("{} ({})", t("SCRIPT ERRORS", "ERREURS DE SCRIPT"), state.errors.len())));
+        for (i, e) in state.errors.iter().enumerate().rev() {
+            let at = format!("{}/{}:{}", e.resource, e.file, e.line + 1);
+            rows.push(row(format!("error:{i}")).tooltip(format!("{at} — {}", e.message)).child(icon("alert-circle").color("danger")).child(label(&format!("{at} {}", e.message))).into());
+        }
+    }
     let console = !state.console.is_empty();
+    let mut list = div().id("list").flex_col().px(8.).children(rows);
     list = if console { list.max_h(260.).overflow_scroll().flex_none() } else { list.flex_1() };
-    let mut items = vec![server, list.into()];
-    if console {
+    let mut items = vec![server, auto, list.into()];
+    if running && state.running.is_some() {
+        let places = state.places.map_or_else(String::new, |p| format!("/{p}"));
+        items.push(section(format!("{} ({}{places})", t("PLAYERS", "JOUEURS"), state.players.len())));
+        if !state.players.is_empty() {
+            let rows = state.players.iter().map(|p| TableRow { id: p.id.to_string(), cells: vec![p.id.to_string(), p.name.clone(), format!("{} ms", p.ping)] });
+            items.push(table("players", ["ID", t("Name", "Nom"), "Ping"], rows));
+        }
+    }
+    if !state.console.is_empty() {
         items.push(log("console", state.console.iter().map(String::as_str)).fill());
+    }
+    if shown.command {
+        let field = input("command").placeholder(t("Server command… (Enter)", "Commande du serveur… (Entrée)"));
+        items.push(if state.empty_field { field.value("") } else { field });
     }
     let mut view = view(items).header([
         button("create", "").icon("plus").ghost().tooltip(t("New resource", "Nouvelle ressource")),
         button("refresh", "").icon("refresh").ghost().tooltip(t("Check again", "Vérifier à nouveau")),
-        menu(
-            "options",
-            button("options-button", "").icon("dots").ghost().tooltip(t("Server options", "Options du serveur")),
-            [
-                entry("fxserver", t("Choose FXServer…", "Choisir FXServer…")).icon("server"),
-                entry("password", t("Set the RCON password…", "Définir le mot de passe RCON…")).icon("key"),
-                entry("clear", t("Clear the console", "Vider la console")).icon("trash"),
-            ],
-        ),
+        menu("options", button("options-button", "").icon("dots").ghost().tooltip(t("Server options", "Options du serveur")), options(state, fr)),
     ]);
     view.style = Some(Style::default().p(0.).gap(6.));
     view.to_json()
+}
+
+fn options(state: &State, fr: bool) -> Vec<absinthe_plugin_ui::MenuEntry> {
+    let t = |en: &'static str, french: &'static str| if fr { french } else { en };
+    let mut entries = vec![
+        entry("fxserver", t("Choose FXServer…", "Choisir FXServer…")).icon("server"),
+        entry("password", t("Set the RCON password…", "Définir le mot de passe RCON…")).icon("key"),
+        entry("natives", t("Install or update native completion", "Installer ou mettre à jour les natives")).icon("sparkles"),
+        entry("clear", t("Clear the console and errors", "Vider la console et les erreurs")).icon("trash"),
+    ];
+    if !state.history.is_empty() {
+        entries.push(absinthe_plugin_ui::separator_entry());
+        entries.extend(state.history.iter().enumerate().map(|(i, c)| entry(format!("again:{i}"), c.clone()).icon("refresh")));
+    }
+    entries
 }
 
 fn found() -> Vec<Resource> {
     resources::scan(Path::new(ROOT))
 }
 
+fn auto_restart() -> bool {
+    host::storage_get("auto-restart").as_deref() != Some("off")
+}
+
+/// The project's `server.cfg`, when there is one.
+fn server_cfg() -> String {
+    config().and_then(|c| std::fs::read_to_string(Path::new(ROOT).join(c)).ok()).unwrap_or_default()
+}
+
+/// The setting's port, else `server.cfg`'s, else FiveM's.
+fn port() -> u16 {
+    let set = host::setting_get("rcon-port").and_then(|p| p.trim().parse().ok()).filter(|p| *p != 0);
+    set.or_else(|| live::cfg_value(&server_cfg(), "endpoint_add_tcp")?.rsplit(':').next()?.parse().ok()).unwrap_or(30120)
+}
+
+/// The remote console's password: the one typed here, else `server.cfg`'s.
+fn known_password() -> Option<String> {
+    host::secret_get("rcon").ok().flatten().filter(|p| !p.is_empty()).or_else(|| live::cfg_value(&server_cfg(), "rcon_password"))
+}
+
 fn drawn(found: &[Resource]) -> String {
     let (fr, project) = context();
-    STATE.with_borrow(|s| render(found, s, fr, &project))
+    let shown = Shown {
+        natives: Path::new(ROOT).join(NATIVES).join("runtime.lua").is_file(),
+        auto: auto_restart(),
+        command: STATE.with_borrow(|s| s.server.is_some()) || (!found.is_empty() && known_password().is_some()),
+    };
+    let view = STATE.with_borrow(|s| render(found, s, &shown, fr, &project));
+    STATE.with_borrow_mut(|s| s.empty_field = false);
+    view
 }
 
 fn post() {
@@ -141,6 +241,8 @@ fn post() {
 /// The resources read again: their problems to « Problèmes », their number to the icon.
 fn check() -> Vec<Resource> {
     let found = found();
+    // First: a restarted resource's errors leave « Problèmes » with it.
+    restart_changed(&found);
     let fr = context().0;
     say(host::clear_diagnostics());
     for r in found.iter().filter(|r| !r.issues.is_empty()) {
@@ -151,12 +253,102 @@ fn check() -> Vec<Resource> {
             .collect();
         say(host::publish_diagnostics(&r.manifest, &list));
     }
+    publish_errors(&found);
     host::set_badge(PANEL, found.iter().map(|r| r.issues.len() as u32).sum());
     found
 }
 
+/// Where a script error is, from the project.
+fn error_file(found: &[Resource], e: &ScriptError, project: &str) -> Option<String> {
+    let r = found.iter().find(|r| resources::name(r, project) == e.resource)?;
+    let file = if r.path.is_empty() { e.file.clone() } else { format!("{}/{}", r.path, e.file) };
+    Path::new(ROOT).join(&file).is_file().then_some(file)
+}
+
+fn diagnostic(line: u32, severity: host::Severity, message: String) -> host::Diagnostic {
+    host::Diagnostic { start_line: line, start_character: 0, end_line: line, end_character: 200, severity, message, code: None }
+}
+
+/// The console's errors to « Problèmes », one list a file.
+fn publish_errors(found: &[Resource]) {
+    let project = context().1;
+    let mut files: BTreeMap<String, Vec<host::Diagnostic>> = BTreeMap::new();
+    for e in STATE.with_borrow(|s| s.errors.clone()) {
+        if let Some(file) = error_file(found, &e, &project) {
+            files.entry(file).or_default().push(diagnostic(e.line, host::Severity::Error, e.message));
+        }
+    }
+    for (file, list) in files {
+        say(host::publish_diagnostics(&file, &list));
+    }
+}
+
+/// The resources saved since the last look are restarted on the server.
+fn restart_changed(found: &[Resource]) {
+    let project = context().1;
+    let now: BTreeMap<String, Stamp> = found.iter().map(|r| (resources::name(r, &project).to_string(), live::stamp(&Path::new(ROOT).join(&r.path)))).collect();
+    let (before, running, own) = STATE.with_borrow_mut(|s| (std::mem::replace(&mut s.stamps, now.clone()), s.running.clone(), s.server.is_some()));
+    if before.is_empty() || !auto_restart() || !(own || known_password().is_some()) {
+        return;
+    }
+    let commands = live::restarts(&before, &now, running.as_deref());
+    STATE.with_borrow_mut(|s| s.errors.retain(|e| !commands.iter().any(|c| c.ends_with(&format!(" {}", e.resource)))));
+    for command in commands {
+        send(&command);
+    }
+}
+
+fn get(path: &str) -> Option<Vec<u8>> {
+    let request = host::Request { method: "GET".into(), url: format!("http://127.0.0.1:{}/{path}", port()), headers: vec![], body: None };
+    host::fetch(&request).ok().filter(|r| r.status == 200).map(|r| r.body)
+}
+
+fn poll() {
+    let info = get("info.json").and_then(|b| live::info(&b));
+    let players = info.as_ref().and_then(|_| get("players.json")).and_then(|b| live::players(&b));
+    STATE.with_borrow_mut(|s| {
+        (s.running, s.places) = info.map_or((None, None), |(r, p)| (Some(r), p));
+        s.players = players.unwrap_or_default();
+    });
+}
+
+/// The natives from FiveM's own files, and `.luarc.json` so that the language server reads them.
+fn install_natives() {
+    let download = |url: &str| -> Result<Vec<u8>, String> {
+        let request = host::Request { method: "GET".into(), url: url.into(), headers: vec![], body: None };
+        match host::fetch(&request) {
+            Ok(r) if r.status == 200 => Ok(r.body),
+            Ok(r) => Err(format!("HTTP {}", r.status)),
+            Err(e) => Err(format!("{e:?}")),
+        }
+    };
+    let written = (|| -> Result<usize, String> {
+        let sources = [download(natives::SOURCES[0])?, download(natives::SOURCES[1])?];
+        let (files, count) = natives::generate(&[&sources[0], &sources[1]])?;
+        // What a former version wrote under other names would be read too.
+        if let Ok(old) = std::fs::read_dir(Path::new(ROOT).join(NATIVES)) {
+            for stale in old.flatten().filter_map(|e| e.file_name().into_string().ok()).filter(|n| !files.iter().any(|f| f.0 == *n)) {
+                host::write_file(&format!("{NATIVES}/{stale}"), b"---@meta\n").map_err(|e| format!("{e:?}"))?;
+            }
+        }
+        let put = |path: String, text: &str| host::write_file(&path, text.as_bytes()).map_err(|e| format!("{e:?}"));
+        put(".fivem/.gitignore".into(), "*\n")?;
+        for (name, body) in &files {
+            put(format!("{NATIVES}/{name}"), body)?;
+        }
+        let existing = std::fs::read_to_string(Path::new(ROOT).join(".luarc.json")).ok();
+        let config = natives::luarc(existing.as_deref(), NATIVES).map_err(|e| format!(".luarc.json: {e}"))?;
+        put(".luarc.json".into(), &config)?;
+        Ok(count)
+    })();
+    match written {
+        Ok(count) => host::notify(&format!("FiveM: {count} {}", word("natives ready. Restart the Lua server if completion does not follow.", "natives prêtes. Redémarrez le serveur Lua si la complétion ne suit pas."))),
+        Err(e) => host::notify(&format!("FiveM: {}: {e}", word("natives not installed", "natives non installées"))),
+    }
+}
+
 fn password(ask: bool) -> Option<String> {
-    let kept = host::secret_get("rcon").ok().flatten().filter(|p| !p.is_empty());
+    let kept = known_password();
     if kept.is_some() && !ask {
         return kept;
     }
@@ -171,11 +363,39 @@ fn send(command: &str) {
         return say(host::write_stdin(id, format!("{command}\n").as_bytes()));
     }
     let Some(password) = password(false) else { return };
-    let port = host::setting_get("rcon-port").and_then(|p| p.trim().parse().ok()).unwrap_or(30120);
-    match host::connect(host::Protocol::Udp, "127.0.0.1", port) {
-        Ok(socket) => say(host::send(socket, &resources::rcon(&password, command))),
+    // One socket at a time, left open: the answer may come in several pieces.
+    if let Some(old) = STATE.with_borrow_mut(|s| s.socket.take()) {
+        let _ = host::close(old);
+    }
+    match host::connect(host::Protocol::Udp, "127.0.0.1", port()) {
+        Ok(socket) => {
+            STATE.with_borrow_mut(|s| s.socket = Some(socket));
+            say(host::send(socket, &resources::rcon(&password, command)));
+        }
         Err(e) => say(Err(e)),
     }
+}
+
+/// A line typed in the panel.
+fn typed(command: &str) {
+    let command = command.trim();
+    if command.is_empty() {
+        return;
+    }
+    STATE.with_borrow_mut(|s| {
+        s.history.retain(|c| c != command);
+        s.history.insert(0, command.to_string());
+        s.history.truncate(HISTORY);
+        push(s, format!("> {command}"));
+        s.empty_field = true;
+    });
+    send(command);
+}
+
+fn push(s: &mut State, line: String) {
+    s.console.push(line);
+    let extra = s.console.len().saturating_sub(CONSOLE);
+    s.console.drain(..extra);
 }
 
 fn choose_server() -> Option<String> {
@@ -205,7 +425,10 @@ fn start() {
                 s.server = Some(id);
                 s.console = vec![format!("> FXServer +exec {file}")];
                 s.partial.clear();
+                s.errors.clear();
+                s.running = None;
             });
+            host::set_timer(POLL, POLL_MS, false);
             say(host::set_status("server", word("FiveM: running", "FiveM : lancé"), None, Some("seoloon.fivem.open")));
         }
         Err(e) => say(Err(e)),
@@ -238,15 +461,41 @@ fn act(event: &Event, found: &[Resource], project: &str) -> bool {
             "fxserver" => drop(choose_server()),
             "password" => drop(password(true)),
             "clear" => {
-                STATE.with_borrow_mut(|s| s.console.clear());
+                STATE.with_borrow_mut(|s| {
+                    s.console.clear();
+                    s.errors.clear();
+                });
                 return true;
             }
-            _ => {}
+            "natives" => {
+                install_natives();
+                return true;
+            }
+            other => {
+                let again = other.strip_prefix("again:").and_then(|i| i.parse::<usize>().ok());
+                if let Some(command) = again.and_then(|i| STATE.with_borrow(|s| s.history.get(i).cloned())) {
+                    typed(&command);
+                    return true;
+                }
+            }
         }
         return false;
     }
     match event.id.as_str() {
-        "refresh" => return true,
+        "refresh" => {
+            // A server started another way is looked at on demand.
+            poll();
+            return true;
+        }
+        "natives" => {
+            install_natives();
+            return true;
+        }
+        "auto" => {
+            let on = !auto_restart();
+            say(host::storage_set("auto-restart", Some(if on { "on" } else { "off" })));
+            return true;
+        }
         "create" => create(),
         "start" => start(),
         "stop" => {
@@ -255,6 +504,15 @@ fn act(event: &Event, found: &[Resource], project: &str) -> bool {
             }
         }
         id => {
+            if let Some(i) = id.strip_prefix("error:").and_then(|i| i.parse::<usize>().ok()) {
+                if let Some(e) = STATE.with_borrow(|s| s.errors.get(i).cloned()) {
+                    match error_file(found, &e, project) {
+                        Some(file) => say(host::open_file(&file, e.line, 0)),
+                        None => host::notify(word("FiveM: this file is not in the project.", "FiveM : ce fichier n’est pas dans le projet.")),
+                    }
+                }
+                return false;
+            }
             if let Some((i, path)) = id.strip_prefix("issue:").and_then(|s| s.split_once(':')) {
                 let at = found.iter().find(|r| r.path == path).and_then(|r| Some((r, r.issues.get(i.parse::<usize>().ok()?)?)));
                 if let Some((r, issue)) = at {
@@ -275,6 +533,7 @@ fn act(event: &Event, found: &[Resource], project: &str) -> bool {
                 "copy" => say(host::clipboard_write(&format!("ensure {name}"))),
                 // `ensure` starts a resource, or restarts it when it runs; `refresh` first for a new one.
                 "restart" => {
+                    STATE.with_borrow_mut(|s| s.errors.retain(|e| e.resource != name));
                     send("refresh");
                     send(&format!("ensure {name}"));
                 }
@@ -283,7 +542,7 @@ fn act(event: &Event, found: &[Resource], project: &str) -> bool {
             }
         }
     }
-    matches!(event.id.as_str(), "start")
+    event.id == "start"
 }
 
 /// The command `check-resource`: the problems of the resource the active file is in.
@@ -321,12 +580,17 @@ impl Guest for FiveM {
                 let value: Value = serde_json::from_str(&args).unwrap_or(Value::Null);
                 report(value.get("file").and_then(Value::as_str).unwrap_or(""))
             }
+            "natives" => {
+                install_natives();
+                Ok(String::new())
+            }
             other => Err(format!("unknown command {other}")),
         }
     }
 
     fn on_event(kind: String, _path: String) {
         if kind == "files-changed" || kind == "project-opened" {
+            // One timer: a burst of saves is one look.
             host::set_timer(SCAN, 500, false);
         }
     }
@@ -336,6 +600,14 @@ impl Guest for FiveM {
         let _ = host::storage_set("context", Some(&format!("{}\n{}", event.context.locale, event.context.project)));
         match event.event.as_str() {
             "open" => Some(drawn(&check())),
+            "submit" if event.id == "command" => {
+                typed(event.value("command"));
+                Some(drawn(&found()))
+            }
+            "change" if event.id == "auto" => {
+                act(&event, &[], &event.context.project);
+                Some(drawn(&found()))
+            }
             "click" | "menu" => {
                 let found = found();
                 act(&event, &found, &event.context.project).then(|| drawn(&check()))
@@ -346,8 +618,23 @@ impl Guest for FiveM {
 
     fn on_timer(id: u32) {
         if id == FLUSH {
-            STATE.with_borrow_mut(|s| s.flushing = false);
-            return post();
+            let new = STATE.with_borrow_mut(|s| {
+                s.flushing = false;
+                std::mem::take(&mut s.new_errors)
+            });
+            let found = found();
+            if new {
+                publish_errors(&found);
+            }
+            return host::post_to_panel(PANEL, &drawn(&found));
+        }
+        if id == POLL {
+            if STATE.with_borrow(|s| s.server.is_some()) {
+                poll();
+                host::set_timer(POLL, POLL_MS, false);
+                post();
+            }
+            return;
         }
         let found = check();
         host::post_to_panel(PANEL, &drawn(&found));
@@ -358,10 +645,17 @@ impl Guest for FiveM {
             s.partial.push_str(&String::from_utf8_lossy(&data));
             while let Some(end) = s.partial.find('\n') {
                 let line: String = s.partial.drain(..=end).collect();
-                s.console.push(resources::plain(line.trim_end_matches('\n')));
+                let line = resources::plain(line.trim_end_matches('\n'));
+                if let Some(error) = live::script_error(&line) {
+                    if !s.errors.contains(&error) {
+                        s.errors.push(error);
+                        let extra = s.errors.len().saturating_sub(ERRORS);
+                        s.errors.drain(..extra);
+                        s.new_errors = true;
+                    }
+                }
+                push(s, line);
             }
-            let extra = s.console.len().saturating_sub(CONSOLE);
-            s.console.drain(..extra);
             if s.partial.len() > 8000 {
                 s.partial.clear();
             }
@@ -373,6 +667,8 @@ impl Guest for FiveM {
         STATE.with_borrow_mut(|s| {
             if s.server == Some(id) {
                 s.server = None;
+                (s.running, s.places) = (None, None);
+                s.players.clear();
                 s.console.push(format!("> {} ({})", word("Server stopped", "Serveur arrêté"), code.map_or_else(|| "-".into(), |c| c.to_string())));
             }
         });
@@ -380,17 +676,44 @@ impl Guest for FiveM {
         post();
     }
 
-    fn on_socket_data(id: u32, data: Vec<u8>) {
+    fn on_socket_data(_id: u32, data: Vec<u8>) {
         // The remote console's answer: `\xff\xff\xff\xffprint …`.
         let text = String::from_utf8_lossy(data.get(4..).unwrap_or_default()).into_owned();
-        let text = resources::plain(text.strip_prefix("print ").unwrap_or(&text).trim());
-        if !text.is_empty() {
-            host::notify(&format!("FiveM: {text}"));
-        }
-        say(host::close(id));
+        let text = resources::plain(text.strip_prefix("print ").unwrap_or(&text));
+        STATE.with_borrow_mut(|s| {
+            for line in text.lines().filter(|l| !l.trim().is_empty()) {
+                push(s, line.to_string());
+            }
+            flush_soon(s);
+        });
     }
 
     fn on_socket_closed(_id: u32) {}
 }
 
 export!(FiveM);
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_panel_shows_what_the_server_says() {
+        let resource = Resource { path: "resources/shop".into(), manifest: "resources/shop/fxmanifest.lua".into(), issues: vec![] };
+        let state = State {
+            server: Some(1),
+            running: Some(vec!["shop".into()]),
+            places: Some(48),
+            players: vec![Player { id: 1, name: "Ana".into(), ping: 20 }],
+            errors: vec![ScriptError { resource: "shop".into(), file: "a.lua".into(), line: 2, message: "boom".into() }],
+            history: vec!["status".into()],
+            empty_field: true,
+            ..State::default()
+        };
+        let view = render(&[resource], &state, &Shown { natives: false, auto: true, command: true }, true, "p");
+        for wanted in ["JOUEURS (1/48)", "Ana", "shop/a.lua:3 boom", "\"command\"", "again:0", "natives", "player-play"] {
+            assert!(view.contains(wanted), "{wanted}: {view}");
+        }
+        serde_json::from_str::<absinthe_plugin_ui::View>(&view).unwrap();
+    }
+}

@@ -1,8 +1,8 @@
 id = "seoloon.fivem"
 name = "FiveM Resource Tools"
-version = "1.0.0"
+version = "1.1.0"
 publisher = "Seoloon"
-description = "FiveM in the IDE: resources checked as you type, the server and its console, restart a resource in one click, snippets."
+description = "FiveM in the IDE: native completion, resources checked and restarted as you save, the server with its console, players and script errors."
 api = "^1.8"
 activation = ["project-opened", "files-changed"]
 icon = "icon.svg"
@@ -15,12 +15,13 @@ diagnostics = true
 status-bar = true
 clipboard = true
 secrets = true
-network = ["localhost"]
+network = ["localhost", "runtime.fivem.net"]
 
 [contributes]
 panels = [{ id = "resources", title = "FiveM", icon = "car", toolbar = true }]
 commands = [
   { id = "seoloon.fivem.open", title = "FiveM: resources and server", panel = "resources" },
+  { id = "seoloon.fivem.natives", title = "FiveM: install or update native completion", wasm = true },
   { id = "seoloon.fivem.check-resource", title = "FiveM: check the current resource", wasm = true },
 ]
 menus = [
@@ -38,6 +39,6 @@ title_fr = "Chemin de server.cfg dans le projet (vide : trouvé automatiquement)
 [[setting]]
 id = "rcon-port"
 type = "number"
-default = 30120
-title = "Server port, for the remote console (RCON)"
-title_fr = "Port du serveur, pour la console à distance (RCON)"
+default = 0
+title = "Server port (0: read from server.cfg)"
+title_fr = "Port du serveur (0 : lu dans server.cfg)"
