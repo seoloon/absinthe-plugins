@@ -30,6 +30,9 @@ checkout beside this one (`../AbsintheIDE`). The panel elements are described in
 
 ## Publishing a plugin
 
+`.\publish-all.ps1` publishes everything whose version is not in `index.json` yet, asks for the password once and
+pushes (`-DryRun` only builds and packs). The rest of this section is about one plugin.
+
 Keep the private key and password in `D:\DEV\_release-keys`:
 
 - `absinthe-plugins.key`
