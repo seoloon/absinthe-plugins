@@ -19,3 +19,39 @@ type = "coreclr"
 command = "netcoredbg"
 args = ["--interpreter=vscode"]
 extensions = ["cs"]
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "csharp"
+label = "C#"
+files = ["*.csproj", "*.sln", "*.slnx", "*.cs"]
+version = [{ file = "global.json", regex = '"version"\s*:\s*"([0-9.]+)"' }]
+
+[[stack.package_manager]]
+name = "nuget"
+files = ["*.csproj"]
+lockfiles = ["packages.lock.json"]
+
+[[stack.script]]
+when = "*.csproj"
+run = ["dotnet", "run"]
+
+[[stack.script]]
+when = "*.csproj"
+run = ["dotnet", "build"]
+
+[[stack.script]]
+when = "*.sln"
+run = ["dotnet", "test"]
+
+[[stack.tool]]
+program = "dotnet"
+label = ".NET SDK"
+
+[[stack.tool]]
+program = "csharp-ls"
+label = "csharp-ls"
+
+[[stack.tool]]
+program = "netcoredbg"
+label = "netcoredbg"

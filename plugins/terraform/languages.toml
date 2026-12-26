@@ -19,3 +19,27 @@ tool = "terraform-ls"
 args = ["serve"]
 languages = ["terraform", "terraform-vars"]
 root_markers = []
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "terraform"
+label = "Terraform"
+files = ["*.tf", "*.tfvars"]
+version = [{ file = "versions.tf", regex = 'required_version\s*=\s*"[^0-9"]*([0-9.]+)' }, { file = "main.tf", regex = 'required_version\s*=\s*"[^0-9"]*([0-9.]+)' }]
+
+[[stack.package_manager]]
+name = "terraform"
+files = [".terraform.lock.hcl"]
+lockfiles = [".terraform.lock.hcl"]
+
+[[stack.script]]
+when = ".terraform.lock.hcl"
+run = ["terraform", "validate"]
+
+[[stack.script]]
+when = ".terraform.lock.hcl"
+run = ["terraform", "plan"]
+
+[[stack.tool]]
+program = "terraform"
+label = "Terraform"

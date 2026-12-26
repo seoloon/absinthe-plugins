@@ -24,3 +24,23 @@ tool = "clangd"
 args = ["--background-index", "--clang-tidy", "--header-insertion=iwyu", "--pch-storage=memory"]
 languages = ["cpp", "c"]
 root_markers = []
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "cpp"
+label = "C / C++"
+files = ["CMakeLists.txt", "*.cpp", "*.cc", "*.cxx", "*.c"]
+version = [{ file = "CMakeLists.txt", regex = 'CMAKE_CXX_STANDARD\s+([0-9]+)' }]
+
+[[stack.package_manager]]
+name = "vcpkg"
+files = ["vcpkg.json"]
+
+[[stack.package_manager]]
+name = "conan"
+files = ["conanfile.txt", "conanfile.py"]
+lockfiles = ["conan.lock"]
+
+[[stack.tool]]
+program = "cmake"
+label = "CMake"

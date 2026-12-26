@@ -15,3 +15,10 @@ languages = ["astro"]
 root_markers = ["package.json"]
 workspace_markers = ["pnpm-workspace.yaml", { file = "package.json", contains = "\"workspaces\"" }]
 init_options = { typescript = { tsdk = "{root}/node_modules/typescript/lib" } }
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "astro"
+label = "Astro"
+files = ["astro.config.mjs", "astro.config.ts", "astro.config.js", "*.astro"]
+version = [{ file = "package.json", regex = '"astro"\s*:\s*"[^0-9"]*([0-9]+)' }]

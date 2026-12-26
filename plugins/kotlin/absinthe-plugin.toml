@@ -1,9 +1,9 @@
 id = "seoloon.kotlin"
 name = "Kotlin"
-version = "1.1.0"
+version = "1.2.0"
 publisher = "Seoloon"
 description = "Kotlin: completion, diagnostics, navigation and formatting (the official JetBrains kotlin-lsp, in Alpha), run a .kt or .kts file, build and test, snippets."
-api = "^1.8"
+api = "^1.9"
 wasm = "plugin.wasm"
 activation = ["files-changed"]
 icon = "icon.svg"

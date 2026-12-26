@@ -18,3 +18,35 @@ root_markers = ["Package.swift", ".git"]
 type = "swift"
 command = "lldb-dap"
 extensions = ["swift"]
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "swift"
+label = "Swift"
+files = ["Package.swift", "*.swift"]
+version = [{ file = ".swift-version", regex = '([0-9][0-9.]*)' }, { file = "Package.swift", regex = 'swift-tools-version:\s*([0-9.]+)' }]
+
+[[stack.package_manager]]
+name = "swiftpm"
+files = ["Package.swift"]
+lockfiles = ["Package.resolved"]
+
+[[stack.script]]
+when = "Package.swift"
+run = ["swift", "build"]
+
+[[stack.script]]
+when = "Package.swift"
+run = ["swift", "test"]
+
+[[stack.script]]
+when = "Package.swift"
+run = ["swift", "run"]
+
+[[stack.tool]]
+program = "swift"
+label = "Swift"
+
+[[stack.tool]]
+program = "sourcekit-lsp"
+label = "SourceKit-LSP"

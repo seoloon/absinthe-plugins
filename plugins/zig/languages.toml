@@ -13,3 +13,34 @@ id = "zls"
 command = "zls"
 languages = ["zig"]
 root_markers = []
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "zig"
+label = "Zig"
+files = ["build.zig", "build.zig.zon", "*.zig"]
+version = [{ file = ".zigversion", regex = '([0-9][0-9.]*)' }, { file = "build.zig.zon", regex = 'minimum_zig_version\s*=\s*"([0-9.]+)' }]
+
+[[stack.package_manager]]
+name = "zig"
+files = ["build.zig.zon"]
+
+[[stack.script]]
+when = "build.zig"
+run = ["zig", "build"]
+
+[[stack.script]]
+when = "build.zig"
+run = ["zig", "build", "run"]
+
+[[stack.script]]
+when = "build.zig"
+run = ["zig", "build", "test"]
+
+[[stack.tool]]
+program = "zig"
+label = "Zig"
+
+[[stack.tool]]
+program = "zls"
+label = "zls"

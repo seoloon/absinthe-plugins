@@ -23,3 +23,39 @@ command = "dlv"
 args = ["dap", "--listen=127.0.0.1:{port}"]
 tcp = true
 extensions = ["go"]
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "go"
+label = "Go"
+files = ["go.mod", "*.go"]
+version = [{ file = "go.mod", regex = '(?m)^go ([0-9.]+)' }]
+
+[[stack.package_manager]]
+name = "go"
+files = ["go.mod"]
+lockfiles = ["go.sum"]
+
+[[stack.script]]
+when = "main.go"
+run = ["go", "run", "."]
+
+[[stack.script]]
+when = "go.mod"
+run = ["go", "test", "./..."]
+
+[[stack.script]]
+when = "go.mod"
+run = ["go", "vet", "./..."]
+
+[[stack.tool]]
+program = "go"
+label = "Go"
+
+[[stack.tool]]
+program = "gopls"
+label = "gopls"
+
+[[stack.tool]]
+program = "dlv"
+label = "Delve"

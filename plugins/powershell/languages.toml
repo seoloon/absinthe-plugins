@@ -19,3 +19,13 @@ root_markers = []
 
 [server.settings.powershell.codeFormatting]
 openBraceOnSameLine = true
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "powershell"
+label = "PowerShell"
+files = ["*.ps1", "*.psm1", "*.psd1"]
+
+[[stack.tool]]
+program = "pwsh"
+label = "PowerShell 7"

@@ -1,9 +1,9 @@
 id = "seoloon.python"
 name = "Python"
-version = "1.1.0"
+version = "1.2.0"
 publisher = "Seoloon"
 description = "Python: completion and type checking (basedpyright), lint and formatting (ruff), debugging (debugpy), run and test commands, snippets. Absinthe installs uv."
-api = "^1.8"
+api = "^1.9"
 wasm = "plugin.wasm"
 activation = ["files-changed"]
 icon = "icon.svg"

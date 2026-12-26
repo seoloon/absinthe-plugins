@@ -1,9 +1,9 @@
 id = "seoloon.classic-web"
 name = "Classic Web"
-version = "1.0.2"
+version = "1.1.0"
 publisher = "Seoloon"
 description = "HTML, CSS and JavaScript: Emmet abbreviations, snippets, open the page in the browser. Completes the IDE's built-in support."
-api = "^1.1"
+api = "^1.9"
 icon = "icon.svg"
 
 [permissions]

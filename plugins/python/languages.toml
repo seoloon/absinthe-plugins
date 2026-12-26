@@ -31,3 +31,10 @@ type = "python"
 tool = "uv"
 args = ["run", "--with", "debugpy", "python", "-m", "debugpy.adapter"]
 extensions = ["py", "pyw"]
+
+# What the project analysis also looks for (API 1.9).
+[[stack]]
+id = "python"
+label = "Python"
+files = ["*.py", "*.pyw"]
+version = [{ file = ".python-version", regex = '([0-9][0-9.]*)' }]
