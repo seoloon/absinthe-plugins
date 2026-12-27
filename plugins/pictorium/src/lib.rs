@@ -91,7 +91,12 @@ fn offer(file: &str, name: &str, french: bool) {
     if !matches!(host::ask(&question, &buttons.map(String::from)), Ok(Some(0))) {
         DECLINED.with_borrow_mut(|d| d.insert(name.to_string()));
     } else if let Err(e) = host::open_terminal(manager, &args) {
-        copy(&command, &format!("{e:?} — {}", if french { "la commande est copiée." } else { "the command is copied." }));
+        // Pasted in a shell, a folder's name could run something else: copied only when every part is plain.
+        if args.iter().all(|a| project::plain(a)) {
+            copy(&command, &format!("{e:?} — {}", if french { "la commande est copiée." } else { "the command is copied." }));
+        } else {
+            say(&format!("{e:?}"));
+        }
     }
 }
 

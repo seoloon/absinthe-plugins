@@ -35,6 +35,11 @@ pub fn format_for(file: &str, package: Option<&Value>) -> Format {
     }
 }
 
+/// Means nothing to any shell.
+pub fn plain(word: &str) -> bool {
+    word.chars().all(|c| c.is_alphanumeric() || "_./@-".contains(c))
+}
+
 /// The command that adds `name` to the package in `dir`, with the manager the project's lockfile says.
 pub fn install(root: &Path, dir: &str, name: &str) -> (&'static str, Vec<String>) {
     let mut at = Some(Path::new(dir));
@@ -87,5 +92,7 @@ mod tests {
         assert!(depends(&package, "react") && !depends(&package, "lucide-react"));
         let (manager, args) = install(t.path(), &dir, "lucide-react");
         assert_eq!((manager, args.join(" ").as_str()), ("bun", "add lucide-react --cwd apps/web"));
+        assert!(args.iter().all(|a| plain(a)) && plain("@tabler/icons-react"));
+        assert!(!["a;calc", "a b", "$(x)", "a&b", "a\nb", "a'b"].into_iter().any(plain));
     }
 }
