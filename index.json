@@ -1755,33 +1755,6 @@
       ]
     },
     {
-      "id": "seoloon.hypermap",
-      "name": "HyperMap",
-      "description": "HyperJS and friends: who calls what, drawn from the code: HyperJS routes and their guards, the apps that call them and the services they use, on a map you zoom and click.",
-      "publisher": "Seoloon",
-      "repository": null,
-      "icon": {
-        "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjIxIiB5MT0iMTAiIHgyPSIzNyIgeTI9IjkwIj48c3RvcCBzdG9wLWNvbG9yPSIjNjdmZmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiMwMGJhZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MDRiZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMGIwYjBkIi8+CiAgPHBhdGggZD0iTTE2IDM0IDQ4IDIyVjk0TDE2IDEwNloiIGZpbGw9IiMyYjJmM2EiLz4KICA8cGF0aCBkPSJNNDggMjIgODAgMzRWMTA2TDQ4IDk0WiIgZmlsbD0iIzFkMjAyOSIvPgogIDxwYXRoIGQ9Ik04MCAzNCAxMTIgMjJWOTRMODAgMTA2WiIgZmlsbD0iIzJiMmYzYSIvPgogIDxwYXRoIGQ9Ik0yNCA5MEM0MiA5MiAzNiA2NiA1MiA2Mk03NiA2MkM5NCA1OCA4NiAzOCAxMDQgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhiOTNhNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIxIDgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5IDI5KSBzY2FsZSguNykiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzBiMGIwZCIgc3Ryb2tlLXdpZHRoPSI1IiBwYWludC1vcmRlcj0ic3Ryb2tlIj4KICAgIDxwYXRoIGQ9Ik0wIDkwIDE2IDI2UTIwIDEwIDM2IDEwSDQ3TDQwIDM4SDU0TDMwIDc1UTIwLjI3IDkwIDAgOTBaIi8+PHBhdGggZD0iTTAgOTAgMTYgMjZRMjAgMTAgMzYgMTBINDdMNDAgMzhINTRMMzAgNzVRMjAuMjcgOTAgMCA5MFoiIHRyYW5zZm9ybT0icm90YXRlKDE4MCA1MCA1MCkiLz4KICA8L2c+Cjwvc3ZnPgo="
-      },
-      "readme": "# HyperMap\n\nThe map of a project's APIs, made for HyperJS.\n\nWho calls what, drawn from the code, in a tab among the editors. Callers on the left, APIs in the middle, external\nservices on the right. Needs Absinthe's plugin API 1.11.\n\n- **Wheel** zooms, **drag** moves.\n- **Click an app**: it goes in the middle with its routes, its callers and what it calls. The list under the map gives\n  each route's guards (`.use(…)`) and callers, and each call; a click opens the code.\n- **Broken calls**: calls to an `/api`, `/v1` or `/dl` route that does not exist.\n\nHyperJS routes are read from the code (`new Hyper({ prefix })`, chains, `route.get(…)`, a local helper that makes\nroutes, mounted sub-apps); so are Next.js, axum, Express, Fastify and Hono routes. Nothing is run.\n\n## Components\n\nWhat an app serves without writing it has its own card, linked to the app that mounts it:\n\n- **Better Auth**: the endpoints of the installed packages (`node_modules`), for itself and for each plugin the setup\n  calls. A plugin shipped as its own package shows all it declares, sub-plugins left unused included.\n- **Health** (`@hyper/health`): `/livez`, `/readyz`, `/healthz`.\n\n## Several repositories\n\nOpen the folder that holds them. An `apicity.yml` there (APIcity's format: `apps`, `externals`, `links`, `ignore`)\nnames the apps and says what the code does not; its path is a setting. Without it, each folder with a `package.json`\nor a `Cargo.toml` is an app, and usual services are recognised.\n\n## Limits\n\nOther HyperJS components that add routes are not listed.\nA route whose path is built at run time is not seen.\n",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "api": "^1.11",
-          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.hypermap-1.0.0/seoloon.hypermap-1.0.0.absplugin",
-          "sha256": "06358c567ac3654452c3bd0f225f72e0ca621c0234bf23f1b10c9d9c7003d474",
-          "size": 705285,
-          "permissions": [
-            "fs:project:read",
-            "editor"
-          ],
-          "dependencies": {},
-          "revoked": null
-        }
-      ]
-    },
-    {
       "id": "seoloon.pictorium",
       "name": "Pictorium",
       "description": "Lucide, Tabler, Phosphor, Heroicons, Material Symbols and Radix in one searchable browser; click to write the icon in your code, import and package included.",

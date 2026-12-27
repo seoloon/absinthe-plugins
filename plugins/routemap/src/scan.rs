@@ -8,7 +8,7 @@ use std::sync::OnceLock;
 use regex::Regex;
 use serde::Deserialize;
 
-use crate::components;
+use crate::{components, rust};
 
 const MOST_FILES: usize = 6_000;
 
@@ -177,22 +177,6 @@ pub(crate) fn braces(path: &str) -> String {
     re!(r":(\w+)").replace_all(path, "{${1}}").into_owned()
 }
 
-/// The text up to the parenthesis closing the call already open.
-fn call_body(text: &str, from: usize) -> &str {
-    let mut depth = 1;
-    for (i, c) in text[from..].char_indices() {
-        match c {
-            '(' => depth += 1,
-            ')' => depth -= 1,
-            _ => {}
-        }
-        if depth == 0 {
-            return &text[from..from + i];
-        }
-    }
-    &text[from..]
-}
-
 /// The names given to `.use(…)` between a route and its handler.
 fn guards(chain: &str) -> Vec<String> {
     let end = chain.find(".handle(").unwrap_or(chain.len());
@@ -270,14 +254,6 @@ pub fn extract_routes(file: &str, text: &str, patterns: &[String]) -> Vec<Route>
             }
         }
     } else if file.ends_with(".rs") {
-        for c in re!(r#"\.route\(\s*"([^"]+)"\s*,"#).captures_iter(text) {
-            let whole = c.get(0).unwrap();
-            let methods: BTreeSet<&str> = re!(r"\b(get|post|put|patch|delete|any)(?:_method)?\s*\(").captures_iter(call_body(text, whole.end())).map(|m| m.get(1).unwrap().as_str()).collect();
-            if methods.is_empty() {
-                out.push(route("any", braces(&c[1]), whole.start()));
-            }
-            out.extend(methods.iter().map(|m| route(m, braces(&c[1]), whole.start())));
-        }
     } else if re!(r"\bnew Hyper\b|\broute\.(?:get|post|put|patch|delete|head|options)\(").is_match(text) {
         out.extend(hyper_routes(text, file));
     } else {
@@ -446,16 +422,19 @@ pub fn scan(config: &Config, root: &Path) -> Map {
         }).collect();
         let prefixes = mounted(&read);
         let shown = |file: &str| join(&a.dir, file);
-        let routes = read.iter().flat_map(|(file, text)| {
-            let prefix = a.mounts.iter().find(|m| file.contains(&m.files)).map(|m| m.prefix.clone()).or_else(|| prefixes.get(file).cloned()).unwrap_or_default();
-            extract_routes(file, text, &a.route_patterns).into_iter().map(move |mut r| {
-                r.path = format!("{prefix}{}", r.path);
-                if r.path.len() > 1 && r.path.ends_with('/') {
-                    r.path.pop();
-                }
-                r.file = shown(&r.file);
-                r
-            }).collect::<Vec<_>>()
+        let found = read.iter().flat_map(|(file, text)| {
+            let prefix = prefixes.get(file).cloned().unwrap_or_default();
+            extract_routes(file, text, &a.route_patterns).into_iter().map(move |r| (prefix.clone(), r))
+        });
+        let routes = found.chain(rust::routes(&read)).map(|(read_prefix, mut r)| {
+            // A prefix the description gives wins over the one read.
+            let prefix = a.mounts.iter().find(|m| r.file.contains(&m.files)).map_or(read_prefix, |m| m.prefix.clone());
+            r.path = format!("{prefix}{}", r.path);
+            if r.path.len() > 1 && r.path.ends_with('/') {
+                r.path.pop();
+            }
+            r.file = shown(&r.file);
+            r
         }).collect();
         map.apps.push(App { name: a.name.clone(), external: false, routes, host: None });
         sources.push(read.into_iter().map(|(file, text)| Source { file, text }).collect());
@@ -619,6 +598,52 @@ mod tests {
         let links: Vec<String> = map.links.iter().map(|l| format!("{}>{} {}", l.from, l.to, l.path)).collect();
         assert_eq!(links, ["api>Resend Resend", "web>api /api/v1/license/activation", "web>api /users/{id}"]);
         assert_eq!(map.broken.iter().map(|b| (b.path.as_str(), b.line)).collect::<Vec<_>>(), [("/api/v1/gone", 2)]);
+    }
+
+    #[test]
+    fn axum_prefixes_follow_nest_and_merge_across_modules() {
+        let dir = tempfile::tempdir().unwrap();
+        write(dir.path(), "Cargo.toml", "");
+        write(dir.path(), "src/http/router.rs", r#"
+const DL: &str = "/dl";
+fn admin(state: &S) -> Router<S> {
+    Router::new().merge(crate::audit::router()).route("/me", get(me))
+}
+pub fn build_router(state: S) -> Router {
+    let v1 = crate::public::router()
+        .layer(limit('{'));
+    let dl = crate::public::download::router();
+    let push = Router::new().route("/cdn-stats", post(push));
+    Router::new()
+        .route("/healthz", get(healthz))
+        .merge(push)
+        .nest("/v1", v1)
+        .nest(DL, dl)
+        .nest("/admin/api", admin(&state))
+        .nest("/api", Router::new().route("/{id}/envelope", post(ingest)))
+}
+"#);
+        write(dir.path(), "src/public/mod.rs", "pub mod download;\npub fn router() -> Router {\n    Router::new()\n        .route(\"/\", get(root))\n        .route(\"/catalog\", get(catalog))\n}\n");
+        write(dir.path(), "src/public/download.rs", "pub fn router() -> Router {\n    Router::new().route(\"/{app}\", get(file))\n}\n");
+        write(dir.path(), "src/audit.rs", "pub fn router() -> Router {\n    Router::new().route(\"/audit\", get(list))\n}\n");
+        let map = scan(&guess(dir.path(), "p"), dir.path());
+        let mut routes: Vec<String> = map.apps[0].routes.iter().map(|r| format!("{} {} {}:{}", r.method, r.path, r.file, r.line + 1)).collect();
+        routes.sort();
+        assert_eq!(routes, [
+            "GET /admin/api/audit src/audit.rs:2",
+            "GET /admin/api/me src/http/router.rs:4",
+            "GET /dl/{app} src/public/download.rs:2",
+            "GET /healthz src/http/router.rs:12",
+            "GET /v1 src/public/mod.rs:4",
+            "GET /v1/catalog src/public/mod.rs:5",
+            "POST /api/{id}/envelope src/http/router.rs:17",
+            "POST /cdn-stats src/http/router.rs:10",
+        ]);
+
+        // A prefix written in the description wins over the one read.
+        let mut config = guess(dir.path(), "p");
+        config.apps[0].mounts = vec![Mount { files: "audit".into(), prefix: "/x".into() }];
+        assert!(scan(&config, dir.path()).apps[0].routes.iter().any(|r| r.path == "/x/audit"));
     }
 
     #[test]

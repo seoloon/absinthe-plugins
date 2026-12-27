@@ -2,6 +2,7 @@
 
 pub mod components;
 pub mod layout;
+pub mod rust;
 pub mod scan;
 
 use std::cell::RefCell;
@@ -130,7 +131,22 @@ fn render(state: &State, french: bool) -> String {
         items.push(canvas("map", drawing.width, drawing.height, drawing.shapes).pointer().zoomable());
         let list: Vec<Node> = rows(state, french).into_iter().map(|r| r.0).collect();
         if !list.is_empty() {
-            items.push(div().id("details").flex_col().flex_none().max_h(230.).overflow_scroll().p(6.).children(list).into());
+            // A framed panel of its own: its title and columns stay, only the rows scroll.
+            let (title, last) = if state.broken {
+                (t("Broken calls", "Appels cassés"), t("Where", "Où"))
+            } else {
+                (t("Routes and calls", "Routes et appels"), t("Guards · callers", "Protections · appelants"))
+            };
+            let column = |text: &str| div().text_size(11.).font_semibold().text_color("muted").child(rich([span(text)]));
+            let head = div().flex_row().flex_none().items_center().gap(10.).px(18.).py(6.).bg("hover")
+                .child(column(t("Method", "Méthode")).w(52.).flex_none())
+                .child(column(t("Path", "Chemin")).flex_1())
+                .child(column(last).flex_none());
+            let panel = div().flex_col().flex_none().mx(10.).my(10.).border_1().border_color("border").rounded(8.).bg("surface").overflow_hidden()
+                .child(div().flex_none().px(12.).py(8.).text_size(12.5).font_semibold().child(rich([span(format!("{title} · {}", list.len()))])))
+                .child(head)
+                .child(div().id("details").flex_col().flex_none().max_h(220.).overflow_scroll().p(6.).children(list));
+            items.push(panel.into());
         }
     }
     let mut view = view(items).header(header);
@@ -161,7 +177,7 @@ fn read(project: &str) {
 
 fn open(file: &str, at: u32) {
     if let Err(e) = host::open_file(file, at, 0) {
-        host::notify(&format!("HyperMap: {e:?}"));
+        host::notify(&format!("RouteMap: {e:?}"));
     }
 }
 
@@ -196,9 +212,9 @@ fn act(event: &Event, french: bool) -> bool {
     true
 }
 
-struct HyperMap;
+struct RouteMap;
 
-impl Guest for HyperMap {
+impl Guest for RouteMap {
     fn activate() -> Result<(), String> {
         Ok(())
     }
@@ -230,7 +246,7 @@ impl Guest for HyperMap {
     fn on_socket_closed(_id: u32) {}
 }
 
-export!(HyperMap);
+export!(RouteMap);
 
 #[cfg(test)]
 mod tests {

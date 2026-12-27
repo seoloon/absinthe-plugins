@@ -1,6 +1,6 @@
-# HyperMap
+# RouteMap
 
-The map of a project's APIs, made for HyperJS.
+The map of a project's APIs: HyperJS, axum and friends.
 
 Who calls what, drawn from the code, in a tab among the editors. Callers on the left, APIs in the middle, external
 services on the right. Needs Absinthe's plugin API 1.11.
@@ -12,6 +12,9 @@ services on the right. Needs Absinthe's plugin API 1.11.
 
 HyperJS routes are read from the code (`new Hyper({ prefix })`, chains, `route.get(…)`, a local helper that makes
 routes, mounted sub-apps); so are Next.js, axum, Express, Fastify and Hono routes. Nothing is run.
+
+In Rust, `.nest` and `.merge` are followed across functions and files, so each route has its full address. A
+`mounts` prefix in `apicity.yml` wins over the one read.
 
 ## Components
 

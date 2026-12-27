@@ -5,9 +5,9 @@ fn main() {
     let root = Path::new(&a[1]);
     let config = match a.get(2) {
         Some(file) => serde_yaml::from_str(&std::fs::read_to_string(file).unwrap()).unwrap(),
-        None => hypermap::scan::guess(root, "project"),
+        None => routemap::scan::guess(root, "project"),
     };
-    let map = hypermap::scan::scan(&config, root);
+    let map = routemap::scan::scan(&config, root);
     for app in &map.apps {
         for r in &app.routes {
             println!("R {} {} {} [{}] {}:{}", app.name, r.method, r.path, r.guards.join(" "), r.file, r.line + 1);
