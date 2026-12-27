@@ -1,0 +1,26 @@
+[package]
+name = "pictorium"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The IDE's crate, from a checkout beside this repository.
+absinthe-plugin-ui = { path = "../../../AbsintheIDE/crates/plugin-ui" }
+base64 = "0.22"
+flate2 = "1"
+serde_json = "1"
+wit-bindgen = "0.57"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[workspace]
+
+[dev-dependencies]
+tempfile = "3"

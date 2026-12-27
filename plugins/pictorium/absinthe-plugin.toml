@@ -1,0 +1,21 @@
+id = "seoloon.pictorium"
+name = "Pictorium"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "Lucide, Tabler, Phosphor, Heroicons, Material Symbols and Radix in one searchable browser; click to write the icon in your code, import and package included."
+api = "^1.11"
+icon = "icon.svg"
+wasm = "plugin.wasm"
+activation = []
+
+[permissions]
+fs = ["project:read"]
+editor = true
+documents = ["read", "write"]
+clipboard = true
+# Only to install an icon package, after asking, in a terminal you see.
+process = ["bun", "pnpm", "yarn", "npm"]
+
+[contributes]
+panels = [{ id = "browser", title = "Pictorium", icon = "panel.svg", toolbar = true, location = "right" }]
+commands = [{ id = "seoloon.pictorium.open", title = "Pictorium: icons", panel = "browser" }]
