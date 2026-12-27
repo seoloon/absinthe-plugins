@@ -1,9 +1,10 @@
 id = "seoloon.go"
 name = "Go"
-version = "1.2.0"
+version = "1.3.0"
 publisher = "Seoloon"
 description = "Go: completion, diagnostics, lint (staticcheck) and formatting (gopls), debugging (Delve), run and test commands, snippets. Needs Go on the PATH, then gopls and dlv (install commands included)."
-api = "^1.9"
+api = "^1.10"
+requires = ["go", "gopls"]
 wasm = "plugin.wasm"
 activation = ["files-changed"]
 icon = "icon.svg"

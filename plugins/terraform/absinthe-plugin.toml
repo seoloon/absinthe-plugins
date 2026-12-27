@@ -1,9 +1,10 @@
 id = "seoloon.terraform"
 name = "Terraform"
-version = "1.2.0"
+version = "1.3.0"
 publisher = "Seoloon"
 description = "Terraform: completion and validation (terraform-ls), init, validate, plan and format commands, snippets. Absinthe installs the language server; commands need terraform on the PATH."
-api = "^1.9"
+api = "^1.10"
+requires = ["terraform"]
 wasm = "plugin.wasm"
 activation = ["files-changed"]
 icon = "icon.svg"
