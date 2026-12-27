@@ -1,0 +1,15 @@
+id = "seoloon.jetbrains"
+name = "JetBrains"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "The colours of the JetBrains IDEs: Dark, Light, Islands Dark and Islands Light."
+api = "^1.0"
+icon = "icon.svg"
+
+[contributes]
+themes = [
+  { id = "jetbrains-dark", label = "JetBrains Dark", kind = "dark", tokens = "themes/dark.json" },
+  { id = "jetbrains-light", label = "JetBrains Light", kind = "light", tokens = "themes/light.json" },
+  { id = "jetbrains-islands-dark", label = "JetBrains Islands Dark", kind = "dark", tokens = "themes/islands-dark.json" },
+  { id = "jetbrains-islands-light", label = "JetBrains Islands Light", kind = "light", tokens = "themes/islands-light.json" },
+]
