@@ -16,16 +16,22 @@ SETS = {
 TAGS = {"g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon", "defs", "mask", "clipPath", "symbol", "use", "linearGradient", "radialGradient", "stop"}
 
 
+# No `style` and no `on…`.
+ATTRIBUTES = {"clip-rule", "cx", "cy", "d", "fill", "fill-rule", "height", "href", "id", "mask", "opacity", "r", "rx", "ry", "stroke", "stroke-linecap", "stroke-linejoin", "stroke-width", "transform", "width", "x", "y"}
+
+
 def check(name, body):
     assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name), f"name: {name}"
     assert "{" not in body and "}" not in body and "<!" not in body and "<?" not in body, name
     for node in ET.fromstring(f"<svg xmlns:xlink='x'>{body}</svg>").iter():
         assert node.tag == "svg" or node.tag in TAGS, f"{name}: <{node.tag}>"
         for key, value in node.attrib.items():
-            key = key.split("}")[-1].lower()
-            assert not key.startswith("on") and "javascript:" not in value.lower(), f"{name}: {key}"
-            assert key != "href" or value.startswith("#"), f"{name}: {value}"
-            assert "url(" not in value or value.startswith("url(#"), f"{name}: {value}"
+            key = key.split("}")[-1]
+            assert key in ATTRIBUTES, f"{name}: attribute {key}"
+            assert "\\" not in value and "javascript:" not in value.lower(), f"{name}: {key}"
+            assert key != "href" or re.fullmatch(r"#[\w-]+", value), f"{name}: {value}"
+            assert "url(" not in value.lower() or re.fullmatch(r"url\(#[\w-]+\)", value), f"{name}: {value}"
+
 
 for name, (version, digest) in SETS.items():
     with urllib.request.urlopen(f"https://cdn.jsdelivr.net/npm/@iconify-json/{name}@{version}/icons.json") as r:
@@ -41,6 +47,7 @@ for name, (version, digest) in SETS.items():
         body = v["body"].replace("\n", " ").replace("\t", " ")
         w, h = v.get("width", wide), v.get("height", high)
         check(icon, body)
+        assert all(type(n) is int and 0 < n <= 65535 for n in (w, h)), f"{icon}: size {w!r} {h!r}"
         size = "" if (w, h) == (wide, high) else f"{w} {h}\t"
         lines.append(f"{icon}\t{size}{body}")
     with open(f"data/{name}.gz", "wb") as out:
