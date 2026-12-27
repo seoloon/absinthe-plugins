@@ -8,6 +8,8 @@ use std::sync::OnceLock;
 use regex::Regex;
 use serde::Deserialize;
 
+use crate::components;
+
 const MOST_FILES: usize = 6_000;
 
 #[derive(Deserialize, Default, Debug, Clone)]
@@ -88,6 +90,8 @@ pub struct App {
     pub name: String,
     pub external: bool,
     pub routes: Vec<Route>,
+    /// A component: the app that mounts it.
+    pub host: Option<String>,
 }
 
 #[derive(Clone, Debug)]
@@ -125,7 +129,7 @@ macro_rules! re {
     }};
 }
 
-fn line_at(text: &str, index: usize) -> u32 {
+pub(crate) fn line_at(text: &str, index: usize) -> u32 {
     text[..index].matches('\n').count() as u32
 }
 
@@ -134,7 +138,7 @@ fn blank(s: &str) -> String {
 }
 
 /// `//` and `/* */` erased, strings kept, lines kept.
-fn strip_comments(text: &str) -> String {
+pub(crate) fn strip_comments(text: &str) -> String {
     re!(r#"("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|//[^\n]*|/\*[\s\S]*?\*/"#)
         .replace_all(text, |c: &regex::Captures| c.get(1).map_or_else(|| blank(&c[0]), |s| s.as_str().to_string()))
         .into_owned()
@@ -169,7 +173,7 @@ fn strip_rust_tests(text: &str) -> String {
     out
 }
 
-fn braces(path: &str) -> String {
+pub(crate) fn braces(path: &str) -> String {
     re!(r":(\w+)").replace_all(path, "{${1}}").into_owned()
 }
 
@@ -295,7 +299,7 @@ pub fn extract_routes(file: &str, text: &str, patterns: &[String]) -> Vec<Route>
     out
 }
 
-fn join(dir: &str, relative: &str) -> String {
+pub(crate) fn join(dir: &str, relative: &str) -> String {
     let mut parts: Vec<&str> = dir.split('/').filter(|p| !p.is_empty()).collect();
     for p in relative.split('/') {
         match p {
@@ -453,15 +457,33 @@ pub fn scan(config: &Config, root: &Path) -> Map {
                 r
             }).collect::<Vec<_>>()
         }).collect();
-        map.apps.push(App { name: a.name.clone(), external: false, routes });
+        map.apps.push(App { name: a.name.clone(), external: false, routes, host: None });
         sources.push(read.into_iter().map(|(file, text)| Source { file, text }).collect());
+    }
+
+    // After the apps: their places match the description's.
+    let mut mounts = Vec::new();
+    for (a, src) in config.apps.iter().zip(&sources) {
+        for found in components::find(root, &a.dir, src.iter().map(|s| (s.file.as_str(), s.text.as_str()))) {
+            let name = if config.apps.len() > 1 { format!("{} · {}", found.name, a.name) } else { found.name.to_string() };
+            let at = found.routes.first().map(|r| (r.file.clone(), r.line));
+            // The catch-all an app writes to mount it is the component's.
+            if let Some(host) = map.apps.iter_mut().find(|h| h.name == a.name) {
+                host.routes.retain(|r| !found.routes.iter().any(|c| c.path == r.path));
+            }
+            mounts.push((a.name.clone(), name.clone(), at));
+            map.apps.push(App { name, external: false, routes: found.routes, host: Some(a.name.clone()) });
+        }
     }
 
     let ignore: Vec<Regex> = config.ignore.iter().filter_map(|p| Regex::new(p).ok()).collect();
     let mut links: BTreeMap<(String, String, String, bool), Vec<(String, u32)>> = BTreeMap::new();
     for (index, (a, src)) in config.apps.iter().zip(&sources).enumerate() {
         let own = &map.apps[index];
-        let targets: Vec<&App> = map.apps.iter().filter(|t| a.talks_to.as_ref().is_none_or(|to| t.name == a.name || to.contains(&t.name))).collect();
+        let targets: Vec<&App> = map.apps.iter().filter(|t| {
+            let owner = t.host.as_ref().unwrap_or(&t.name);
+            a.talks_to.as_ref().is_none_or(|to| *owner == a.name || to.contains(owner))
+        }).collect();
         for Source { file, text } in src {
             let shown = join(&a.dir, file);
             let bases: Vec<&str> = a.bases.iter().filter(|b| file.contains(&b.files)).map(|b| b.base.as_str()).collect();
@@ -491,7 +513,9 @@ pub fn scan(config: &Config, root: &Path) -> Map {
                         hits.retain(|h| h.0 == a.name);
                     }
                     // An app naming its own route does not call it for sure: it takes a fetch or a UI file.
-                    if hits[0].0 != a.name || lit.sure || file.ends_with("sx") {
+                    // Its own components are its own routes too.
+                    let own_route = hits[0].0 == a.name || map.apps.iter().any(|t| t.name == hits[0].0 && t.host.as_ref() == Some(&a.name));
+                    if !own_route || lit.sure || file.ends_with("sx") {
                         for h in &hits {
                             let at = links.entry((a.name.clone(), h.0.to_string(), h.1.to_string(), false)).or_default();
                             if !at.contains(&(shown.clone(), lit.line)) {
@@ -522,15 +546,21 @@ pub fn scan(config: &Config, root: &Path) -> Map {
             }
         }
         if links.keys().any(|k| k.1 == external.name) {
-            map.apps.push(App { name: external.name.clone(), external: true, routes: Vec::new() });
+            map.apps.push(App { name: external.name.clone(), external: true, routes: Vec::new(), host: None });
         }
     }
     for d in &config.links {
         let route = d.route.as_deref().and_then(|r| r.split_once(' '));
-        let to = map.apps.iter().find(|a| a.name == d.to);
-        if to.is_some_and(|to| route.is_none_or(|(m, p)| to.routes.iter().any(|r| r.method == m && r.path == p))) {
-            links.entry((d.from.clone(), d.to.clone(), route.map_or_else(|| d.label.clone(), |r| r.1.to_string()), true)).or_default();
+        // A described route may now be a component's.
+        let to = map.apps.iter().filter(|a| a.name == d.to || a.host.as_ref() == Some(&d.to)).find(|a| {
+            route.is_none_or(|(m, p)| a.routes.iter().any(|r| (r.method == m || r.method == "ANY") && r.path == p))
+        });
+        if let Some(to) = to {
+            links.entry((d.from.clone(), to.name.clone(), route.map_or_else(|| d.label.clone(), |r| r.1.to_string()), true)).or_default();
         }
+    }
+    for (host, name, at) in mounts {
+        links.entry((host, name.clone(), name, true)).or_default().extend(at);
     }
     map.links = links.into_iter().map(|((from, to, path, declared), evidence)| Link { from, to, path, declared, evidence }).collect();
     map
@@ -589,5 +619,21 @@ mod tests {
         let links: Vec<String> = map.links.iter().map(|l| format!("{}>{} {}", l.from, l.to, l.path)).collect();
         assert_eq!(links, ["api>Resend Resend", "web>api /api/v1/license/activation", "web>api /users/{id}"]);
         assert_eq!(map.broken.iter().map(|b| (b.path.as_str(), b.line)).collect::<Vec<_>>(), [("/api/v1/gone", 2)]);
+    }
+
+    #[test]
+    fn components_are_drawn_with_the_endpoints_of_the_installed_packages() {
+        let dir = tempfile::tempdir().unwrap();
+        write(dir.path(), "package.json", "{}");
+        write(dir.path(), "src/auth.ts", "import { betterAuth } from \"better-auth\"\nimport { admin, jwt } from \"better-auth/plugins\"\nexport const auth = betterAuth({ plugins: [admin()] })\n");
+        write(dir.path(), "src/app.ts", "import { health } from \"@hyper/health\"\nexport default new Hyper().use(health({ readinessPath: false }))\nfetch(\"/api/auth/admin/set-role\")\n");
+        write(dir.path(), "node_modules/better-auth/dist/plugins/admin/routes.mjs", "const a = createAuthEndpoint(\"/admin/set-role\", {\n\tmethod: \"POST\",\n}, f)\n");
+        write(dir.path(), "node_modules/better-auth/dist/plugins/jwt/index.mjs", "createAuthEndpoint(\"/jwks\", { method: \"GET\" }, f)");
+        let map = scan(&guess(dir.path(), "p"), dir.path());
+        let drawn: Vec<String> = map.apps.iter().filter(|a| a.host.is_some()).map(|a| format!("{}: {}", a.name, a.routes.iter().map(|r| r.path.as_str()).collect::<Vec<_>>().join(" "))).collect();
+        // `jwt` is imported but not called.
+        assert_eq!(drawn, ["Better Auth: /api/auth/{*all} /api/auth/admin/set-role", "Health: /livez /healthz"]);
+        let links: Vec<String> = map.links.iter().map(|l| format!("{}>{} {}", l.from, l.to, l.path)).collect();
+        assert_eq!(links, ["p>Better Auth /api/auth/admin/set-role", "p>Better Auth Better Auth", "p>Health Health"]);
     }
 }

@@ -13,6 +13,14 @@ services on the right. Needs Absinthe's plugin API 1.11.
 HyperJS routes are read from the code (`new Hyper({ prefix })`, chains, `route.get(…)`, a local helper that makes
 routes, mounted sub-apps); so are Next.js, axum, Express, Fastify and Hono routes. Nothing is run.
 
+## Components
+
+What an app serves without writing it has its own card, linked to the app that mounts it:
+
+- **Better Auth**: the endpoints of the installed packages (`node_modules`), for itself and for each plugin the setup
+  calls. A plugin shipped as its own package shows all it declares, sub-plugins left unused included.
+- **Health** (`@hyper/health`): `/livez`, `/readyz`, `/healthz`.
+
 ## Several repositories
 
 Open the folder that holds them. An `apicity.yml` there (APIcity's format: `apps`, `externals`, `links`, `ignore`)
@@ -21,5 +29,5 @@ or a `Cargo.toml` is an app, and usual services are recognised.
 
 ## Limits
 
-Routes added by a HyperJS component (`health`, `better-auth`…) are not listed: they are not written in the project.
+Other HyperJS components that add routes are not listed.
 A route whose path is built at run time is not seen.

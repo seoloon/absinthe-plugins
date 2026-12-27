@@ -1,5 +1,6 @@
 //! « API map »: who calls what in the project, drawn from its code.
 
+pub mod components;
 pub mod layout;
 pub mod scan;
 
@@ -100,14 +101,16 @@ fn render(state: &State, french: bool) -> String {
     if let Some(e) = &state.error {
         items.push(div().px(16.).py(8.).text_size(12.).text_color("danger").child(rich([span(e.clone())])).into());
     }
-    let internal = map.apps.iter().filter(|a| !a.external);
+    let internal = map.apps.iter().filter(|a| !a.external && a.host.is_none());
     let routes: usize = internal.clone().map(|a| a.routes.len()).sum();
     if internal.count() == 0 {
         let why = t("No app found: open a folder with a package.json or a Cargo.toml, or describe them in apicity.yml.", "Aucune application trouvée : ouvrez un dossier avec un package.json ou un Cargo.toml, ou décrivez-les dans apicity.yml.");
         items.push(div().flex_col().flex_1().items_center().justify_center().gap(10.).child(icon("route").color("muted")).child(note(why)).into());
     } else {
-        let apps = map.apps.iter().filter(|a| !a.external).count();
-        let summary = format!("{apps} {} · {routes} routes · {} {} · {} {}", t("apps", "applications"), map.apps.len() - apps, t("services", "services"), map.links.len(), t("links", "liens"));
+        let apps = map.apps.iter().filter(|a| !a.external && a.host.is_none()).count();
+        let components = map.apps.iter().filter(|a| a.host.is_some()).count();
+        let services = map.apps.iter().filter(|a| a.external).count();
+        let summary = format!("{apps} {} · {routes} routes · {components} {} · {services} services · {} {}", t("apps", "applications"), t("components", "composants"), map.links.len(), t("links", "liens"));
         let title = state.focus.clone().unwrap_or_else(|| t("Whole map", "Vue d’ensemble").to_string());
         items.push(
             div()
@@ -239,7 +242,7 @@ mod tests {
     fn a_click_isolates_an_app_and_its_routes_lead_to_the_code() {
         let route = Route { method: "GET".into(), path: "/api/x".into(), file: "api/a.ts".into(), line: 3, guards: vec!["member".into()] };
         let map = Map {
-            apps: vec![App { name: "web".into(), external: false, routes: vec![] }, App { name: "api".into(), external: false, routes: vec![route] }],
+            apps: vec![App { name: "web".into(), external: false, routes: vec![], host: None }, App { name: "api".into(), external: false, routes: vec![route], host: None }],
             links: vec![Link { from: "web".into(), to: "api".into(), path: "/api/x".into(), declared: false, evidence: vec![] }],
             broken: vec![],
         };

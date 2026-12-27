@@ -14,6 +14,9 @@ const HEAD: f32 = 56.;
 const PIN: f32 = 26.;
 const MARGIN: f32 = 40.;
 const TITLES: f32 = 34.;
+/// In the whole map, a component hangs under its app: this much closer, and indented.
+const TUCK: f32 = 10.;
+const INDENT: f32 = 26.;
 /// shortcut: routes beyond this are counted, not drawn (the list under the map has them all).
 const MOST_PINS: usize = 30;
 const PALETTE: [&str; 8] = ["#a3e635", "#60a5fa", "#f472b6", "#fbbf24", "#34d399", "#a78bfa", "#fb923c", "#22d3ee"];
@@ -52,7 +55,7 @@ pub fn method_color(method: &str) -> &'static str {
 fn kind(a: &App) -> usize {
     match () {
         _ if a.external => 2,
-        _ if a.routes.is_empty() => 0,
+        _ if a.routes.is_empty() && a.host.is_none() => 0,
         _ => 1,
     }
 }
@@ -104,7 +107,9 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
     let focus = focus.filter(|f| map.apps.iter().any(|a| a.name == *f));
     // `(from, to, route aimed at)` → paths called, declared only.
     let mut wires: BTreeMap<(&str, &str, &str), (BTreeSet<&str>, bool)> = BTreeMap::new();
-    for l in map.links.iter().filter(|l| l.from != l.to) {
+    // In the whole map that one is drawn as the tie between the two cards.
+    let mounts = |from: &str, to: &str| focus.is_none() && map.apps.iter().any(|a| a.name == to && a.host.as_deref() == Some(from));
+    for l in map.links.iter().filter(|l| l.from != l.to && !mounts(&l.from, &l.to)) {
         if focus.is_some_and(|f| l.from != f && l.to != f) {
             continue;
         }
@@ -129,11 +134,13 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
         pins.truncate(MOST_PINS);
         let w = if focus == Some(app.name.as_str()) { 420. } else { WIDTH[kind(app)] };
         let h = if pins.is_empty() { if app.external { 40. } else { HEAD } } else { HEAD + (pins.len() as f32 + if more > 0 { 1. } else { 0. }) * PIN + 10. };
-        Card { app, color: PALETTE[i % PALETTE.len()], column, pins, more, x: 0., y: 0., w, h }
+        let worn = app.host.as_ref().and_then(|h| map.apps.iter().position(|a| &a.name == h)).unwrap_or(i);
+        Card { app, color: PALETTE[worn % PALETTE.len()], column, pins, more, x: 0., y: 0., w, h }
     }).collect();
 
     // Columns side by side, each centred; a card moves toward the middle of what it links to.
-    let tall = |cards: &[Card], c: usize| cards.iter().filter(|k| k.column == c).map(|k| k.h + GAP).sum::<f32>() - GAP;
+    let hung = |k: &Card| focus.is_none() && k.app.host.is_some();
+    let tall = |cards: &[Card], c: usize| cards.iter().filter(|k| k.column == c).map(|k| k.h + if hung(k) { TUCK } else { GAP }).sum::<f32>() - GAP;
     let height = (0..3).map(|c| tall(&cards, c)).fold(HEAD, f32::max);
     let mut x = MARGIN;
     for c in 0..3 {
@@ -147,11 +154,17 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
     let stack = |cards: &mut Vec<Card>, c: usize| {
         let n = cards.iter().filter(|k| k.column == c).count();
         let gap = GAP + if n > 1 { ((height - tall(cards, c)) / (n - 1) as f32).min(48.) } else { 0. };
-        let total: f32 = cards.iter().filter(|k| k.column == c).map(|k| k.h + gap).sum::<f32>() - gap;
+        let space = |k: &Card| if hung(k) { TUCK } else { gap };
+        let total: f32 = cards.iter().filter(|k| k.column == c).map(|k| k.h + space(k)).sum::<f32>() - gap;
         let mut y = MARGIN + TITLES + (height - total) / 2.;
+        let mut first = true;
         for k in cards.iter_mut().filter(|k| k.column == c) {
+            if !first {
+                y += space(k);
+            }
+            first = false;
             k.y = y;
-            y += k.h + gap;
+            y += k.h;
         }
     };
     (0..3).for_each(|c| stack(&mut cards, c));
@@ -165,6 +178,20 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
         }).collect();
         cards.sort_by(|a, b| a.column.cmp(&b.column).then_with(|| if a.column == c { pull[&a.app.name].total_cmp(&pull[&b.app.name]) } else { std::cmp::Ordering::Equal }));
         stack(&mut cards, c);
+    }
+    if focus.is_none() {
+        // Each component right under its app, indented.
+        let (hanging, mut placed): (Vec<Card>, Vec<Card>) = cards.into_iter().partition(|k| k.app.host.is_some());
+        for mut k in hanging {
+            let host = k.app.host.clone().unwrap_or_default();
+            let after = placed.iter().rposition(|p| p.app.name == host || p.app.host.as_ref() == Some(&host));
+            if let Some(i) = after {
+                (k.column, k.x, k.w) = (placed[i].column, placed.iter().find(|p| p.app.name == host).map_or(k.x, |p| p.x + INDENT), placed.iter().find(|p| p.app.name == host).map_or(k.w, |p| p.w - INDENT));
+            }
+            placed.insert(after.map_or(placed.len(), |i| i + 1), k);
+        }
+        cards = placed;
+        stack(&mut cards, 1);
     }
 
     let mut shapes = Vec::new();
@@ -228,6 +255,13 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
         dots.push(Shape::Circle { x: end.0, y: end.1, r: 3.5, color: a.color.into() });
     }
 
+    for k in cards.iter().filter(|k| hung(k)) {
+        if let Some(host) = cards.iter().find(|h| Some(&h.app.name) == k.app.host.as_ref()) {
+            let (x, middle) = (host.x + INDENT / 2., k.y + k.h / 2.);
+            shapes.push(Shape::Path { points: vec![(x, host.y + host.h), (x, middle), (k.x, middle)], color: host.color.into(), width: Some(1.5), closed: false });
+        }
+    }
+
     for k in &cards {
         let Card { app, color, x, y, w, h, .. } = *k;
         let chosen = focus == Some(app.name.as_str());
@@ -246,7 +280,9 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
         shapes.push(text(x + 28., y + 9., name, "foreground", 14.));
         let callers = map.links.iter().filter(|l| l.to == app.name && l.from != app.name).map(|l| &l.from).collect::<BTreeSet<_>>().len();
         let called = map.links.iter().filter(|l| l.from == app.name && l.to != app.name).map(|l| &l.to).collect::<BTreeSet<_>>().len();
-        let under = if app.routes.is_empty() {
+        let under = if let Some(host) = &app.host {
+            format!("{} {host} · {}", t("component of", "composant de"), counted(app.routes.len(), "route", "route"))
+        } else if app.routes.is_empty() {
             format!("{} {called}", t("calls", "appelle"))
         } else {
             format!("{} · {}", counted(app.routes.len(), "route", "route"), counted(callers, t("caller", "appelant"), t("caller", "appelant")))
