@@ -19,7 +19,9 @@ no longer errors. Run it again after a game update.
 
 ## Server
 
-**Start** runs FXServer with `+exec server.cfg`, in the folder of that file. The first time you choose the `FXServer`
+**Start** runs FXServer with `+exec server.cfg`, in the folder of that file. `server.cfg` must be in the open project
+(at its root, in `server-data` or `txData`, or where the setting says): the server data folder is the project.
+A project that holds only mods has no **Start**: see below. The first time you choose the `FXServer`
 program, which must be **outside the project**. The project must be trusted.
 
 - **Console**, with a field to type commands; earlier ones are in the panel's menu.
@@ -28,7 +30,7 @@ program, which must be **outside the project**. The project must be trusted.
 - **Auto restart:** saving code of a running resource sends `ensure` to it (after `refresh` for a manifest or a new
   resource). `.json` files and `data` folders are not watched: resources write there. Turn it off with the switch.
 
-A server started another way (txAdmin, a service) on this computer is reached through its remote console: the
+A server started another way (by hand, txAdmin, a service) on this computer is reached through its remote console: the
 `rcon_password` of `server.cfg` is used, or the one typed from the menu (kept in the system keychain). Its console
 output and errors are not readable that way. **Check again** asks it who is there.
 

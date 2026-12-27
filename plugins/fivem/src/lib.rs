@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use absinthe::plugin::host;
-use absinthe_plugin_ui::{button, div, entry, icon, input, log, menu, rich, span, switch, table, view, Div, Event, Node, Style, Styled, TableRow};
+use absinthe_plugin_ui::{alert, button, card, div, entry, icon, input, log, menu, rich, span, switch, table, view, Div, Event, Node, Style, Styled, TableRow, Tone};
 use live::{Player, ScriptError, Stamp};
 use resources::Resource;
 use serde_json::Value;
@@ -91,6 +91,8 @@ struct Shown {
     auto: bool,
     /// The server's console can be written to: started here, or a password is known.
     command: bool,
+    /// The `server.cfg` found in the project.
+    cfg: Option<String>,
 }
 
 fn section(title: String) -> Node {
@@ -100,20 +102,45 @@ fn section(title: String) -> Node {
 fn render(found: &[Resource], state: &State, shown: &Shown, fr: bool, project: &str) -> String {
     let t = |en: &'static str, french: &'static str| if fr { french } else { en };
     let running = state.server.is_some();
-    let server: Node = div()
+    // Answering, whoever started it.
+    let up = running || state.running.is_some();
+    let status: Node = div()
         .flex_row()
         .flex_none()
         .items_center()
-        .gap(8.)
-        .px(8.)
-        .child(icon("server").color(if running { "success" } else { "muted" }))
-        .child(label(if running { t("Server running", "Serveur lancé") } else { t("Server stopped", "Serveur arrêté") }))
-        .child(if running { button("stop", t("Stop", "Arrêter")).icon("player-pause").danger() } else { button("start", t("Start", "Démarrer")).icon("player-play").primary() })
+        .gap(10.)
+        .child(icon("server").color(if up { "success" } else { "muted" }))
+        .child(
+            div()
+                .flex_col()
+                .flex_1()
+                .min_w(0.)
+                .child(div().truncate().text_size(13.).font_semibold().child(rich([span(if up { t("Server running", "Serveur lancé") } else { t("Server stopped", "Serveur arrêté") })])))
+                .child(div().truncate().text_size(11.5).text_color("muted").child(rich([span(shown.cfg.as_deref().unwrap_or(if up { t("Started outside the IDE", "Lancé hors de l’IDE") } else { t("Outside the project: start it yourself", "Hors du projet : lancez-le vous-même") }))]))),
+        )
+        .children(if running {
+            Some(button("stop", t("Stop", "Arrêter")).icon("player-pause").danger())
+        } else {
+            // Only a server of the project can be started from here.
+            (shown.cfg.is_some() && !up).then(|| button("start", t("Start", "Démarrer")).icon("player-play").primary())
+        })
         .into();
-    let auto: Node = div().flex_row().flex_none().items_center().px(8.).child(switch("auto", t("Auto restart", "Redémarrage auto")).checked(shown.auto)).into();
+    let auto: Node = div().flex_row().flex_none().items_center().child(switch("auto", t("Auto restart on save", "Redémarrage auto à l’enregistrement")).checked(shown.auto)).into();
+    let mut top: Vec<Node> = vec![card("", [status, auto], [])];
+    if shown.cfg.is_none() && !running && !shown.command {
+        top.push(alert(Tone::Info, t(
+            "Start your server as usual, then give its RCON password (rcon_password in its server.cfg): saving a resource restarts it.",
+            "Lancez votre serveur comme d’habitude, puis donnez son mot de passe RCON (rcon_password dans son server.cfg) : enregistrer une ressource la redémarre.",
+        )));
+        top.push(button("password", t("Set the RCON password…", "Définir le mot de passe RCON…")).icon("key").into());
+    }
+    let server: Node = div().flex_col().flex_none().gap(8.).p(8.).children(top).into();
     let mut rows: Vec<Node> = Vec::new();
     if !shown.natives && !found.is_empty() {
         rows.push(div().flex_row().flex_none().px(8.).child(button("natives", t("Native completion", "Activer les natives")).icon("sparkles")).into());
+    }
+    if !found.is_empty() {
+        rows.insert(0, section(format!("{} ({})", t("RESOURCES", "RESSOURCES"), found.len())));
     }
     for r in found {
         let name = resources::name(r, project);
@@ -146,7 +173,8 @@ fn render(found: &[Resource], state: &State, shown: &Shown, fr: bool, project: &
         }
     }
     if found.is_empty() {
-        rows.push(div().px(8.).text_size(12.5).text_color("muted").child(rich([span(t("No resource (fxmanifest.lua) in this project.", "Aucune ressource (fxmanifest.lua) dans ce projet."))])).into());
+        let none = div().text_size(12.5).text_color("muted").child(rich([span(t("No resource (fxmanifest.lua) in this project.", "Aucune ressource (fxmanifest.lua) dans ce projet."))]));
+        rows.push(div().flex_col().flex_none().items_center().gap(8.).py(24.).px(8.).child(icon("package").color("muted")).child(none).child(button("create", t("New resource", "Nouvelle ressource")).icon("plus")).into());
     }
     if !state.errors.is_empty() {
         rows.push(section(format!("{} ({})", t("SCRIPT ERRORS", "ERREURS DE SCRIPT"), state.errors.len())));
@@ -158,8 +186,8 @@ fn render(found: &[Resource], state: &State, shown: &Shown, fr: bool, project: &
     let console = !state.console.is_empty();
     let mut list = div().id("list").flex_col().px(8.).children(rows);
     list = if console { list.max_h(260.).overflow_scroll().flex_none() } else { list.flex_1() };
-    let mut items = vec![server, auto, list.into()];
-    if running && state.running.is_some() {
+    let mut items = vec![server, list.into()];
+    if state.running.is_some() {
         let places = state.places.map_or_else(String::new, |p| format!("/{p}"));
         items.push(section(format!("{} ({}{places})", t("PLAYERS", "JOUEURS"), state.players.len())));
         if !state.players.is_empty() {
@@ -227,6 +255,7 @@ fn drawn(found: &[Resource]) -> String {
     let shown = Shown {
         natives: Path::new(ROOT).join(NATIVES).join("runtime.lua").is_file(),
         auto: auto_restart(),
+        cfg: config(),
         command: STATE.with_borrow(|s| s.server.is_some()) || (!found.is_empty() && known_password().is_some()),
     };
     let view = STATE.with_borrow(|s| render(found, s, &shown, fr, &project));
@@ -301,6 +330,14 @@ fn restart_changed(found: &[Resource]) {
 fn get(path: &str) -> Option<Vec<u8>> {
     let request = host::Request { method: "GET".into(), url: format!("http://127.0.0.1:{}/{path}", port()), headers: vec![], body: None };
     host::fetch(&request).ok().filter(|r| r.status == 200).map(|r| r.body)
+}
+
+/// Asks who is there, then again while a server answers.
+fn watch() {
+    poll();
+    if STATE.with_borrow(|s| s.server.is_some() || s.running.is_some()) {
+        host::set_timer(POLL, POLL_MS, false);
+    }
 }
 
 fn poll() {
@@ -407,7 +444,7 @@ fn choose_server() -> Option<String> {
 /// `server.cfg`: the setting's, else the first at most two folders down.
 fn config() -> Option<String> {
     if let Some(set) = host::setting_get("server-cfg").filter(|s| !s.is_empty()) {
-        return Some(set.replace('\\', "/"));
+        return Some(set.replace('\\', "/")).filter(|p| Path::new(ROOT).join(p).is_file());
     }
     let root = Path::new(ROOT);
     ["", "server-data", "txData"].iter().map(|d| if d.is_empty() { "server.cfg".to_string() } else { format!("{d}/server.cfg") }).find(|p| root.join(p).is_file())
@@ -431,7 +468,10 @@ fn start() {
             host::set_timer(POLL, POLL_MS, false);
             say(host::set_status("server", word("FiveM: running", "FiveM : lancé"), None, Some("seoloon.fivem.open")));
         }
-        Err(e) => say(Err(e)),
+        Err(e) => host::notify(&format!(
+            "FiveM: {} ({e:?})",
+            word("FXServer did not start. The program must be outside the project, and the project trusted. Choose it again from the panel's menu.", "FXServer n’a pas démarré. Le programme doit être hors du projet, et le projet approuvé. Rechoisissez-le depuis le menu du panneau.")
+        )),
     }
 }
 
@@ -483,8 +523,7 @@ fn act(event: &Event, found: &[Resource], project: &str) -> bool {
     }
     match event.id.as_str() {
         "refresh" => {
-            // A server started another way is looked at on demand.
-            poll();
+            watch();
             return true;
         }
         "natives" => {
@@ -494,6 +533,10 @@ fn act(event: &Event, found: &[Resource], project: &str) -> bool {
         "auto" => {
             let on = !auto_restart();
             say(host::storage_set("auto-restart", Some(if on { "on" } else { "off" })));
+            return true;
+        }
+        "password" => {
+            password(true);
             return true;
         }
         "create" => create(),
@@ -599,7 +642,10 @@ impl Guest for FiveM {
         let event = Event::parse(&message)?;
         let _ = host::storage_set("context", Some(&format!("{}\n{}", event.context.locale, event.context.project)));
         match event.event.as_str() {
-            "open" => Some(drawn(&check())),
+            "open" => {
+                watch();
+                Some(drawn(&check()))
+            }
             "submit" if event.id == "command" => {
                 typed(event.value("command"));
                 Some(drawn(&found()))
@@ -629,9 +675,8 @@ impl Guest for FiveM {
             return host::post_to_panel(PANEL, &drawn(&found));
         }
         if id == POLL {
-            if STATE.with_borrow(|s| s.server.is_some()) {
-                poll();
-                host::set_timer(POLL, POLL_MS, false);
+            if STATE.with_borrow(|s| s.server.is_some() || s.running.is_some()) {
+                watch();
                 post();
             }
             return;
@@ -710,10 +755,25 @@ mod tests {
             empty_field: true,
             ..State::default()
         };
-        let view = render(&[resource], &state, &Shown { natives: false, auto: true, command: true }, true, "p");
+        let view = render(&[resource], &state, &Shown { natives: false, auto: true, command: true, cfg: Some("server.cfg".into()) }, true, "p");
         for wanted in ["JOUEURS (1/48)", "Ana", "shop/a.lua:3 boom", "\"command\"", "again:0", "natives", "player-play"] {
             assert!(view.contains(wanted), "{wanted}: {view}");
         }
         serde_json::from_str::<absinthe_plugin_ui::View>(&view).unwrap();
+    }
+
+    #[test]
+    fn a_server_outside_the_project_is_reached_not_started() {
+        let alone = render(&[], &State::default(), &Shown::default(), true, "p");
+        for wanted in ["Hors du projet", "RCON", "\"password\"", "Nouvelle ressource"] {
+            assert!(alone.contains(wanted), "{wanted}: {alone}");
+        }
+        assert!(!alone.contains("\"start\""), "{alone}");
+        let state = State { running: Some(vec![]), ..State::default() };
+        let answering = render(&[], &state, &Shown { command: true, ..Shown::default() }, true, "p");
+        for wanted in ["Serveur lancé", "JOUEURS (0)"] {
+            assert!(answering.contains(wanted), "{wanted}: {answering}");
+        }
+        serde_json::from_str::<absinthe_plugin_ui::View>(&answering).unwrap();
     }
 }
