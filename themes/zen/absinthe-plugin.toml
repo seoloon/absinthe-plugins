@@ -1,6 +1,6 @@
 id = "seoloon.zen"
 name = "Zen"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Zen: soft sage, mist and sand, for calm long sessions. A dark and a light theme."
 api = "^1.0"

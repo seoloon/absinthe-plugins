@@ -1,6 +1,6 @@
 id = "seoloon.amoled"
 name = "AMOLED"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "AMOLED: a pure black dark theme for OLED screens."
 api = "^1.0"

@@ -1,6 +1,6 @@
 id = "seoloon.catppuccin"
 name = "Catppuccin"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Catppuccin: the Latte, Frappé, Macchiato and Mocha themes."
 api = "^1.0"

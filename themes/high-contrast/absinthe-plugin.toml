@@ -1,6 +1,6 @@
 id = "seoloon.high-contrast"
 name = "High Contrast"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "High Contrast: black and white themes with contrasts of 7:1 or more."
 api = "^1.0"

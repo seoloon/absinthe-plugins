@@ -1,6 +1,6 @@
 id = "seoloon.coffee-bean"
 name = "Coffee Bean"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Coffee Bean: the Espresso, Mocha, Cappuccino and Latte themes."
 api = "^1.0"

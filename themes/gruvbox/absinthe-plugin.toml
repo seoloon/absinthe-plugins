@@ -1,6 +1,6 @@
 id = "seoloon.gruvbox"
 name = "Gruvbox"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Gruvbox: the dark and light themes."
 api = "^1.0"

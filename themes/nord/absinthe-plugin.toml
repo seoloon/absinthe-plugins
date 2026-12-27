@@ -1,6 +1,6 @@
 id = "seoloon.nord"
 name = "Nord"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "Nord: an arctic, bluish dark theme."
 api = "^1.0"

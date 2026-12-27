@@ -1,6 +1,6 @@
 id = "seoloon.jetbrains"
 name = "JetBrains"
-version = "1.0.0"
+version = "1.0.1"
 publisher = "Seoloon"
 description = "The colours of the JetBrains IDEs: Dark, Light, Islands Dark and Islands Light."
 api = "^1.0"
