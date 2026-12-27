@@ -77,6 +77,27 @@ struct Project<'a> {
 /// `(prefix, route)`: the route as its file writes it, and what `.nest` puts before it.
 type Found = BTreeSet<(String, String, usize, usize, String)>;
 
+/// Routers nesting one another twice multiply their addresses at each level: no more than this.
+const MOST_ROUTES: usize = 4_000;
+
+#[derive(Default)]
+struct Walk {
+    seen: Vec<(usize, usize, usize)>,
+    /// Each piece is read once, whatever the number of its mounts.
+    read: BTreeMap<(usize, usize, usize), Found>,
+    /// The functions another one mounts.
+    used: BTreeSet<usize>,
+}
+
+fn add(out: &mut Found, found: Found, prefix: &str) {
+    for (p, path, file, at, method) in found {
+        if out.len() >= MOST_ROUTES {
+            return;
+        }
+        out.insert((format!("{prefix}{p}"), path, file, at, method));
+    }
+}
+
 impl Project<'_> {
     fn text(&self, file: usize) -> &str {
         &self.files[file].1
@@ -131,18 +152,22 @@ impl Project<'_> {
         self.funs.iter().enumerate().filter(|(_, f)| f.name == name && module(f.file).ends_with(&wanted)).min_by_key(|(_, f)| (wanted.is_empty() && f.file != file, krate(f.file) != krate(file), module(f.file).len())).map(|(i, _)| i)
     }
 
-    /// The routes of the router written in `range` of `fun`, under `prefix`.
-    fn expr(&self, fun: usize, range: Range<usize>, prefix: &str, seen: &mut Vec<(usize, usize)>, out: &mut Found, used: &mut BTreeSet<usize>) {
-        let key = (fun, range.start);
-        if seen.contains(&key) || seen.len() > 32 {
-            return;
+    /// The routes of the router written in `range` of `fun`.
+    fn expr(&self, fun: usize, range: Range<usize>, walk: &mut Walk) -> Found {
+        let key = (fun, range.start, range.end);
+        if let Some(found) = walk.read.get(&key) {
+            return found.clone();
         }
-        seen.push(key);
+        let mut out = Found::new();
+        if walk.seen.contains(&key) || walk.seen.len() > 32 {
+            return out;
+        }
+        walk.seen.push(key);
         let file = self.funs[fun].file;
         let text = self.text(file);
         let calls = self.calls(file, range.clone());
         for call in &calls {
-            self.expr(fun, call.router.clone(), &format!("{prefix}{}", call.prefix), seen, out, used);
+            add(&mut out, self.expr(fun, call.router.clone(), walk), &call.prefix);
         }
         for c in self.route.captures_iter(&text[range.clone()]) {
             let (at, open) = (range.start + c.get(0).unwrap().start(), range.start + c.get(0).unwrap().end());
@@ -154,27 +179,30 @@ impl Project<'_> {
             if methods.is_empty() {
                 methods.push("any");
             }
-            out.extend(methods.iter().map(|m| (prefix.to_string(), braces(&c[1]), file, at, m.to_uppercase())));
+            add(&mut out, methods.iter().map(|m| (String::new(), braces(&c[1]), file, at, m.to_uppercase())).collect(), "");
         }
         // What the expression starts from: a function's router, or one kept in a variable.
         if let Some(c) = self.base.captures(&text[range.clone()]) {
             let (path, name) = (c.get(1).map_or("", |m| m.as_str()), &c[2]);
             if c.get(3).is_some() {
                 if let Some(target) = self.resolve(file, path, name) {
-                    used.insert(target);
-                    self.body(target, prefix, seen, out, used);
+                    walk.used.insert(target);
+                    add(&mut out, self.body(target, walk), "");
                 }
             } else if let Some(lets) = self.funs[fun].lets.get(name) {
                 for l in lets.clone() {
-                    self.expr(fun, l, prefix, seen, out, used);
+                    add(&mut out, self.expr(fun, l, walk), "");
                 }
             }
         }
-        seen.pop();
+        walk.seen.pop();
+        walk.read.insert(key, out.clone());
+        out
     }
 
     /// The routes of the router `fun` builds: its statements, less the variables mounted elsewhere in it.
-    fn body(&self, fun: usize, prefix: &str, seen: &mut Vec<(usize, usize)>, out: &mut Found, used: &mut BTreeSet<usize>) {
+    fn body(&self, fun: usize, walk: &mut Walk) -> Found {
+        let mut out = Found::new();
         let f = &self.funs[fun];
         let text = self.text(f.file);
         let mounted: BTreeSet<&str> = self.calls(f.file, f.body.clone()).iter().filter_map(|c| {
@@ -186,7 +214,7 @@ impl Project<'_> {
         let mut from = f.body.start;
         for s in skip.iter().chain(std::iter::once(&(f.body.end..f.body.end))) {
             if s.start >= from {
-                self.expr(fun, from..s.start, prefix, seen, out, used);
+                add(&mut out, self.expr(fun, from..s.start, walk), "");
                 from = s.end;
             }
         }
@@ -199,7 +227,8 @@ impl Project<'_> {
             }
             tail = end + 1;
         }
-        self.expr(fun, tail..f.body.end, prefix, seen, out, used);
+        add(&mut out, self.expr(fun, tail..f.body.end, walk), "");
+        out
     }
 }
 
@@ -241,15 +270,25 @@ pub fn routes(files: &[(String, String)]) -> Vec<(String, Route)> {
     }
 
     // Every function read once; those mounted by another one only count from there.
-    let mut used = BTreeSet::new();
-    let each: Vec<Found> = (0..project.funs.len()).map(|i| {
-        let mut out = Found::new();
-        project.body(i, "", &mut Vec::new(), &mut out, &mut used);
-        out
-    }).collect();
-    let found: Found = each.into_iter().enumerate().filter(|(i, _)| !used.contains(i)).flat_map(|(_, f)| f).collect();
+    let mut walk = Walk::default();
+    let each: Vec<Found> = (0..project.funs.len()).map(|i| project.body(i, &mut walk)).collect();
+    let mut found = Found::new();
+    for (_, f) in each.into_iter().enumerate().filter(|(i, _)| !walk.used.contains(i)) {
+        add(&mut found, f, "");
+    }
     found.into_iter().map(|(prefix, path, file, at, method)| {
         let (name, text) = &files[file];
         (prefix, Route { method, path, file: name.clone(), line: line_at(text, at), guards: Vec::new() })
     }).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn routers_mounted_over_and_over_are_read_once() {
+        let chain: String = (0..30).map(|i| format!("fn r{i}() -> Router {{ let mut a = Router::new(); a = a.merge(r{n}()); a = a.merge(r{n}()); a.nest(\"/a\", r{n}()).nest(\"/b\", r{n}()) }}\n", n = i + 1)).collect();
+        let files = [("src/a.rs".to_string(), format!("{chain}fn r30() -> Router {{ Router::new().route(\"/x\", get(x)) }}"))];
+        let found = super::routes(&files);
+        assert!(!found.is_empty() && found.len() <= super::MOST_ROUTES);
+    }
 }
