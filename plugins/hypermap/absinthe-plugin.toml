@@ -1,0 +1,24 @@
+id = "seoloon.hypermap"
+name = "HyperMap"
+version = "1.0.0"
+publisher = "Seoloon"
+description = "HyperJS and friends: who calls what, drawn from the code: HyperJS routes and their guards, the apps that call them and the services they use, on a map you zoom and click."
+api = "^1.11"
+icon = "icon.svg"
+wasm = "plugin.wasm"
+activation = []
+
+[permissions]
+fs = ["project:read"]
+editor = true
+
+[contributes]
+panels = [{ id = "map", title = "HyperMap", icon = "panel.svg", toolbar = true, location = "center" }]
+commands = [{ id = "seoloon.hypermap.open", title = "HyperMap: API map", panel = "map" }]
+
+[[setting]]
+id = "config"
+type = "string"
+default = "apicity.yml"
+title = "Map description, in the project (apicity.yml; found by itself without one)"
+title_fr = "Description de la carte, dans le projet (apicity.yml ; devinée sans lui)"
