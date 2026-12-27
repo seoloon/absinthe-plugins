@@ -1524,6 +1524,31 @@
           "revoked": null
         }
       ]
+    },
+    {
+      "id": "seoloon.jetbrains",
+      "name": "JetBrains",
+      "description": "The colours of the JetBrains IDEs: Dark, Light, Islands Dark and Islands Light.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMWYyMiIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjY2Y4ZTZkIi8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiM1NmE4ZjUiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzZhYWI3MyIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjYzc3ZGJiIi8+Cjwvc3ZnPgo="
+      },
+      "readme": "# JetBrains\n\nThe colours of the JetBrains IDEs: interface, editor, syntax and terminal.\n\n- **JetBrains Dark** and **JetBrains Light** (the New UI)\n- **JetBrains Islands Dark** and **JetBrains Islands Light**\n\nChoose one at the bottom of *Settings › Plugins*. No code and no permission.\n\n## Differences with JetBrains\n\nAbsinthe has one colour per kind of word and no italics: constants and string escapes take the number colour, HTML\ntags the keyword colour, function calls the declaration colour. Light has a light header.\n\n## Credits\n\nColours from [intellij-community](https://github.com/JetBrains/intellij-community) (Apache 2.0). Not affiliated with\nJetBrains.\n",
+      "theme": true,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.jetbrains-1.0.0/seoloon.jetbrains-1.0.0.absplugin",
+          "sha256": "48d325be914b1c8b6f47ee025e5ba480083d1cdd32d8c1762a2ffac75bcc9f40",
+          "size": 3690,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
     }
   ]
 }
