@@ -449,7 +449,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMWUyZSIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjY2JhNmY3Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNmMzhiYTgiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iI2E2ZTNhMSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjODliNGZhIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMWUyZSIvPgogIDxwYXRoIGQ9Ik0yNiA3OEMyMiA2MiAyNCA0MiAzMCAyNkw0OCA0MlE1OCAzOCA2OCA0Mkw4NiAyNkM5MiA0MiA5NCA2MiA5MCA3OFE4MiAxMDAgNTggMTAwUTM0IDEwMCAyNiA3OFoiIGZpbGw9IiNjYmE2ZjciLz4KICA8cGF0aCBkPSJNMzkgNjdxNyA3IDE0IDBNNjMgNjdxNyA3IDE0IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFlMWUyZSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNTMgNzloMTBsLTUgNnoiIGZpbGw9IiNmMzhiYTgiLz4KICA8cGF0aCBkPSJNODggOTZxMjIgMCAyMC0yOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVjMmU3IiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg=="
       },
       "readme": "# Catppuccin\n\nCatppuccin: the Latte, Frappé, Macchiato and Mocha themes.\n\n- **Catppuccin Latte** (light)\n- **Catppuccin Frappé** (dark)\n- **Catppuccin Macchiato** (dark)\n- **Catppuccin Mocha** (dark)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Catppuccin](https://github.com/catppuccin/catppuccin), under its MIT licence.\n",
       "theme": true,
@@ -460,6 +460,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.catppuccin-1.0.0/seoloon.catppuccin-1.0.0.absplugin",
           "sha256": "47f2dfaf181a6a5afd3a3e40e6b5b6205ce4ae948319e15dd0298bd64b96b78c",
           "size": 3518,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.catppuccin-1.0.1/seoloon.catppuccin-1.0.1.absplugin",
+          "sha256": "5a6d6df38f07babccca787f79a07946994c8ba8c64094fa271ff8a043d70baee",
+          "size": 3633,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -474,7 +484,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFhMWIyNiIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjN2FhMmY3Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNiYjlhZjciLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzllY2U2YSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjZmY5ZTY0Ii8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFhMWIyNiIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNTYiIHI9IjQwIiBmaWxsPSIjYmI5YWY3Ii8+CiAgPGcgZmlsbD0iIzFhMWIyNiIgc3Ryb2tlPSIjMWExYjI2IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiA0NnE0MiAxMCA4NCAwdjEwcS00MiA4LTg0IDB6Ii8+PHBhdGggZD0iTTM2IDU4aDEwdjU2SDM2ek04MiA1OGgxMHY1Nkg4MnoiLz48cGF0aCBkPSJNMzAgNzBoNjh2N0gzMHoiLz48L2c+CiAgPGcgZmlsbD0iI2ZmOWU2NCI+PHBhdGggZD0iTTIwIDQycTQ0IDEyIDg4IDBsLTIgMTJxLTQyIDktODQgMHoiLz48cGF0aCBkPSJNMzYgNTRoMTB2NThIMzZ6TTgyIDU0aDEwdjU4SDgyeiIvPjxwYXRoIGQ9Ik0yOSA2OGg3MHY5SDI5eiIvPjwvZz4KICA8cGF0aCBkPSJNMjAgMTE0aDg4IiBzdHJva2U9IiM3YWEyZjciIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo="
       },
       "readme": "# Tokyo Night\n\nTokyo Night: the Night, Storm and Day themes.\n\n- **Tokyo Night** (dark)\n- **Tokyo Night Storm** (dark)\n- **Tokyo Night Day** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Tokyo Night](https://github.com/folke/tokyonight.nvim), under its MIT licence.\n",
       "theme": true,
@@ -485,6 +495,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.tokyo-night-1.0.0/seoloon.tokyo-night-1.0.0.absplugin",
           "sha256": "3ccedc1947cf5e9b20522b616ae969fdf1cd2968c768495bcb6bf750ee35ee41",
           "size": 2833,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.tokyo-night-1.0.1/seoloon.tokyo-night-1.0.1.absplugin",
+          "sha256": "00c41a4668697ba30cc56dd1a4500699e35fbbe3ad89ad6ecffe3f04128a98ce",
+          "size": 2975,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -499,7 +519,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzI4MjgyOCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjZmI0OTM0Ii8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiNmYWJkMmYiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iI2I4YmIyNiIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjODNhNTk4Ii8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzI4MjgyOCIvPgogIDxwYXRoIGQ9Ik02NCAyMCAxMDQgNDIgNjQgNjQgMjQgNDJaIiBmaWxsPSIjZmFiZDJmIi8+CiAgPHBhdGggZD0iTTI0IDQyIDY0IDY0djQ2TDI0IDg4WiIgZmlsbD0iI2ZlODAxOSIvPgogIDxwYXRoIGQ9Ik0xMDQgNDIgNjQgNjR2NDZsNDAtMjJaIiBmaWxsPSIjYWYzYTAzIi8+CiAgPHBhdGggZD0iTTQ0IDMxIDg0IDUzdjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlYmRiYjIiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K"
       },
       "readme": "# Gruvbox\n\nGruvbox: the dark and light themes.\n\n- **Gruvbox Dark** (dark)\n- **Gruvbox Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Gruvbox](https://github.com/morhetz/gruvbox), under its MIT licence.\n",
       "theme": true,
@@ -510,6 +530,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.gruvbox-1.0.0/seoloon.gruvbox-1.0.0.absplugin",
           "sha256": "3ae83cd5d7b7dfd4b63bfcd91fa1ecbc35987e0c91e2576c89a710e202b84500",
           "size": 2249,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.gruvbox-1.0.1/seoloon.gruvbox-1.0.1.absplugin",
+          "sha256": "07337f93f9a2c22fc40f3b07c2508c081c398a883559d0bbaad6cbdd2b559190",
+          "size": 2312,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -524,7 +554,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzJlMzQ0MCIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjOGZiY2JiIi8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiM4OGMwZDAiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzgxYTFjMSIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjNWU4MWFjIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzJlMzQ0MCIvPgogIDxwYXRoIGQ9Ik04OCAxNmw0IDEyIDEyIDQtMTIgNC00IDEyLTQtMTItMTItNCAxMi00eiIgZmlsbD0iI2VjZWZmNCIvPgogIDxwYXRoIGQ9Ik0xMCAxMDQgNTAgNDBsNDAgNjRaIiBmaWxsPSIjODFhMWMxIi8+CiAgPHBhdGggZD0iTTUwIDQwIDY0IDYybC04LTQtNyA4LTYtNy03IDVaIiBmaWxsPSIjZWNlZmY0Ii8+CiAgPHBhdGggZD0iTTUyIDEwNCA4NiA2MGwzMiA0NFoiIGZpbGw9IiM1ZTgxYWMiLz4KICA8cGF0aCBkPSJNODYgNjAgOTggNzZsLTgtMy01IDYtNS02LTcgM1oiIGZpbGw9IiNkOGRlZTkiLz4KICA8cGF0aCBkPSJNMTAgMTA4aDEwOCIgc3Ryb2tlPSIjODhjMGQwIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"
       },
       "readme": "# Nord\n\nNord: an arctic, bluish dark theme.\n\n- **Nord** (dark)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n\n## Credits\n\nThe colours are those of [Nord](https://www.nordtheme.com), under its MIT licence.\n",
       "theme": true,
@@ -535,6 +565,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.nord-1.0.0/seoloon.nord-1.0.0.absplugin",
           "sha256": "8319ea3360f76d4a6b430c909aa26d554aef29c110e776ccc3ffe92584b105e9",
           "size": 1563,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.nord-1.0.1/seoloon.nord-1.0.1.absplugin",
+          "sha256": "f22cb9904b8a8b81bc030ef092c04662ff35421726262e723cd6216692a0f0ed",
+          "size": 1671,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -549,7 +589,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iI2YxZTZkNiIvPgogIDxnIHRyYW5zZm9ybT0icm90YXRlKDM1IDY0IDY0KSI+CiAgICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSI2NCIgcng9IjMyIiByeT0iNDYiIGZpbGw9IiM2YjNmMjUiLz4KICAgIDxwYXRoIGQ9Ik02NCAyMEM0NiA0MiA4MiA4NCA2NCAxMDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YxZTZkNiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iI2YxZTZkNiIvPgogIDxwYXRoIGQ9Ik01MCAyMHEtMTAgMTEgMCAyMk03MCAyMHEtMTAgMTEgMCAyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzQ5NTZhIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik04NiA2Mmg2YTE1IDE1IDAgMCAxIDAgMzBoLTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiM2YjNmMjUiIHN0cm9rZS13aWR0aD0iOSIvPgogIDxwYXRoIGQ9Ik0yOCA1Mmg2NHYyNGEzMiAzMiAwIDAgMS02NCAweiIgZmlsbD0iIzZiM2YyNSIvPgogIDxlbGxpcHNlIGN4PSI2MCIgY3k9IjUyIiByeD0iMzIiIHJ5PSI2IiBmaWxsPSIjM2YyNDE1Ii8+CiAgPHBhdGggZD0iTTI2IDExNGg2OCIgc3Ryb2tlPSIjNmIzZjI1IiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"
       },
       "readme": "# Coffee Bean\n\nWarm coffee tones, from a short black to a milky latte.\n\n- **Coffee Bean Espresso** (dark): the deepest roast.\n- **Coffee Bean Mocha** (dark): a softer brown, less contrast.\n- **Coffee Bean Cappuccino** (light): caramel and foam.\n- **Coffee Bean Latte** (light): the milkiest.\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
       "theme": true,
@@ -560,6 +600,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.coffee-bean-1.0.0/seoloon.coffee-bean-1.0.0.absplugin",
           "sha256": "3feb0fc66cc23141733f0f12bd5c1f22731bd10754e02b3a1501e8aaa8267260",
           "size": 3714,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.coffee-bean-1.0.1/seoloon.coffee-bean-1.0.1.absplugin",
+          "sha256": "fba68fbdae3d415c4639e643c9927118ab956bc0ef23cedd224501a86604d1be",
+          "size": 3756,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -1093,7 +1143,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzIwMjYyNSIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZGJmYTkiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iMTk2IDQwIiB0cmFuc2Zvcm09InJvdGF0ZSgtNjAgNjQgNjQpIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzIwMjYyNSIvPgogIDxlbGxpcHNlIGN4PSI2NCIgY3k9Ijk0IiByeD0iNDAiIHJ5PSIxNSIgZmlsbD0iIzVmN2E2YSIvPgogIDxlbGxpcHNlIGN4PSI2NyIgY3k9IjY4IiByeD0iMjkiIHJ5PSIxMyIgZmlsbD0iIzdkOWM4OSIvPgogIDxlbGxpcHNlIGN4PSI2MSIgY3k9IjQ2IiByeD0iMjAiIHJ5PSIxMSIgZmlsbD0iIzlkYmZhOSIvPgogIDxlbGxpcHNlIGN4PSI2NiIgY3k9IjI3IiByeD0iMTEiIHJ5PSI4IiBmaWxsPSIjZDNkYmQ0Ii8+Cjwvc3ZnPgo="
       },
       "readme": "# Zen\n\nSoft sage, mist and sand: muted colours and gentle contrast, for long calm sessions.\n\n- **Zen Dark** (dark)\n- **Zen Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
       "theme": true,
@@ -1104,6 +1154,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.zen-1.0.0/seoloon.zen-1.0.0.absplugin",
           "sha256": "e066bee53f1eaeb807da73db107c924387892831be1ebeee206dee4c2e613f43",
           "size": 2328,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.zen-1.0.1/seoloon.zen-1.0.1.absplugin",
+          "sha256": "fde3cf57a98c51e9a14c46e672dd1e397d59b5e7d9acaec9ce3f825a5c9d6b78",
+          "size": 2321,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -1118,7 +1178,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwMDAwMCIvPgogIDxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iOCIvPgogIDxwYXRoIGQ9Ik02NCAyNmEzOCAzOCAwIDAgMSAwIDc2eiIgZmlsbD0iI2ZmZDQwMCIvPgo8L3N2Zz4K"
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwMDAwMCIvPgogIDxwYXRoIGQ9Ik0xMDAgMGEyOCAyOCAwIDAgMSAyOCAyOHY3MmEyOCAyOCAwIDAgMS0yOCAyOEgyOFoiIGZpbGw9IiNmZmZmZmYiLz4KICA8cGF0aCBkPSJNNDYuOCA5NC41QTM1IDM1IDAgMCAxIDgxLjIgMzMuNVoiIGZpbGw9IiNmZmQ0MDAiLz4KICA8cGF0aCBkPSJNODEuMiAzMy41QTM1IDM1IDAgMCAxIDQ2LjggOTQuNVoiIGZpbGw9IiMwMDAwMDAiLz4KPC9zdmc+Cg=="
       },
       "readme": "# High Contrast\n\nPure black or white backgrounds, visible borders, and contrast of at least 7:1 (WCAG AAA) for text, syntax and\nterminal colours, for low vision or bright light.\n\n- **High Contrast Dark** (dark)\n- **High Contrast Light** (light)\n\nChoose one at the bottom of *Settings › Plugins*. A dark theme shows as dark and a light one as light, whatever\n*Settings › General* says. No code and no permission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
       "theme": true,
@@ -1129,6 +1189,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.high-contrast-1.0.0/seoloon.high-contrast-1.0.0.absplugin",
           "sha256": "70e15bf2c7142fd2badbfe8f8141f72f5207746d22509c806be80a3924ed6c96",
           "size": 2272,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.high-contrast-1.0.1/seoloon.high-contrast-1.0.1.absplugin",
+          "sha256": "6bbc87038b3c1073b2aa17fb75de6c76db480b70fd7f58f3fe530ba485515e8e",
+          "size": 2279,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -1524,7 +1594,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwMDAwMCIvPgogIDxwYXRoIGQ9Ik03NCAyOGEzOCAzOCAwIDEgMCAyOCA1NmEzMiAzMiAwIDAgMS0yOC01NnoiIGZpbGw9IiNiNGUwNjEiLz4KPC9zdmc+Cg=="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzAwMDAwMCIvPgogIDxyZWN0IHg9IjIyIiB5PSIyMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9IjQ0IiB5PSIyMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9IjY2IiB5PSIyMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9Ijg4IiB5PSIyMiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2I0ZTA2MSIvPgogIDxyZWN0IHg9IjIyIiB5PSI0NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9IjQ0IiB5PSI0NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9IjY2IiB5PSI0NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2I0ZTA2MSIvPgogIDxyZWN0IHg9Ijg4IiB5PSI0NCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzVkNzQzMiIvPgogIDxyZWN0IHg9IjIyIiB5PSI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9IjQ0IiB5PSI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2I0ZTA2MSIvPgogIDxyZWN0IHg9IjY2IiB5PSI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzVkNzQzMiIvPgogIDxyZWN0IHg9Ijg4IiB5PSI2NiIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9IjIyIiB5PSI4OCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iI2I0ZTA2MSIvPgogIDxyZWN0IHg9IjQ0IiB5PSI4OCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzVkNzQzMiIvPgogIDxyZWN0IHg9IjY2IiB5PSI4OCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgogIDxyZWN0IHg9Ijg4IiB5PSI4OCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iNCIgZmlsbD0iIzE2MTYxNiIvPgo8L3N2Zz4K"
       },
       "readme": "# AMOLED\n\nA dark theme on pure black (`#000000`) for OLED screens: the editor, panels and terminal leave their pixels off.\nMenus and popups are barely lifted so they stay readable, and text is a soft white to limit glare.\n\n- **AMOLED** (dark)\n\nChoose it at the bottom of *Settings › Plugins*. It shows as dark, whatever *Settings › General* says. No code and no\npermission.\n\n## Requirement\n\nA version of Absinthe later than 0.2.0-beta.4 colours the editor, the syntax and the terminal. Older versions apply\nthe interface colours only.\n",
       "theme": true,
@@ -1535,6 +1605,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.amoled-1.0.0/seoloon.amoled-1.0.0.absplugin",
           "sha256": "e9c616a616dca8a9c008adf76082f65cbe62c85789705e32b6973282626a4691",
           "size": 1635,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.amoled-1.0.1/seoloon.amoled-1.0.1.absplugin",
+          "sha256": "9e516a4454cabf4dbcfe8469f54d8ff1d0b9309581b4cdc18150d031c470a231",
+          "size": 1698,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -1737,7 +1817,7 @@
       "repository": null,
       "icon": {
         "format": "svg",
-        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMWYyMiIvPgogIDxjaXJjbGUgY3g9IjQzIiBjeT0iNDMiIHI9IjE4IiBmaWxsPSIjY2Y4ZTZkIi8+CiAgPGNpcmNsZSBjeD0iODUiIGN5PSI0MyIgcj0iMTgiIGZpbGw9IiM1NmE4ZjUiLz4KICA8Y2lyY2xlIGN4PSI0MyIgY3k9Ijg1IiByPSIxOCIgZmlsbD0iIzZhYWI3MyIvPgogIDxjaXJjbGUgY3g9Ijg1IiBjeT0iODUiIHI9IjE4IiBmaWxsPSIjYzc3ZGJiIi8+Cjwvc3ZnPgo="
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzFlMWYyMiIvPgogIDxyZWN0IHg9IjE4IiB5PSIyMiIgd2lkdGg9IjIyIiBoZWlnaHQ9Ijg0IiByeD0iOCIgZmlsbD0iIzJiMmQzMCIvPgogIDxyZWN0IHg9IjQ2IiB5PSIyMiIgd2lkdGg9IjY0IiBoZWlnaHQ9Ijg0IiByeD0iOCIgZmlsbD0iIzJiMmQzMCIvPgogIDxnIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik01NyA0MGgxOCIgc3Ryb2tlPSIjY2Y4ZTZkIi8+PHBhdGggZD0iTTg1IDQwaDEzIiBzdHJva2U9IiM1NmE4ZjUiLz4KICAgIDxwYXRoIGQ9Ik02NSA1NmgyOCIgc3Ryb2tlPSIjYzc3ZGJiIi8+PHBhdGggZD0iTTY1IDcyaDE2IiBzdHJva2U9IiM2YWFiNzMiLz4KICAgIDxwYXRoIGQ9Ik01NyA4OGgxMiIgc3Ryb2tlPSIjY2Y4ZTZkIi8+CiAgPC9nPgogIDxwYXRoIGQ9Ik05MiA2NHYxNiIgc3Ryb2tlPSIjMzU3NGYwIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0yOSAzNnYwTTI5IDUwdjBNMjkgNjR2MCIgc3Ryb2tlPSIjNmY3MzdhIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K"
       },
       "readme": "# JetBrains\n\nThe colours of the JetBrains IDEs: interface, editor, syntax and terminal.\n\n- **JetBrains Dark** and **JetBrains Light** (the New UI)\n- **JetBrains Islands Dark** and **JetBrains Islands Light**\n\nChoose one at the bottom of *Settings › Plugins*. No code and no permission.\n\n## Differences with JetBrains\n\nAbsinthe has one colour per kind of word and no italics: constants and string escapes take the number colour, HTML\ntags the keyword colour, function calls the declaration colour. Light has a light header.\n\n## Credits\n\nColours from [intellij-community](https://github.com/JetBrains/intellij-community) (Apache 2.0). Not affiliated with\nJetBrains.\n",
       "theme": true,
@@ -1748,6 +1828,16 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.jetbrains-1.0.0/seoloon.jetbrains-1.0.0.absplugin",
           "sha256": "48d325be914b1c8b6f47ee025e5ba480083d1cdd32d8c1762a2ffac75bcc9f40",
           "size": 3690,
+          "permissions": [],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.0.1",
+          "api": "^1.0",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.jetbrains-1.0.1/seoloon.jetbrains-1.0.1.absplugin",
+          "sha256": "ef43baf8ab28116ead52436b40347d9971f2d7931e637e14261d29580da65975",
+          "size": 3828,
           "permissions": [],
           "dependencies": {},
           "revoked": null
@@ -1782,6 +1872,33 @@
             "documents:write",
             "editor",
             "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        }
+      ]
+    },
+    {
+      "id": "seoloon.routemap",
+      "name": "RouteMap",
+      "description": "HyperJS, axum and friends: who calls what, drawn from the code: HyperJS routes and their guards, the apps that call them and the services they use, on a map you zoom and click.",
+      "publisher": "Seoloon",
+      "repository": null,
+      "icon": {
+        "format": "svg",
+        "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjIxIiB5MT0iMTAiIHgyPSIzNyIgeTI9IjkwIj48c3RvcCBzdG9wLWNvbG9yPSIjNjdmZmY5Ii8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiMwMGJhZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0MDRiZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjMGIwYjBkIi8+CiAgPHBhdGggZD0iTTE2IDM0IDQ4IDIyVjk0TDE2IDEwNloiIGZpbGw9IiMyYjJmM2EiLz4KICA8cGF0aCBkPSJNNDggMjIgODAgMzRWMTA2TDQ4IDk0WiIgZmlsbD0iIzFkMjAyOSIvPgogIDxwYXRoIGQ9Ik04MCAzNCAxMTIgMjJWOTRMODAgMTA2WiIgZmlsbD0iIzJiMmYzYSIvPgogIDxwYXRoIGQ9Ik0yNCA5MEM0MiA5MiAzNiA2NiA1MiA2Mk03NiA2MkM5NCA1OCA4NiAzOCAxMDQgMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhiOTNhNyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIxIDgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI5IDI5KSBzY2FsZSguNykiIGZpbGw9InVybCgjYikiIHN0cm9rZT0iIzBiMGIwZCIgc3Ryb2tlLXdpZHRoPSI1IiBwYWludC1vcmRlcj0ic3Ryb2tlIj4KICAgIDxwYXRoIGQ9Ik0wIDkwIDE2IDI2UTIwIDEwIDM2IDEwSDQ3TDQwIDM4SDU0TDMwIDc1UTIwLjI3IDkwIDAgOTBaIi8+PHBhdGggZD0iTTAgOTAgMTYgMjZRMjAgMTAgMzYgMTBINDdMNDAgMzhINTRMMzAgNzVRMjAuMjcgOTAgMCA5MFoiIHRyYW5zZm9ybT0icm90YXRlKDE4MCA1MCA1MCkiLz4KICA8L2c+Cjwvc3ZnPgo="
+      },
+      "readme": "# RouteMap\n\nThe map of a project's APIs: HyperJS, axum and friends.\n\nWho calls what, drawn from the code, in a tab among the editors. Callers on the left, APIs in the middle, external\nservices on the right. Needs Absinthe's plugin API 1.11.\n\n- **Wheel** zooms, **drag** moves.\n- **Click an app**: it goes in the middle with its routes, its callers and what it calls. The list under the map gives\n  each route's guards (`.use(…)`) and callers, and each call; a click opens the code.\n- **Broken calls**: calls to an `/api`, `/v1` or `/dl` route that does not exist.\n\nHyperJS routes are read from the code (`new Hyper({ prefix })`, chains, `route.get(…)`, a local helper that makes\nroutes, mounted sub-apps); so are Next.js, axum, Express, Fastify and Hono routes. Nothing is run.\n\nIn Rust, `.nest` and `.merge` are followed across functions and files, so each route has its full address. A\n`mounts` prefix in `apicity.yml` wins over the one read.\n\n## Components\n\nWhat an app serves without writing it has its own card, linked to the app that mounts it:\n\n- **Better Auth**: the endpoints of the installed packages (`node_modules`), for itself and for each plugin the setup\n  calls. A plugin shipped as its own package shows all it declares, sub-plugins left unused included.\n- **Health** (`@hyper/health`): `/livez`, `/readyz`, `/healthz`.\n\n## Several repositories\n\nOpen the folder that holds them. An `apicity.yml` there (APIcity's format: `apps`, `externals`, `links`, `ignore`)\nnames the apps and says what the code does not; its path is a setting. Without it, each folder with a `package.json`\nor a `Cargo.toml` is an app, and usual services are recognised.\n\n## Limits\n\nOther HyperJS components that add routes are not listed.\nA route whose path is built at run time is not seen.\n",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "api": "^1.11",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.routemap-1.1.0/seoloon.routemap-1.1.0.absplugin",
+          "sha256": "0b5d1bbc96436cf78306ba5bcf37a1db5526312cb7a53862b97e4d662ff63c93",
+          "size": 737346,
+          "permissions": [
+            "fs:project:read",
+            "editor"
           ],
           "dependencies": {},
           "revoked": null
