@@ -109,6 +109,22 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.python-1.2.0/seoloon.python-1.2.0.absplugin",
+          "sha256": "ff3b57e75427457d275e00525ffca596cd8216d442819762d44400037e60f97f",
+          "size": 122893,
+          "permissions": [
+            "process:uv",
+            "fs:project:read",
+            "editor",
+            "tools",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -158,6 +174,23 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.go-1.1.0/seoloon.go-1.1.0.absplugin",
           "sha256": "8a1ef10e1943b5d60530176c3d2d697576b87c0d9f9d3a8103aa464cfe4e028f",
           "size": 124714,
+          "permissions": [
+            "process:go",
+            "process:gopls",
+            "process:dlv",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.go-1.2.0/seoloon.go-1.2.0.absplugin",
+          "sha256": "63a778e6c1f801701f1f6204fb5ff9fe9f6683caa3cc81650708dd11cb9aca33",
+          "size": 124915,
           "permissions": [
             "process:go",
             "process:gopls",
@@ -241,6 +274,23 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.csharp-1.2.0/seoloon.csharp-1.2.0.absplugin",
+          "sha256": "d5f9ebb9f2c261295a5757b92d593392c5223566a0b0cb4abcacbf64c50e1b23",
+          "size": 124806,
+          "permissions": [
+            "process:dotnet",
+            "process:csharp-ls",
+            "process:netcoredbg",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -307,6 +357,24 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.cpp-1.1.0/seoloon.cpp-1.1.0.absplugin",
           "sha256": "f2dda4128587b804e016fe4920bcdcf18aca8ba47e2ed211f799da935904bb88",
           "size": 124604,
+          "permissions": [
+            "process:clang-format",
+            "process:cmake",
+            "process:ctest",
+            "fs:project:read",
+            "editor",
+            "tools",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.cpp-1.2.0/seoloon.cpp-1.2.0.absplugin",
+          "sha256": "c7f76bc60195e52220327575f0f5e7afee3a0c9fa2a59dd335ae80ab742db519",
+          "size": 124824,
           "permissions": [
             "process:clang-format",
             "process:cmake",
@@ -499,6 +567,22 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.vue-1.2.0/seoloon.vue-1.2.0.absplugin",
+          "sha256": "52907f20dc5bddcaab527c8a12095cb734cb63d6add48618f00a2a9a0883423a",
+          "size": 121486,
+          "permissions": [
+            "process:node",
+            "process:npm",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -568,6 +652,22 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.svelte-1.2.0/seoloon.svelte-1.2.0.absplugin",
+          "sha256": "65baf16513a72c459cd533ee31da24c45e75229bf8fd5ecb20f3c7aa44c95c95",
+          "size": 122522,
+          "permissions": [
+            "process:node",
+            "process:npm",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -615,6 +715,22 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.astro-1.1.0/seoloon.astro-1.1.0.absplugin",
           "sha256": "0de5fd1f5670e0823057982e4c06d1b179073a15d1e5cc21a4f2852e30f5cd6a",
           "size": 123800,
+          "permissions": [
+            "process:node",
+            "process:npm",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.astro-1.2.0/seoloon.astro-1.2.0.absplugin",
+          "sha256": "87217d49fe0a97dc8b7a13bb0962cd0d7ec4f6f6e68115acf1e1e6c0df522ed9",
+          "size": 123917,
           "permissions": [
             "process:node",
             "process:npm",
@@ -677,6 +793,19 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.lua-1.2.0/seoloon.lua-1.2.0.absplugin",
+          "sha256": "b9546c0a53a66e7fd06b5db522054e4654bd660ce2788eb4cb8b7a16f0ec63ae",
+          "size": 3546,
+          "permissions": [
+            "process:lua",
+            "tools"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -733,6 +862,22 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.zig-1.2.0/seoloon.zig-1.2.0.absplugin",
+          "sha256": "51dc54fd3ce604993b23c701c7d007bac4f3c6206ac9f96a574097de4ea7c9dd",
+          "size": 121198,
+          "permissions": [
+            "process:zig",
+            "process:zls",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -780,6 +925,22 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.terraform-1.1.0/seoloon.terraform-1.1.0.absplugin",
           "sha256": "09a8c649ed70138b471dc94fc2ee1b1567e70288f1b40302c97f983195782602",
           "size": 121454,
+          "permissions": [
+            "process:terraform",
+            "fs:project:read",
+            "editor",
+            "tools",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.terraform-1.2.0/seoloon.terraform-1.2.0.absplugin",
+          "sha256": "6c823e6c2c08d8581a031bf03c5ce3bda5831a11b4ef3886b23265ae4a886d7c",
+          "size": 121668,
           "permissions": [
             "process:terraform",
             "fs:project:read",
@@ -889,6 +1050,18 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.1.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.powershell-1.1.0/seoloon.powershell-1.1.0.absplugin",
+          "sha256": "39a2807ebb959062256e4418c28aebeb11054a24c01384cf54609b3eace1c475",
+          "size": 5145,
+          "permissions": [
+            "process:pwsh"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -942,6 +1115,19 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.1.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.shell-1.1.0/seoloon.shell-1.1.0.absplugin",
+          "sha256": "62743bf928573c944c702b48d60601ba8c6ab1ec111def854921eb40ef35b158",
+          "size": 5484,
+          "permissions": [
+            "process:node",
+            "process:shellcheck"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -987,6 +1173,18 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.classic-web-1.0.2/seoloon.classic-web-1.0.2.absplugin",
           "sha256": "14b01df2ee1122fed589ae7c4a296c8c9febb2c965c2076b189e2c344d06288f",
           "size": 8131,
+          "permissions": [
+            "process:node"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.1.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.classic-web-1.1.0/seoloon.classic-web-1.1.0.absplugin",
+          "sha256": "dc78f048d7d29ffab19162dbd7df848e4e97945810810bb7f3c8288e68c61e4f",
+          "size": 8194,
           "permissions": [
             "process:node"
           ],
@@ -1045,6 +1243,21 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.java-1.2.0/seoloon.java-1.2.0.absplugin",
+          "sha256": "07509463d6db8b9afb961707288e97b47f8d61d330d26003d28791060f6db907",
+          "size": 127780,
+          "permissions": [
+            "process:node",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -1090,6 +1303,21 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.kotlin-1.1.0/seoloon.kotlin-1.1.0.absplugin",
           "sha256": "ce2b05f308afd375a63ee1187b14fa06c13cd54f77b740ef06b180eca71b1e03",
           "size": 126381,
+          "permissions": [
+            "process:node",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.kotlin-1.2.0/seoloon.kotlin-1.2.0.absplugin",
+          "sha256": "8287608880ba1072096ec4696714277b3b05d103c41ce22b0b47f7efced969b0",
+          "size": 126563,
           "permissions": [
             "process:node",
             "fs:project:read",
@@ -1182,6 +1410,23 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.3.0",
+          "api": "^1.9",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.swift-1.3.0/seoloon.swift-1.3.0.absplugin",
+          "sha256": "7ef765db93a329d8ee71406ab8f115b2f19b37b537ae95518a706bad871f63ef",
+          "size": 123818,
+          "permissions": [
+            "process:sourcekit-lsp",
+            "process:swift",
+            "process:lldb-dap",
+            "fs:project:read",
+            "editor",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     },
@@ -1195,7 +1440,7 @@
         "format": "svg",
         "data": "PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8ZGVmcz48Y2xpcFBhdGggaWQ9InRpbGUiPjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjgiLz48L2NsaXBQYXRoPjwvZGVmcz4KICA8ZyBjbGlwLXBhdGg9InVybCgjdGlsZSkiPgogICAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIGZpbGw9IiNGNDA1NTIiLz4KICAgIDxzdmcgeD0iMjMiIHk9IjIzIiB3aWR0aD0iODIiIGhlaWdodD0iODIiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTIyLjQgMjRoLTUuMjI1Yy0uMTE3IDAtLjQ1NS0xLjEyNy0xLjAyNi0zLjM3NS0xLjk4Mi02LjkwOS0zLjEyNC0xMC45NDYtMy40MTctMTIuMTJsMy4zNy0zLjMyNWguMDk5Yy40NTQgMS40MiAyLjU1NCA3LjY3NiA2LjI5OSAxOC43NjhaTTEyLjM0MiA3LjA4NGgtLjA0OGEzLjM4MiAzLjM4NSAwIDAgMS0uMDk4LS40OTJ2LS4wOThhMTAyLjYxOSAxMDIuNzE1IDAgMCAxIDMuMjcyLTMuMjc1Yy4xMy4xOTYuMTk2LjM1Ni4xOTYuNDkxdi4wNWExNDAuNjk0IDE0MC44MjYgMCAwIDEtMy4zMjIgMy4zMjRaTTUuOTk0IDEwLjloLS4wNWMuNjctMi4xMiAxLjA3Ni0zLjIwOSAxLjIyMy0zLjI3NUwxNC40OTIuMzQzYy4wOCAwIC4yNTguNTI0LjUzMyAxLjU2MnptMS4zNy00LjAxNGgtLjA1QzguODEzIDIuMzQyIDkuNjEyLjA0OCA5LjcxIDBoNC40OTV2LjA1YTY2NC45NzEgNjY0Ljk3MSAwIDAgMS02Ljg0MSA2LjgzOVptLTIuNjkgNy44NzRoLS4wNWMuMTY2LS43OTguNTU0LTEuNDE4IDEuMTc0LTEuODU1YTMxMi45MTggMzEzLjIxMyAwIDAgMSA1LjcxLTUuNzE3aC4wNWMtLjExNy42NzItLjM3NSAxLjE3NS0uNzgxIDEuNTJ6TTEuNTk4IDI0bC0uMDk4LS4wNWMxLjM5OS00LjE3MiAyLjE0OC02LjMyMiAyLjI0OC02LjQ1bDYuNzQtNi42OTR2LjA1QzEwLjIzMiAxMS44OCA4Ljk3NCAxNi4yNjMgNi43MyAyNFoiLz48L3N2Zz4KICA8L2c+Cjwvc3ZnPgo="
       },
-      "readme": "# FiveM\r\n\r\nFiveM in Absinthe's left column, from a car on the tool bar. Needs Absinthe's plugin API 1.8. It works with the Lua\r\nsupport plugin, which brings colouring and the language server.\r\n\r\n## Resources\r\n\r\nEvery folder with an `fxmanifest.lua` (or `__resource.lua`), checked when the project opens and as files change:\r\nmissing `fx_version` or `game`, declared files that do not exist, unsafe paths, a `ui_page` left out of `files`.\r\nProblems go to *Problems* at their line, and their number shows on the icon. Right-click a resource to open its\r\nmanifest, show it, copy `ensure name`, or restart or stop it on the server. The `+` button writes a new one.\r\n\r\n## Native completion\r\n\r\n**Native completion** downloads FiveM's list of natives (GTA V and CFX, about 7 000) from `runtime.fivem.net`,\r\nwrites definitions to `.fivem/natives` (ignored by Git) and points `.luarc.json` at them, keeping what you had there.\r\nCompletion, parameters and documentation then come from the Lua support plugin, and `` `hashes` ``, `+=` and the like are\r\nno longer errors. Run it again after a game update.\r\n\r\n## Server\r\n\r\n**Start** runs FXServer with `+exec server.cfg`, in the folder of that file. The first time you choose the `FXServer`\r\nprogram, which must be **outside the project**. The project must be trusted.\r\n\r\n- **Console**, with a field to type commands; earlier ones are in the panel's menu.\r\n- **Script errors** of the console are listed, open at their line, and go to *Problems*.\r\n- **Players** (id, name, ping) and which resources run, asked every few seconds.\r\n- **Auto restart:** saving code of a running resource sends `ensure` to it (after `refresh` for a manifest or a new\r\n  resource). `.json` files and `data` folders are not watched: resources write there. Turn it off with the switch.\r\n\r\nA server started another way (txAdmin, a service) on this computer is reached through its remote console: the\r\n`rcon_password` of `server.cfg` is used, or the one typed from the menu (kept in the system keychain). Its console\r\noutput and errors are not readable that way. **Check again** asks it who is there.\r\n\r\n## Limits\r\n\r\n- A server on another machine is not reached.\r\n- No step-by-step debugging of Lua in game, and the client's F8 console is not read.\r\n- Natives are those of GTA V, not RedM; `.luarc.json` with comments is left as it is.\r\n",
+      "readme": "# FiveM\r\n\r\nFiveM in Absinthe's left column, from a car on the tool bar. Needs Absinthe's plugin API 1.8. It works with the Lua\r\nsupport plugin, which brings colouring and the language server.\r\n\r\n## Resources\r\n\r\nEvery folder with an `fxmanifest.lua` (or `__resource.lua`), checked when the project opens and as files change:\r\nmissing `fx_version` or `game`, declared files that do not exist, unsafe paths, a `ui_page` left out of `files`.\r\nProblems go to *Problems* at their line, and their number shows on the icon. Right-click a resource to open its\r\nmanifest, show it, copy `ensure name`, or restart or stop it on the server. The `+` button writes a new one.\r\n\r\n## Native completion\r\n\r\n**Native completion** downloads FiveM's list of natives (GTA V and CFX, about 7 000) from `runtime.fivem.net`,\r\nwrites definitions to `.fivem/natives` (ignored by Git) and points `.luarc.json` at them, keeping what you had there.\r\nCompletion, parameters and documentation then come from the Lua support plugin, and `` `hashes` ``, `+=` and the like are\r\nno longer errors. Run it again after a game update.\r\n\r\n## Server\r\n\r\n**Start** runs FXServer with `+exec server.cfg`, in the folder of that file. `server.cfg` must be in the open project\n(at its root, in `server-data` or `txData`, or where the setting says): the server data folder is the project.\nA project that holds only mods has no **Start**: see below. The first time you choose the `FXServer`\r\nprogram, which must be **outside the project**. The project must be trusted.\r\n\r\n- **Console**, with a field to type commands; earlier ones are in the panel's menu.\r\n- **Script errors** of the console are listed, open at their line, and go to *Problems*.\r\n- **Players** (id, name, ping) and which resources run, asked every few seconds.\r\n- **Auto restart:** saving code of a running resource sends `ensure` to it (after `refresh` for a manifest or a new\r\n  resource). `.json` files and `data` folders are not watched: resources write there. Turn it off with the switch.\r\n\r\nA server started another way (by hand, txAdmin, a service) on this computer is reached through its remote console: the\r\n`rcon_password` of `server.cfg` is used, or the one typed from the menu (kept in the system keychain). Its console\r\noutput and errors are not readable that way. **Check again** asks it who is there.\r\n\r\n## Limits\r\n\r\n- A server on another machine is not reached.\r\n- No step-by-step debugging of Lua in game, and the client's F8 console is not read.\r\n- Natives are those of GTA V, not RedM; `.luarc.json` with comments is left as it is.\r\n",
       "versions": [
         {
           "version": "0.1.1",
@@ -1216,6 +1461,26 @@
           "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.fivem-1.1.0/seoloon.fivem-1.1.0.absplugin",
           "sha256": "69a8e6c5b98b58e9f2e24de21c5c7344325aa3caa4a27e483e7a642595530482",
           "size": 245804,
+          "permissions": [
+            "network:localhost",
+            "network:runtime.fivem.net",
+            "fs:project:read",
+            "fs:project:write",
+            "secrets",
+            "editor",
+            "diagnostics",
+            "status-bar",
+            "clipboard"
+          ],
+          "dependencies": {},
+          "revoked": null
+        },
+        {
+          "version": "1.2.0",
+          "api": "^1.8",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.fivem-1.2.0/seoloon.fivem-1.2.0.absplugin",
+          "sha256": "b9b8129b0cb6182f0d9bfce58c216a8467666210e34a7cf289e08ea16040b25e",
+          "size": 249256,
           "permissions": [
             "network:localhost",
             "network:runtime.fivem.net",
