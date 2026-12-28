@@ -255,6 +255,33 @@ mod tests {
     use scan::{App, Link, Route};
 
     #[test]
+    fn components_of_an_app_without_routes_of_its_own_never_cover_it() {
+        let app = |name: &str, host: Option<&str>, external: bool| {
+            let routes = host.map(|_| Route { method: "GET".into(), path: format!("/{name}"), file: "a.ts".into(), line: 0, guards: vec![] });
+            App { name: name.into(), external, routes: routes.into_iter().collect(), host: host.map(Into::into) }
+        };
+        let link = |from: &str, to: &str| Link { from: from.into(), to: to.into(), path: "/".into(), declared: false, evidence: vec![] };
+        let host = "gateway.example-domain.com";
+        let map = Map {
+            apps: vec![app(host, None, false), app("Better Auth", Some(host), false), app("Health", Some(host), false), app("PostgreSQL", None, true)],
+            links: vec![link(host, "PostgreSQL")],
+            broken: vec![],
+        };
+        let drawing = layout::draw(&map, None, true);
+        // Each card is first drawn as its border.
+        let cards: Vec<_> = drawing.shapes.iter().filter_map(|s| match s {
+            Shape::Rect { x, y, w, h, color, .. } if color == "border" => Some((*x, *y, *w, *h)),
+            _ => None,
+        }).collect();
+        assert_eq!(cards.len(), 4);
+        for (i, a) in cards.iter().enumerate() {
+            for b in &cards[i + 1..] {
+                assert!(a.0 + a.2 <= b.0 || b.0 + b.2 <= a.0 || a.1 + a.3 <= b.1 || b.1 + b.3 <= a.1, "{a:?} covers {b:?}");
+            }
+        }
+    }
+
+    #[test]
     fn a_click_isolates_an_app_and_its_routes_lead_to_the_code() {
         let route = Route { method: "GET".into(), path: "/api/x".into(), file: "api/a.ts".into(), line: 3, guards: vec!["member".into()] };
         let map = Map {

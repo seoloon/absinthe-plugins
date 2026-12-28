@@ -52,10 +52,11 @@ pub fn method_color(method: &str) -> &'static str {
     }
 }
 
-fn kind(a: &App) -> usize {
+/// The column of the whole map. An app serving through its components only is an API too: they hang in its column.
+fn kind(a: &App, map: &Map) -> usize {
     match () {
         _ if a.external => 2,
-        _ if a.routes.is_empty() && a.host.is_none() => 0,
+        _ if a.routes.is_empty() && a.host.is_none() && !map.apps.iter().any(|c| c.host.as_ref() == Some(&a.name)) => 0,
         _ => 1,
     }
 }
@@ -125,14 +126,14 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
             Some(f) if app.name == f => 1,
             Some(_) if wires.keys().any(|w| w.0 == app.name) => 0,
             Some(_) => 2,
-            None => kind(app),
+            None => kind(app, map),
         };
         let mut pins: Vec<&Route> = if focus == Some(app.name.as_str()) { app.routes.iter().collect() } else { Vec::new() };
         // Called routes first, then by address.
         pins.sort_by_key(|r| (!wires.keys().any(|w| w.1 == app.name && w.2 == r.path), r.path.clone(), r.method.clone()));
         let more = pins.len().saturating_sub(MOST_PINS);
         pins.truncate(MOST_PINS);
-        let w = if focus == Some(app.name.as_str()) { 420. } else { WIDTH[kind(app)] };
+        let w = if focus == Some(app.name.as_str()) { 420. } else { WIDTH[kind(app, map)] };
         let h = if pins.is_empty() { if app.external { 40. } else { HEAD } } else { HEAD + (pins.len() as f32 + if more > 0 { 1. } else { 0. }) * PIN + 10. };
         let worn = app.host.as_ref().and_then(|h| map.apps.iter().position(|a| &a.name == h)).unwrap_or(i);
         Card { app, color: PALETTE[worn % PALETTE.len()], column, pins, more, x: 0., y: 0., w, h }
@@ -287,7 +288,7 @@ pub fn draw(map: &Map, focus: Option<&str>, french: bool) -> Drawing {
         } else {
             format!("{} · {}", counted(app.routes.len(), "route", "route"), counted(callers, t("caller", "appelant"), t("caller", "appelant")))
         };
-        shapes.push(text(x + 28., y + 31., under, "muted", 11.));
+        shapes.push(text(x + 28., y + 31., cut(&under, ((w - 36.) / 6.) as usize), "muted", 11.));
         for (i, r) in k.pins.iter().enumerate() {
             let top = y + HEAD + i as f32 * PIN;
             let tint = method_color(&r.method);
