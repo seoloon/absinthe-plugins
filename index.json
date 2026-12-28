@@ -1902,6 +1902,19 @@
           ],
           "dependencies": {},
           "revoked": null
+        },
+        {
+          "version": "1.1.1",
+          "api": "^1.11",
+          "url": "https://github.com/seoloon/absinthe-plugins/releases/download/seoloon.routemap-1.1.1/seoloon.routemap-1.1.1.absplugin",
+          "sha256": "2f232a3eda8828fcc00420877958d6615b76863017c12f176b3267d957904707",
+          "size": 737814,
+          "permissions": [
+            "fs:project:read",
+            "editor"
+          ],
+          "dependencies": {},
+          "revoked": null
         }
       ]
     }
